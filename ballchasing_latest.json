@@ -3,19 +3,19 @@
  "fetched_at": "2026-11-28T01:31:41+01:00",
  "status": "ok",
  "replays_found": 125,
- "replays_count": 494,
+ "replays_count": 495,
  "playlists": {
   "3v3": {
-   "matches": 246,
-   "wins": 129,
-   "win_rate": 52.4,
-   "goals": 228,
+   "matches": 247,
+   "wins": 130,
+   "win_rate": 52.6,
+   "goals": 231,
    "assists": 121,
    "saves": 114,
-   "shots": 466,
-   "score_avg": 264.1,
-   "goals_avg": 0.93,
-   "shot_pct": 48.9,
+   "shots": 470,
+   "score_avg": 264.8,
+   "goals_avg": 0.94,
+   "shot_pct": 49.1,
    "mvp": 7,
    "boost_avg": 53.0,
    "rank": null,
@@ -234,20 +234,20 @@
   {
    "week": "2026-S48",
    "start": "2026-11-23",
-   "matches": 49,
-   "wins": 30,
+   "matches": 50,
+   "wins": 31,
    "avg": {
-    "shooting_pct": 39.5,
-    "avg_boost": 56.9,
+    "shooting_pct": 40.2,
+    "avg_boost": 56.8,
     "pct_zero_boost": 11.3,
     "pct_supersonic": 12.4,
-    "pct_behind_ball": 74.0,
+    "pct_behind_ball": 74.1,
     "pct_def_third": 47.9,
-    "pct_most_forward": 36.3,
-    "bpm": 292.2
+    "pct_most_forward": 36.4,
+    "bpm": 291.8
    },
-   "saves": 0.41,
-   "goals": 0.88,
+   "saves": 0.4,
+   "goals": 0.92,
    "focus": {
     "k": "pct_full_boost",
     "label": "Temps à 100 boost",
@@ -56703,6 +56703,122 @@
       "label": "Temps supersonique",
       "value": 13.0,
       "txt": "Bonne vitesse de jeu"
+     }
+    ]
+   }
+  },
+  {
+   "id": "105FD43444EF73CADD19E98616F7DE66",
+   "src": "local",
+   "lid": "105FD43444EF73CADD19E98616F7DE66",
+   "date": "2026-11-28T18:33:35Z",
+   "playlist": "3v3",
+   "map": "Neo Tokyo (Arcade)",
+   "duration": 293,
+   "overtime": false,
+   "team_goals": 6,
+   "opp_goals": 1,
+   "result": "win",
+   "goals": 3,
+   "assists": 0,
+   "saves": 0,
+   "shots": 4,
+   "score": 437,
+   "mvp": false,
+   "boost_avg": 54.0,
+   "bpm": 271,
+   "rank": null,
+   "rank_tier": null,
+   "rank_div": null,
+   "mmr": null,
+   "rl_id": "105FD43444EF73CADD19E98616F7DE66",
+   "m": {
+    "shooting_pct": 75.0,
+    "shots_against": 5,
+    "goals_against": 1,
+    "clears": 1,
+    "centers": 3,
+    "aerial_hits": 1,
+    "bpm": 271,
+    "avg_boost": 54.0,
+    "pct_zero_boost": 11.8,
+    "pct_full_boost": 20.2,
+    "stolen": 549.0,
+    "overfill_pct": 14.0,
+    "small_pads": 49,
+    "big_pads": 11,
+    "avg_speed": 1540.0,
+    "pct_supersonic": 13.2,
+    "pct_slow": 45.3,
+    "pct_ground": 62.3,
+    "pct_high_air": 0.0,
+    "powerslides": 9,
+    "pct_def_third": 46.6,
+    "pct_off_third": 21.2,
+    "pct_behind_ball": 76.8,
+    "pct_most_back": 29.2,
+    "pct_most_forward": 38.4,
+    "pct_closest_ball": 39.7,
+    "dist_mates": 3249.0,
+    "demos": 2,
+    "demos_taken": 0
+   },
+   "name": "443Blood",
+   "bots": false,
+   "analysis": {
+    "weaknesses": [
+     {
+      "k": "pct_full_boost",
+      "label": "Temps à 100 boost",
+      "value": 20.2,
+      "bench": [
+       null,
+       14
+      ],
+      "txt": "Tu gardes ton boost plein trop longtemps (boost « dormant »).",
+      "drill": "Utilise ton boost dès 100 pour gagner en vitesse ou mettre la pression ; vise à arriver à la balle avec 30-60 de boost."
+     },
+     {
+      "k": "avg_boost",
+      "label": "Boost moyen",
+      "value": 54.0,
+      "bench": [
+       28,
+       45
+      ],
+      "txt": "Gestion du boost à revoir.",
+      "drill": "Joue « Boost minimum » : ramasse surtout les petites pastilles sur ton trajet et ne roule pas en boostant à fond sans raison."
+     },
+     {
+      "k": "bpm",
+      "label": "Boost ramassé / min",
+      "value": 271,
+      "bench": [
+       300,
+       null
+      ],
+      "txt": "Tu ramasses peu de boost.",
+      "drill": "Trace tes rotations en passant sur les petites pastilles ; vole les gros boosts adverses quand tu es en attaque."
+     }
+    ],
+    "strengths": [
+     {
+      "k": "shooting_pct",
+      "label": "Précision de tir",
+      "value": 75.0,
+      "txt": "Bonne précision devant le but"
+     },
+     {
+      "k": "pct_supersonic",
+      "label": "Temps supersonique",
+      "value": 13.2,
+      "txt": "Bonne vitesse de jeu"
+     },
+     {
+      "k": "pct_behind_ball",
+      "label": "Temps derrière la balle",
+      "value": 76.8,
+      "txt": "Bon placement derrière la balle"
      }
     ]
    }
