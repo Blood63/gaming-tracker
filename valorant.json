@@ -1,6 +1,6 @@
 {
  "source": "HenrikDev API (non officielle)",
- "fetched_at": "2026-11-30T00:07:05+01:00",
+ "fetched_at": "2026-12-01T03:32:58+01:00",
  "account": {
   "name": "Blood",
   "tag": "7629",
@@ -23634,6 +23634,31 @@
     }
    ],
    "rr_change": 26,
+   "tier_after": "Silver 3"
+  },
+  {
+   "id": "6d26f2ca-3736-491f-99e5-d17c68a41ca4",
+   "date": "2026-11-24T12:35:34.914Z",
+   "mode": "Competitive",
+   "map": "Haven",
+   "season": "e11a6",
+   "agent": "Iso",
+   "team": "Blue",
+   "rounds_won": 13,
+   "rounds_lost": 6,
+   "result": "win",
+   "kills": 15,
+   "deaths": 11,
+   "assists": 7,
+   "score": 4207,
+   "head": 4,
+   "body": 59,
+   "leg": 10,
+   "dmg": 2663,
+   "dmg_recv": 2444,
+   "tier_id": 11,
+   "rounds": 19,
+   "rr_change": 21,
    "tier_after": "Silver 3"
   },
   {
