@@ -1,23 +1,34 @@
 {
- "fetched_at": "2026-11-29T01:49:57.837829+01:00",
+ "fetched_at": "2026-12-02T16:47:38.508756+01:00",
  "steamid64": "76561198754159593",
  "steamID": "Blood",
  "privacyState": "public",
- "onlineState": "offline",
+ "onlineState": "in-game",
  "memberSince": "December 29, 2025",
  "hoursPlayed2Wk": "0.0",
  "vacBanned": "0",
  "level": 6,
  "recent": {
-  "total_count": 1,
+  "total_count": 2,
   "games": [
    {
     "appid": 3159330,
     "name": "Assassin's Creed Shadows",
-    "playtime_2weeks": 728,
-    "playtime_forever": 5952,
+    "playtime_2weeks": 1214,
+    "playtime_forever": 6438,
     "img_icon_url": "1f8f5a64b174f9cc07d5b277e7b08219c262511f",
-    "playtime_windows_forever": 5952,
+    "playtime_windows_forever": 6438,
+    "playtime_mac_forever": 0,
+    "playtime_linux_forever": 0,
+    "playtime_deck_forever": 0
+   },
+   {
+    "appid": 1888930,
+    "name": "The Last of Us™ Part I",
+    "playtime_2weeks": 102,
+    "playtime_forever": 1072,
+    "img_icon_url": "6991d13038a61e35bade3aabea400c74bbbf966d",
+    "playtime_windows_forever": 1072,
     "playtime_mac_forever": 0,
     "playtime_linux_forever": 0,
     "playtime_deck_forever": 0
@@ -28,22 +39,22 @@
   {
    "appid": 3159330,
    "name": "Assassin's Creed Shadows",
-   "playtime_2weeks": 728,
-   "playtime_forever": 5952,
+   "playtime_2weeks": 1214,
+   "playtime_forever": 6438,
    "img_icon_url": "1f8f5a64b174f9cc07d5b277e7b08219c262511f",
    "has_community_visible_stats": true,
-   "playtime_windows_forever": 5952,
+   "playtime_windows_forever": 6438,
    "playtime_mac_forever": 0,
    "playtime_linux_forever": 0,
    "playtime_deck_forever": 0,
-   "rtime_last_played": 1795794543,
+   "rtime_last_played": 1796225555,
    "content_descriptorids": [
     2,
     5
    ],
    "playtime_disconnected": 0,
-   "hours": 99.2,
-   "ach_unlocked": 44,
+   "hours": 107.3,
+   "ach_unlocked": 50,
    "ach_total": 75
   },
   {
@@ -89,20 +100,21 @@
   {
    "appid": 1888930,
    "name": "The Last of Us™ Part I",
-   "playtime_forever": 970,
+   "playtime_2weeks": 102,
+   "playtime_forever": 1072,
    "img_icon_url": "6991d13038a61e35bade3aabea400c74bbbf966d",
    "has_community_visible_stats": true,
-   "playtime_windows_forever": 970,
+   "playtime_windows_forever": 1072,
    "playtime_mac_forever": 0,
    "playtime_linux_forever": 0,
    "playtime_deck_forever": 0,
-   "rtime_last_played": 1794003504,
+   "rtime_last_played": 1796074934,
    "content_descriptorids": [
     2,
     5
    ],
    "playtime_disconnected": 0,
-   "hours": 16.2,
+   "hours": 17.9,
    "ach_unlocked": 5,
    "ach_total": 29
   },
@@ -328,6 +340,46 @@
    "ach_total": 48
   },
   {
+   "appid": 1238880,
+   "name": "Battlefield™ Hardline",
+   "playtime_forever": 0,
+   "img_icon_url": "ccf1167574120fcc2502f17c75677061c6f31ec1",
+   "has_community_visible_stats": true,
+   "playtime_windows_forever": 0,
+   "playtime_mac_forever": 0,
+   "playtime_linux_forever": 0,
+   "playtime_deck_forever": 0,
+   "rtime_last_played": 0,
+   "content_descriptorids": [
+    2,
+    5
+   ],
+   "playtime_disconnected": 0,
+   "hours": 0.0,
+   "ach_unlocked": 0,
+   "ach_total": 62
+  },
+  {
+   "appid": 1577120,
+   "name": "The Quarry",
+   "playtime_forever": 0,
+   "img_icon_url": "a07e751df943234665eb9b91fd44cbb4aa3477c6",
+   "has_community_visible_stats": true,
+   "playtime_windows_forever": 0,
+   "playtime_mac_forever": 0,
+   "playtime_linux_forever": 0,
+   "playtime_deck_forever": 0,
+   "rtime_last_played": 0,
+   "content_descriptorids": [
+    2,
+    5
+   ],
+   "playtime_disconnected": 0,
+   "hours": 0.0,
+   "ach_unlocked": 0,
+   "ach_total": 40
+  },
+  {
    "appid": 1938090,
    "name": "Call of Duty®",
    "playtime_forever": 0,
@@ -346,6 +398,25 @@
    "hours": 0.0,
    "ach_unlocked": 0,
    "ach_total": 175
+  },
+  {
+   "appid": 2624870,
+   "name": "Life is Strange: Reunion",
+   "playtime_forever": 0,
+   "img_icon_url": "8b10385afa37c142a6a9da36bc620473a664dc89",
+   "has_community_visible_stats": true,
+   "playtime_windows_forever": 0,
+   "playtime_mac_forever": 0,
+   "playtime_linux_forever": 0,
+   "playtime_deck_forever": 0,
+   "rtime_last_played": 0,
+   "content_descriptorids": [
+    5
+   ],
+   "playtime_disconnected": 0,
+   "hours": 0.0,
+   "ach_unlocked": 0,
+   "ach_total": 29
   }
  ],
  "status": "ok"

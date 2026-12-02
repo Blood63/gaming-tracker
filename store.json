@@ -1,5 +1,5 @@
 {
- "fetched_at": "2026-11-29T00:49:57.892783+00:00",
+ "fetched_at": "2026-12-02T15:47:38.569559+00:00",
  "apps": {
   "3159330": {
    "name": "Assassin’s Creed Shadows",
@@ -35,7 +35,7 @@
     "Solo",
     "Succès Steam",
     "Cartes à échanger Steam",
-    "Sous-titres disponibles",
+    "Sous-titres codés disponibles",
     "Achats en jeu",
     "Taille de texte réglable",
     "Caméra et confort de vue",
@@ -312,9 +312,9 @@
    "release_date": "28 mars 2023",
    "metacritic": null,
    "price": {
-    "text": "29,99€",
-    "initial": "59,99€",
-    "discount": 50
+    "text": "59,99€",
+    "initial": null,
+    "discount": 0
    },
    "screenshots": [
     "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1888930/ss_3f1805ecddafacee7f61f87cb8e4624435a83ee3.600x338.jpg?t=1750959031",
@@ -374,9 +374,9 @@
     "url": "https://www.metacritic.com/game/pc/beyond-two-souls?ftag=MCD-06-10aaa1f"
    },
    "price": {
-    "text": "1,99€",
-    "initial": "19,99€",
-    "discount": 90
+    "text": "19,99€",
+    "initial": null,
+    "discount": 0
    },
    "screenshots": [
     "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/960990/ss_5da0bcf3be8205d656c271217ead8f0190bd5234.600x338.jpg?t=1667468566",
@@ -939,9 +939,9 @@
    "release_date": "28 janv. 2015",
    "metacritic": null,
    "price": {
-    "text": "0,99€",
-    "initial": "9,99€",
-    "discount": 90
+    "text": "9,99€",
+    "initial": null,
+    "discount": 0
    },
    "screenshots": [
     "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/312840/ss_797fa9da2bfbf114cdd19007c0a839b806390aef.600x338.jpg?t=1715614331",
@@ -998,9 +998,9 @@
    "release_date": "24 nov. 2025",
    "metacritic": null,
    "price": {
-    "text": "31,99€",
-    "initial": "39,99€",
-    "discount": 20
+    "text": "39,99€",
+    "initial": null,
+    "discount": 0
    },
    "screenshots": [
     "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2373990/6e2f1aa804ce7e85757117e976c22ca0e7f90036/ss_6e2f1aa804ce7e85757117e976c22ca0e7f90036.600x338.jpg?t=1781758887",
@@ -1029,9 +1029,9 @@
      "appid": 4710940,
      "name": "Solo Leveling: ARISE OVERDRIVE - Pack spécial Raid de l'île de Jeju",
      "price": {
-      "text": "3,99€",
-      "initial": "4,99€",
-      "discount": 20
+      "text": "4,99€",
+      "initial": null,
+      "discount": 0
      },
      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4710940/d3447a59653715fc361ec0fb70834e541aade215/header.jpg?t=1781749430",
      "release": "17 juin 2026",
@@ -1052,9 +1052,9 @@
      "appid": 3638570,
      "name": "Solo Leveling: ARISE OVERDRIVE - Deluxe Upgrade",
      "price": {
-      "text": "7,99€",
-      "initial": "9,99€",
-      "discount": 20
+      "text": "9,99€",
+      "initial": null,
+      "discount": 0
      },
      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3638570/5de5cfb99d1f04c58e405c9ce397f864cf3ead23/header.jpg?t=1781749443",
      "release": "24 nov. 2025",
@@ -1174,9 +1174,9 @@
     "url": "https://www.metacritic.com/game/pc/heavy-rain?ftag=MCD-06-10aaa1f"
    },
    "price": {
-    "text": "1,99€",
-    "initial": "19,99€",
-    "discount": 90
+    "text": "19,99€",
+    "initial": null,
+    "discount": 0
    },
    "screenshots": [
     "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/960910/ss_d7ed4a5e3d155e23331902909f56f90c752c3643.600x338.jpg?t=1675271942",
@@ -1222,7 +1222,7 @@
     "Solo",
     "Succès Steam",
     "Compat. contrôleurs complète",
-    "Sous-titres disponibles",
+    "Sous-titres codés disponibles",
     "Steam Cloud",
     "Partage familial"
    ],
@@ -1321,9 +1321,9 @@
     "url": "https://www.metacritic.com/game/pc/detroit-become-human?ftag=MCD-06-10aaa1f"
    },
    "price": {
-    "text": "3,99€",
-    "initial": "39,99€",
-    "discount": 90
+    "text": "39,99€",
+    "initial": null,
+    "discount": 0
    },
    "screenshots": [
     "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1222140/ss_9c900def2b1d9a003b7d3e202ea2a7556a36e081.600x338.jpg?t=1667468479",
@@ -1349,6 +1349,162 @@
    "dlc_count": 0,
    "dlc": [],
    "url": "https://store.steampowered.com/app/1222140/"
+  },
+  "1238880": {
+   "name": "Édition Ultimate de Battlefield™ Hardline",
+   "type": "game",
+   "short_description": "Vivez l'expérience complète.",
+   "header_image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1238880/header.jpg?t=1777391940",
+   "capsule": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1238880/capsule_231x87.jpg?t=1777391940",
+   "background": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1238880/page_bg_raw.jpg?t=1777391940",
+   "developers": [
+    "DICE"
+   ],
+   "publishers": [
+    "Electronic Arts"
+   ],
+   "genres": [
+    "Action"
+   ],
+   "categories": [
+    "Solo",
+    "Multijoueur",
+    "PvP",
+    "JcJ en ligne",
+    "Succès Steam",
+    "Compat. contrôleurs complète",
+    "Cartes à échanger Steam"
+   ],
+   "release_date": "11 juin 2020",
+   "metacritic": {
+    "score": 71,
+    "url": "https://www.metacritic.com/game/pc/battlefield-hardline?ftag=MCD-06-10aaa1f"
+   },
+   "price": {
+    "text": "1,99€",
+    "initial": "39,99€",
+    "discount": 95
+   },
+   "screenshots": [
+    "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1238880/ss_496d43df7a21dc2fdaf34d4e3ec316216dbd782d.600x338.jpg?t=1777391940",
+    "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1238880/ss_fd676e367f09f8a045a348b056d8099f799ca841.600x338.jpg?t=1777391940",
+    "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1238880/ss_77cc821daf703456260f4bd1607dce346740a42a.600x338.jpg?t=1777391940",
+    "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1238880/ss_33e7fe851cbab14ec30e95fef8ea409d60eb34dc.600x338.jpg?t=1777391940",
+    "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1238880/ss_23259f912f5b52ae0b34e5837c49cc8584d427a9.600x338.jpg?t=1777391940"
+   ],
+   "screenshots_full": [
+    "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1238880/ss_496d43df7a21dc2fdaf34d4e3ec316216dbd782d.1920x1080.jpg?t=1777391940",
+    "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1238880/ss_fd676e367f09f8a045a348b056d8099f799ca841.1920x1080.jpg?t=1777391940",
+    "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1238880/ss_77cc821daf703456260f4bd1607dce346740a42a.1920x1080.jpg?t=1777391940",
+    "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1238880/ss_33e7fe851cbab14ec30e95fef8ea409d60eb34dc.1920x1080.jpg?t=1777391940",
+    "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1238880/ss_23259f912f5b52ae0b34e5837c49cc8584d427a9.1920x1080.jpg?t=1777391940"
+   ],
+   "achievements_total": 62,
+   "dlc_count": 1,
+   "dlc": [
+    {
+     "appid": 1238891,
+     "name": "Battlefield™ Hardline Ultimate Shortcut Unlock",
+     "price": {
+      "text": "12,49€",
+      "initial": "49,99€",
+      "discount": 75
+     },
+     "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1238891/header.jpg?t=1598622854",
+     "release": "11 juin 2020",
+     "url": "https://store.steampowered.com/app/1238891/"
+    }
+   ],
+   "url": "https://store.steampowered.com/app/1238880/"
+  },
+  "1577120": {
+   "name": "The Quarry",
+   "type": "game",
+   "short_description": "Alors que s'achève la dernière journée de leur camp de vacances, neuf jeunes moniteurs vont vivre une nuit de cauchemar inattendue. Il n'existe qu'une chose pire que les inconnus couverts de sang et les créatures qui les traquent : les choix impossibles que vous devrez faire pour survivre.",
+   "header_image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1577120/header.jpg?t=1730303267",
+   "capsule": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1577120/capsule_231x87.jpg?t=1730303267",
+   "background": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1577120/page_bg_raw.jpg?t=1730303267",
+   "developers": [
+    "Supermassive Games"
+   ],
+   "publishers": [
+    "2K Games"
+   ],
+   "genres": [
+    "Aventure"
+   ],
+   "categories": [
+    "Solo",
+    "Multijoueur",
+    "Coopération",
+    "Coop locale et écran partagé",
+    "Écran partagé",
+    "Succès Steam",
+    "Compat. contrôleurs complète",
+    "Partage familial"
+   ],
+   "release_date": "9 juin 2022",
+   "metacritic": null,
+   "price": {
+    "text": "6,99€",
+    "initial": "69,99€",
+    "discount": 90
+   },
+   "screenshots": [
+    "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1577120/ss_6bc90067dc39209a30b981e7a84559e7e0f9ae11.600x338.jpg?t=1730303267",
+    "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1577120/ss_a3bffb7f9dfdb600e2f42bbe8acde38f77915b80.600x338.jpg?t=1730303267",
+    "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1577120/ss_79feecbc3c4097c516cbb0f11f928e29fac84b00.600x338.jpg?t=1730303267",
+    "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1577120/ss_94fe3b01d8e2a1f7a8f231523b03597405211889.600x338.jpg?t=1730303267",
+    "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1577120/ss_8e7720649353401c04224405c344efc558b267dc.600x338.jpg?t=1730303267"
+   ],
+   "screenshots_full": [
+    "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1577120/ss_6bc90067dc39209a30b981e7a84559e7e0f9ae11.1920x1080.jpg?t=1730303267",
+    "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1577120/ss_a3bffb7f9dfdb600e2f42bbe8acde38f77915b80.1920x1080.jpg?t=1730303267",
+    "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1577120/ss_79feecbc3c4097c516cbb0f11f928e29fac84b00.1920x1080.jpg?t=1730303267",
+    "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1577120/ss_94fe3b01d8e2a1f7a8f231523b03597405211889.1920x1080.jpg?t=1730303267",
+    "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1577120/ss_8e7720649353401c04224405c344efc558b267dc.1920x1080.jpg?t=1730303267"
+   ],
+   "achievements_total": 40,
+   "dlc_count": 3,
+   "dlc": [
+    {
+     "appid": 2101870,
+     "name": "THE QUARRY - Tenues rétro style années 50 pour les personnages",
+     "price": {
+      "text": "4,99€",
+      "initial": null,
+      "discount": 0
+     },
+     "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2101870/header.jpg?t=1666632967",
+     "release": "31 oct. 2022",
+     "url": "https://store.steampowered.com/app/2101870/"
+    },
+    {
+     "appid": 1877111,
+     "name": "The Quarry - Pack de bonus Deluxe",
+     "price": {
+      "text": "6,99€",
+      "initial": "69,99€",
+      "discount": 90
+     },
+     "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1877111/header.jpg?t=1656536752",
+     "release": "29 juin 2022",
+     "url": "https://store.steampowered.com/app/1877111/"
+    },
+    {
+     "appid": 1877110,
+     "name": "The Quarry - Pack de filtres Horreur à l'ancienne",
+     "price": {
+      "text": "4,99€",
+      "initial": null,
+      "discount": 0
+     },
+     "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1877110/header.jpg?t=1660150698",
+     "release": "10 aout 2022",
+     "url": "https://store.steampowered.com/app/1877110/"
+    }
+   ],
+   "url": "https://store.steampowered.com/app/1577120/"
   },
   "1938090": {
    "name": "Call of Duty®",
@@ -1987,6 +2143,102 @@
     }
    ],
    "url": "https://store.steampowered.com/app/1938090/"
+  },
+  "2624870": {
+   "name": "Life is Strange: Reunion",
+   "type": "game",
+   "short_description": "La saga de Max et Chloe et le destin de Caledon sont entre vos mains ! Incarnez Max et Chloe dans une histoire inédite au dénouement épique. L’incendie va contraindre Max et Chloe à faire des choix déchirants. Pourront-elles se créer un avenir ensemble... avant que tout ne soit réduit en cendres ?",
+   "header_image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2624870/09c486f1ebf7c30ebf3abf5df054833b03c3367d/header.jpg?t=1777999087",
+   "capsule": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2624870/93e13a4730eb8b2cb6cbd1697b9eb6f1cdc9bac7/capsule_231x87.jpg?t=1777999087",
+   "background": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2624870/1bf64ed0a864bc9f0e12c878b87d23269ca7a1f4/page_bg_raw.jpg?t=1777999087",
+   "developers": [
+    "Deck Nine Games"
+   ],
+   "publishers": [
+    "Square Enix"
+   ],
+   "genres": [
+    "Action",
+    "Aventure"
+   ],
+   "categories": [
+    "Solo",
+    "Succès Steam",
+    "Compat. contrôleurs complète",
+    "Cartes à échanger Steam",
+    "Taille de texte réglable",
+    "Caméra et confort de vue",
+    "Contrôle du volume différencié",
+    "Difficulté ajustable"
+   ],
+   "release_date": "26 mars 2026",
+   "metacritic": null,
+   "price": {
+    "text": "25,99€",
+    "initial": "39,99€",
+    "discount": 35
+   },
+   "screenshots": [
+    "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2624870/199b89bfa0ad61293e0a059c4a1e8259c5d23438/ss_199b89bfa0ad61293e0a059c4a1e8259c5d23438.600x338.jpg?t=1777999087",
+    "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2624870/e2703ae262dac46f703a5d2bcafe0aa0d0a90736/ss_e2703ae262dac46f703a5d2bcafe0aa0d0a90736.600x338.jpg?t=1777999087",
+    "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2624870/2802cb7dd327b136709742f164d8a82d31be68f5/ss_2802cb7dd327b136709742f164d8a82d31be68f5.600x338.jpg?t=1777999087",
+    "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2624870/6fec103b62b70e6ef028c9f7fcefcbba8289b685/ss_6fec103b62b70e6ef028c9f7fcefcbba8289b685.600x338.jpg?t=1777999087",
+    "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2624870/12f1db18817cfeea196f62f9b1ffef81a58321cb/ss_12f1db18817cfeea196f62f9b1ffef81a58321cb.600x338.jpg?t=1777999087",
+    "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2624870/5b9d410d05c050c3ad466f22a590919d42c778e3/ss_5b9d410d05c050c3ad466f22a590919d42c778e3.600x338.jpg?t=1777999087",
+    "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2624870/4a44a2dce89e2d5194f939bd221a79d869169bdf/ss_4a44a2dce89e2d5194f939bd221a79d869169bdf.600x338.jpg?t=1777999087",
+    "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2624870/a186bb55413997cd14cbe3b8471d3ec6bf1a072c/ss_a186bb55413997cd14cbe3b8471d3ec6bf1a072c.600x338.jpg?t=1777999087"
+   ],
+   "screenshots_full": [
+    "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2624870/199b89bfa0ad61293e0a059c4a1e8259c5d23438/ss_199b89bfa0ad61293e0a059c4a1e8259c5d23438.1920x1080.jpg?t=1777999087",
+    "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2624870/e2703ae262dac46f703a5d2bcafe0aa0d0a90736/ss_e2703ae262dac46f703a5d2bcafe0aa0d0a90736.1920x1080.jpg?t=1777999087",
+    "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2624870/2802cb7dd327b136709742f164d8a82d31be68f5/ss_2802cb7dd327b136709742f164d8a82d31be68f5.1920x1080.jpg?t=1777999087",
+    "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2624870/6fec103b62b70e6ef028c9f7fcefcbba8289b685/ss_6fec103b62b70e6ef028c9f7fcefcbba8289b685.1920x1080.jpg?t=1777999087",
+    "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2624870/12f1db18817cfeea196f62f9b1ffef81a58321cb/ss_12f1db18817cfeea196f62f9b1ffef81a58321cb.1920x1080.jpg?t=1777999087",
+    "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2624870/5b9d410d05c050c3ad466f22a590919d42c778e3/ss_5b9d410d05c050c3ad466f22a590919d42c778e3.1920x1080.jpg?t=1777999087",
+    "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2624870/4a44a2dce89e2d5194f939bd221a79d869169bdf/ss_4a44a2dce89e2d5194f939bd221a79d869169bdf.1920x1080.jpg?t=1777999087",
+    "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2624870/a186bb55413997cd14cbe3b8471d3ec6bf1a072c/ss_a186bb55413997cd14cbe3b8471d3ec6bf1a072c.1920x1080.jpg?t=1777999087"
+   ],
+   "achievements_total": 29,
+   "dlc_count": 3,
+   "dlc": [
+    {
+     "appid": 4340990,
+     "name": "Life is Strange: Reunion Digital Deluxe upgrade",
+     "price": {
+      "text": "6,50€",
+      "initial": "10,--€",
+      "discount": 35
+     },
+     "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4340990/eb5881634cd87a4f57d672f82aaebbbfcbb12a93/header.jpg?t=1774541689",
+     "release": "26 mars 2026",
+     "url": "https://store.steampowered.com/app/4340990/"
+    },
+    {
+     "appid": 3977730,
+     "name": "Life is Strange: Reunion - Classic Outfit Pack",
+     "price": {
+      "text": "2,99€",
+      "initial": null,
+      "discount": 0
+     },
+     "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3977730/d690155e7720b2aec1b9340e4b2a4aaec910acdd/header.jpg?t=1774541243",
+     "release": "26 mars 2026",
+     "url": "https://store.steampowered.com/app/3977730/"
+    },
+    {
+     "appid": 3977740,
+     "name": "Life is Strange: Reunion - Behind the Scenes Documentary Video",
+     "price": {
+      "text": "32,49€",
+      "initial": "49,99€",
+      "discount": 35
+     },
+     "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3977740/3332c3531bcecc03b50e28b85e8a9cedbfcc6bf2/header.jpg?t=1774540935",
+     "release": "26 mars 2026",
+     "url": "https://store.steampowered.com/app/3977740/"
+    }
+   ],
+   "url": "https://store.steampowered.com/app/2624870/"
   }
  }
 }
