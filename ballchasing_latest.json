@@ -3,19 +3,19 @@
  "fetched_at": "2026-12-03T16:08:40+01:00",
  "status": "ok",
  "replays_found": 125,
- "replays_count": 512,
+ "replays_count": 515,
  "playlists": {
   "3v3": {
-   "matches": 264,
+   "matches": 267,
    "wins": 138,
-   "win_rate": 52.3,
+   "win_rate": 51.7,
    "goals": 239,
-   "assists": 134,
-   "saves": 132,
-   "shots": 499,
-   "score_avg": 265.0,
-   "goals_avg": 0.91,
-   "shot_pct": 47.9,
+   "assists": 136,
+   "saves": 134,
+   "shots": 501,
+   "score_avg": 263.9,
+   "goals_avg": 0.9,
+   "shot_pct": 47.7,
    "mvp": 7,
    "boost_avg": 53.2,
    "rank": null,
@@ -258,20 +258,20 @@
   {
    "week": "2026-S49",
    "start": "2026-12-01",
-   "matches": 10,
+   "matches": 13,
    "wins": 7,
    "avg": {
-    "shooting_pct": 26.7,
-    "avg_boost": 56.6,
-    "pct_zero_boost": 12.4,
-    "pct_supersonic": 11.9,
-    "pct_behind_ball": 73.6,
-    "pct_def_third": 49.5,
-    "pct_most_forward": 36.4,
-    "bpm": 283.9
+    "shooting_pct": 20.5,
+    "avg_boost": 55.9,
+    "pct_zero_boost": 12.8,
+    "pct_supersonic": 12.1,
+    "pct_behind_ball": 71.3,
+    "pct_def_third": 49.3,
+    "pct_most_forward": 37.6,
+    "bpm": 287.7
    },
-   "saves": 1.4,
-   "goals": 0.5,
+   "saves": 1.23,
+   "goals": 0.38,
    "focus": {
     "k": "pct_full_boost",
     "label": "Temps à 100 boost",
@@ -58699,6 +58699,348 @@
       "label": "Temps à vitesse lente",
       "value": 38.3,
       "txt": "Rarement à l'arrêt"
+     }
+    ]
+   }
+  },
+  {
+   "id": "2A30313411F1EF3A2A6CBDBFA4BFED02",
+   "src": "local",
+   "lid": "2A30313411F1EF3A2A6CBDBFA4BFED02",
+   "date": "2026-12-03T15:54:12Z",
+   "playlist": "3v3",
+   "map": "Champions Field (Day)",
+   "duration": 219,
+   "overtime": false,
+   "team_goals": 0,
+   "opp_goals": 4,
+   "result": "loss",
+   "goals": 0,
+   "assists": 0,
+   "saves": 0,
+   "shots": 1,
+   "score": 60,
+   "mvp": false,
+   "boost_avg": 48.5,
+   "bpm": 251,
+   "rank": null,
+   "rank_tier": null,
+   "rank_div": null,
+   "mmr": null,
+   "rl_id": "2A30313411F1EF3A2A6CBDBFA4BFED02",
+   "m": {
+    "shooting_pct": 0.0,
+    "shots_against": 4,
+    "goals_against": 4,
+    "clears": 1,
+    "centers": 1,
+    "aerial_hits": 0,
+    "bpm": 251,
+    "avg_boost": 48.5,
+    "pct_zero_boost": 18.6,
+    "pct_full_boost": 19.5,
+    "stolen": 387.0,
+    "overfill_pct": 11.6,
+    "small_pads": 17,
+    "big_pads": 9,
+    "avg_speed": 1396.0,
+    "pct_supersonic": 9.5,
+    "pct_slow": 56.3,
+    "pct_ground": 56.0,
+    "pct_high_air": 2.8,
+    "powerslides": 15,
+    "pct_def_third": 41.7,
+    "pct_off_third": 34.8,
+    "pct_behind_ball": 58.0,
+    "pct_most_back": 26.7,
+    "pct_most_forward": 43.2,
+    "pct_closest_ball": 36.6,
+    "dist_mates": 3329.0,
+    "demos": 1,
+    "demos_taken": 0
+   },
+   "name": "443Blood",
+   "bots": false,
+   "analysis": {
+    "weaknesses": [
+     {
+      "k": "shooting_pct",
+      "label": "Précision de tir",
+      "value": 0.0,
+      "bench": [
+       30,
+       null
+      ],
+      "txt": "Tes tirs manquent souvent le cadre.",
+      "drill": "Training packs de tir débutant/intermédiaire (menu Entraînement › Packs de la communauté, recherche « shooting ») et 10 min de free play à frapper la balle au sol vers le but en visant les coins."
+     },
+     {
+      "k": "pct_zero_boost",
+      "label": "Temps à 0 boost",
+      "value": 18.6,
+      "bench": [
+       null,
+       12
+      ],
+      "txt": "Tu passes trop de temps sans boost : tu es lent et vulnérable.",
+      "drill": "Après chaque action, repasse par 2-3 petites pastilles avant de revenir ; en free play, fais des tours de terrain en ramassant uniquement les petites pastilles."
+     },
+     {
+      "k": "pct_full_boost",
+      "label": "Temps à 100 boost",
+      "value": 19.5,
+      "bench": [
+       null,
+       14
+      ],
+      "txt": "Tu gardes ton boost plein trop longtemps (boost « dormant »).",
+      "drill": "Utilise ton boost dès 100 pour gagner en vitesse ou mettre la pression ; vise à arriver à la balle avec 30-60 de boost."
+     }
+    ],
+    "strengths": [
+     {
+      "k": "overfill_pct",
+      "label": "Boost gaspillé (surplus)",
+      "value": 11.6,
+      "txt": "Peu de boost gaspillé"
+     },
+     {
+      "k": "pct_closest_ball",
+      "label": "Temps au plus près de la balle",
+      "value": 36.6,
+      "txt": "Tu laisses jouer tes coéquipiers"
+     }
+    ]
+   }
+  },
+  {
+   "id": "82F6BD2C11F1EF3C80C562B79AC9546B",
+   "src": "local",
+   "lid": "82F6BD2C11F1EF3C80C562B79AC9546B",
+   "date": "2026-12-03T16:10:59Z",
+   "playlist": "3v3",
+   "map": "Champions Field",
+   "duration": 354,
+   "overtime": false,
+   "team_goals": 2,
+   "opp_goals": 5,
+   "result": "loss",
+   "goals": 0,
+   "assists": 2,
+   "saves": 1,
+   "shots": 1,
+   "score": 212,
+   "mvp": false,
+   "boost_avg": 53.2,
+   "bpm": 336,
+   "rank": null,
+   "rank_tier": null,
+   "rank_div": null,
+   "mmr": null,
+   "rl_id": "82F6BD2C11F1EF3C80C562B79AC9546B",
+   "m": {
+    "shooting_pct": 0.0,
+    "shots_against": 8,
+    "goals_against": 5,
+    "clears": 0,
+    "centers": 2,
+    "aerial_hits": 1,
+    "bpm": 336,
+    "avg_boost": 53.2,
+    "pct_zero_boost": 11.6,
+    "pct_full_boost": 18.2,
+    "stolen": 601.0,
+    "overfill_pct": 15.2,
+    "small_pads": 52,
+    "big_pads": 16,
+    "avg_speed": 1516.0,
+    "pct_supersonic": 16.0,
+    "pct_slow": 46.1,
+    "pct_ground": 62.1,
+    "pct_high_air": 0.7,
+    "powerslides": 23,
+    "pct_def_third": 46.5,
+    "pct_off_third": 22.8,
+    "pct_behind_ball": 71.8,
+    "pct_most_back": 43.5,
+    "pct_most_forward": 31.4,
+    "pct_closest_ball": 28.2,
+    "dist_mates": 3308.0,
+    "demos": 0,
+    "demos_taken": 0
+   },
+   "name": "443Blood",
+   "bots": false,
+   "analysis": {
+    "weaknesses": [
+     {
+      "k": "shooting_pct",
+      "label": "Précision de tir",
+      "value": 0.0,
+      "bench": [
+       30,
+       null
+      ],
+      "txt": "Tes tirs manquent souvent le cadre.",
+      "drill": "Training packs de tir débutant/intermédiaire (menu Entraînement › Packs de la communauté, recherche « shooting ») et 10 min de free play à frapper la balle au sol vers le but en visant les coins."
+     },
+     {
+      "k": "pct_full_boost",
+      "label": "Temps à 100 boost",
+      "value": 18.2,
+      "bench": [
+       null,
+       14
+      ],
+      "txt": "Tu gardes ton boost plein trop longtemps (boost « dormant »).",
+      "drill": "Utilise ton boost dès 100 pour gagner en vitesse ou mettre la pression ; vise à arriver à la balle avec 30-60 de boost."
+     },
+     {
+      "k": "avg_boost",
+      "label": "Boost moyen",
+      "value": 53.2,
+      "bench": [
+       28,
+       45
+      ],
+      "txt": "Gestion du boost à revoir.",
+      "drill": "Joue « Boost minimum » : ramasse surtout les petites pastilles sur ton trajet et ne roule pas en boostant à fond sans raison."
+     }
+    ],
+    "strengths": [
+     {
+      "k": "pct_supersonic",
+      "label": "Temps supersonique",
+      "value": 16.0,
+      "txt": "Bonne vitesse de jeu"
+     },
+     {
+      "k": "pct_closest_ball",
+      "label": "Temps au plus près de la balle",
+      "value": 28.2,
+      "txt": "Tu laisses jouer tes coéquipiers"
+     },
+     {
+      "k": "pct_most_forward",
+      "label": "Temps en joueur le plus avancé",
+      "value": 31.4,
+      "txt": "Bonnes rotations (peu de surengagement)"
+     }
+    ]
+   }
+  },
+  {
+   "id": "773D4D2E11F1EF3DEDE9AABD429A32CD",
+   "src": "local",
+   "lid": "773D4D2E11F1EF3DEDE9AABD429A32CD",
+   "date": "2026-12-03T16:17:49Z",
+   "playlist": "3v3",
+   "map": "Beckwith Park",
+   "duration": 331,
+   "overtime": false,
+   "team_goals": 0,
+   "opp_goals": 2,
+   "result": "loss",
+   "goals": 0,
+   "assists": 0,
+   "saves": 1,
+   "shots": 0,
+   "score": 236,
+   "mvp": false,
+   "boost_avg": 58.5,
+   "bpm": 314,
+   "rank": null,
+   "rank_tier": null,
+   "rank_div": null,
+   "mmr": null,
+   "rl_id": "773D4D2E11F1EF3DEDE9AABD429A32CD",
+   "m": {
+    "shooting_pct": 0.0,
+    "shots_against": 8,
+    "goals_against": 2,
+    "clears": 6,
+    "centers": 3,
+    "aerial_hits": 1,
+    "bpm": 314,
+    "avg_boost": 58.5,
+    "pct_zero_boost": 12.0,
+    "pct_full_boost": 21.3,
+    "stolen": 509.0,
+    "overfill_pct": 19.5,
+    "small_pads": 49,
+    "big_pads": 15,
+    "avg_speed": 1388.0,
+    "pct_supersonic": 12.8,
+    "pct_slow": 52.3,
+    "pct_ground": 57.7,
+    "pct_high_air": 1.2,
+    "powerslides": 20,
+    "pct_def_third": 57.4,
+    "pct_off_third": 19.5,
+    "pct_behind_ball": 61.2,
+    "pct_most_back": 24.6,
+    "pct_most_forward": 49.8,
+    "pct_closest_ball": 43.6,
+    "dist_mates": 3605.0,
+    "demos": 0,
+    "demos_taken": 0
+   },
+   "name": "443Blood",
+   "bots": false,
+   "analysis": {
+    "weaknesses": [
+     {
+      "k": "shooting_pct",
+      "label": "Précision de tir",
+      "value": 0.0,
+      "bench": [
+       30,
+       null
+      ],
+      "txt": "Tes tirs manquent souvent le cadre.",
+      "drill": "Training packs de tir débutant/intermédiaire (menu Entraînement › Packs de la communauté, recherche « shooting ») et 10 min de free play à frapper la balle au sol vers le but en visant les coins."
+     },
+     {
+      "k": "pct_full_boost",
+      "label": "Temps à 100 boost",
+      "value": 21.3,
+      "bench": [
+       null,
+       14
+      ],
+      "txt": "Tu gardes ton boost plein trop longtemps (boost « dormant »).",
+      "drill": "Utilise ton boost dès 100 pour gagner en vitesse ou mettre la pression ; vise à arriver à la balle avec 30-60 de boost."
+     },
+     {
+      "k": "avg_boost",
+      "label": "Boost moyen",
+      "value": 58.5,
+      "bench": [
+       28,
+       45
+      ],
+      "txt": "Gestion du boost à revoir.",
+      "drill": "Joue « Boost minimum » : ramasse surtout les petites pastilles sur ton trajet et ne roule pas en boostant à fond sans raison."
+     }
+    ],
+    "strengths": [
+     {
+      "k": "pct_supersonic",
+      "label": "Temps supersonique",
+      "value": 12.8,
+      "txt": "Bonne vitesse de jeu"
+     },
+     {
+      "k": "bpm",
+      "label": "Boost ramassé / min",
+      "value": 314,
+      "txt": "Bon ramassage de boost"
+     },
+     {
+      "k": "pct_zero_boost",
+      "label": "Temps à 0 boost",
+      "value": 12.0,
+      "txt": "Rarement à court de boost"
      }
     ]
    }
