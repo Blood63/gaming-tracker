@@ -3,19 +3,19 @@
  "fetched_at": "2026-12-04T21:58:57+01:00",
  "status": "ok",
  "replays_found": 125,
- "replays_count": 537,
+ "replays_count": 539,
  "playlists": {
   "3v3": {
-   "matches": 289,
+   "matches": 291,
    "wins": 149,
-   "win_rate": 51.6,
-   "goals": 252,
+   "win_rate": 51.2,
+   "goals": 256,
    "assists": 148,
-   "saves": 145,
-   "shots": 532,
-   "score_avg": 261.4,
-   "goals_avg": 0.87,
-   "shot_pct": 47.4,
+   "saves": 151,
+   "shots": 537,
+   "score_avg": 263.7,
+   "goals_avg": 0.88,
+   "shot_pct": 47.7,
    "mvp": 7,
    "boost_avg": 53.3,
    "rank": null,
@@ -258,20 +258,20 @@
   {
    "week": "2026-S49",
    "start": "2026-12-01",
-   "matches": 35,
+   "matches": 37,
    "wins": 18,
    "avg": {
-    "shooting_pct": 26.9,
-    "avg_boost": 55.3,
+    "shooting_pct": 30.2,
+    "avg_boost": 55.2,
     "pct_zero_boost": 12.6,
-    "pct_supersonic": 12.7,
+    "pct_supersonic": 12.5,
     "pct_behind_ball": 72.3,
-    "pct_def_third": 49.4,
-    "pct_most_forward": 36.6,
-    "bpm": 275.1
+    "pct_def_third": 49.9,
+    "pct_most_forward": 37.8,
+    "bpm": 275.5
    },
-   "saves": 0.77,
-   "goals": 0.51,
+   "saves": 0.89,
+   "goals": 0.59,
    "focus": {
     "k": "pct_full_boost",
     "label": "Temps à 100 boost",
@@ -61593,6 +61593,238 @@
       "label": "Temps supersonique",
       "value": 12.9,
       "txt": "Bonne vitesse de jeu"
+     }
+    ]
+   }
+  },
+  {
+   "id": "7FE8F2B811F1F02B1F44E79CCE788AEF",
+   "src": "local",
+   "lid": "7FE8F2B811F1F02B1F44E79CCE788AEF",
+   "date": "2026-12-04T20:41:44Z",
+   "playlist": "3v3",
+   "map": "Farmstead (Pitched)",
+   "duration": 223,
+   "overtime": false,
+   "team_goals": 1,
+   "opp_goals": 4,
+   "result": "loss",
+   "goals": 1,
+   "assists": 0,
+   "saves": 1,
+   "shots": 1,
+   "score": 289,
+   "mvp": false,
+   "boost_avg": 60.3,
+   "bpm": 223,
+   "rank": null,
+   "rank_tier": null,
+   "rank_div": null,
+   "mmr": null,
+   "rl_id": "7FE8F2B811F1F02B1F44E79CCE788AEF",
+   "m": {
+    "shooting_pct": 100.0,
+    "shots_against": 8,
+    "goals_against": 4,
+    "clears": 3,
+    "centers": 2,
+    "aerial_hits": 0,
+    "bpm": 223,
+    "avg_boost": 60.3,
+    "pct_zero_boost": 5.8,
+    "pct_full_boost": 27.1,
+    "stolen": 318.0,
+    "overfill_pct": 27.2,
+    "small_pads": 26,
+    "big_pads": 9,
+    "avg_speed": 1241.0,
+    "pct_supersonic": 5.7,
+    "pct_slow": 63.1,
+    "pct_ground": 58.8,
+    "pct_high_air": 1.9,
+    "powerslides": 16,
+    "pct_def_third": 59.5,
+    "pct_off_third": 17.3,
+    "pct_behind_ball": 75.3,
+    "pct_most_back": 37.8,
+    "pct_most_forward": 26.6,
+    "pct_closest_ball": 38.6,
+    "dist_mates": 2870.0,
+    "demos": 1,
+    "demos_taken": 0
+   },
+   "name": "443Blood",
+   "bots": false,
+   "analysis": {
+    "weaknesses": [
+     {
+      "k": "pct_full_boost",
+      "label": "Temps à 100 boost",
+      "value": 27.1,
+      "bench": [
+       null,
+       14
+      ],
+      "txt": "Tu gardes ton boost plein trop longtemps (boost « dormant »).",
+      "drill": "Utilise ton boost dès 100 pour gagner en vitesse ou mettre la pression ; vise à arriver à la balle avec 30-60 de boost."
+     },
+     {
+      "k": "overfill_pct",
+      "label": "Boost gaspillé (surplus)",
+      "value": 27.2,
+      "bench": [
+       null,
+       15
+      ],
+      "txt": "Tu ramasses des gros boosts alors que tu en as déjà beaucoup.",
+      "drill": "Ne prends un gros boost (100) que sous 50 de boost ; sinon laisse-le ou vole celui de l'adversaire."
+     },
+     {
+      "k": "pct_supersonic",
+      "label": "Temps supersonique",
+      "value": 5.7,
+      "bench": [
+       10,
+       null
+      ],
+      "txt": "Tu ne joues pas assez vite.",
+      "drill": "Free play : fais des tours de terrain en restant supersonique (boost court + flips au sol/wavedash) et, en match, garde ta vitesse en rotation au lieu de freiner."
+     }
+    ],
+    "strengths": [
+     {
+      "k": "shooting_pct",
+      "label": "Précision de tir",
+      "value": 100.0,
+      "txt": "Bonne précision devant le but"
+     },
+     {
+      "k": "pct_zero_boost",
+      "label": "Temps à 0 boost",
+      "value": 5.8,
+      "txt": "Rarement à court de boost"
+     },
+     {
+      "k": "pct_most_forward",
+      "label": "Temps en joueur le plus avancé",
+      "value": 26.6,
+      "txt": "Bonnes rotations (peu de surengagement)"
+     }
+    ]
+   }
+  },
+  {
+   "id": "DF0F24BE11F1F02C898FC2A3A9E899C5",
+   "src": "local",
+   "lid": "DF0F24BE11F1F02C898FC2A3A9E899C5",
+   "date": "2026-12-04T20:51:33Z",
+   "playlist": "3v3",
+   "map": "Beckwith Park (Stormy)",
+   "duration": 385,
+   "overtime": false,
+   "team_goals": 3,
+   "opp_goals": 5,
+   "result": "loss",
+   "goals": 3,
+   "assists": 0,
+   "saves": 5,
+   "shots": 4,
+   "score": 894,
+   "mvp": false,
+   "boost_avg": 49.0,
+   "bpm": 343,
+   "rank": null,
+   "rank_tier": null,
+   "rank_div": null,
+   "mmr": null,
+   "rl_id": "DF0F24BE11F1F02C898FC2A3A9E899C5",
+   "m": {
+    "shooting_pct": 75.0,
+    "shots_against": 11,
+    "goals_against": 5,
+    "clears": 6,
+    "centers": 7,
+    "aerial_hits": 0,
+    "bpm": 343,
+    "avg_boost": 49.0,
+    "pct_zero_boost": 17.2,
+    "pct_full_boost": 21.6,
+    "stolen": 233.0,
+    "overfill_pct": 16.8,
+    "small_pads": 36,
+    "big_pads": 18,
+    "avg_speed": 1372.0,
+    "pct_supersonic": 11.9,
+    "pct_slow": 55.3,
+    "pct_ground": 57.9,
+    "pct_high_air": 0.2,
+    "powerslides": 23,
+    "pct_def_third": 60.5,
+    "pct_off_third": 13.6,
+    "pct_behind_ball": 68.8,
+    "pct_most_back": 88.3,
+    "pct_most_forward": 89.9,
+    "pct_closest_ball": 88.9,
+    "dist_mates": 3322.0,
+    "demos": 2,
+    "demos_taken": 0
+   },
+   "name": "443Blood",
+   "bots": false,
+   "analysis": {
+    "weaknesses": [
+     {
+      "k": "pct_most_forward",
+      "label": "Temps en joueur le plus avancé",
+      "value": 89.9,
+      "bench": [
+       null,
+       42
+      ],
+      "txt": "Tu es trop souvent le joueur le plus avancé : risque de double commit.",
+      "drill": "Applique la rotation en « cercle » : après ton touché, sors par le côté et redescends ; laisse le coéquipier le mieux placé jouer la balle."
+     },
+     {
+      "k": "pct_closest_ball",
+      "label": "Temps au plus près de la balle",
+      "value": 88.9,
+      "bench": [
+       null,
+       42
+      ],
+      "txt": "Tu es souvent le plus près de la balle : tendance à « ball chase ».",
+      "drill": "Compte 1-2-3 : si un coéquipier est déjà sur la balle, reste en soutien (2e homme) au lieu d'y aller aussi."
+     },
+     {
+      "k": "pct_most_back",
+      "label": "Temps en dernier défenseur",
+      "value": 88.3,
+      "bench": [
+       20,
+       45
+      ],
+      "txt": "Ton équilibre attaque/défense est déséquilibré.",
+      "drill": "En 3v3, vise ~1/3 du temps en dernier défenseur : alterne 1er, 2e, 3e homme."
+     }
+    ],
+    "strengths": [
+     {
+      "k": "shooting_pct",
+      "label": "Précision de tir",
+      "value": 75.0,
+      "txt": "Bonne précision devant le but"
+     },
+     {
+      "k": "pct_supersonic",
+      "label": "Temps supersonique",
+      "value": 11.9,
+      "txt": "Bonne vitesse de jeu"
+     },
+     {
+      "k": "bpm",
+      "label": "Boost ramassé / min",
+      "value": 343,
+      "txt": "Bon ramassage de boost"
      }
     ]
    }
