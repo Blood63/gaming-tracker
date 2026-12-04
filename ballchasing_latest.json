@@ -3,21 +3,21 @@
  "fetched_at": "2026-12-03T21:35:39+01:00",
  "status": "ok",
  "replays_found": 125,
- "replays_count": 529,
+ "replays_count": 530,
  "playlists": {
   "3v3": {
-   "matches": 281,
+   "matches": 282,
    "wins": 146,
-   "win_rate": 52.0,
-   "goals": 245,
+   "win_rate": 51.8,
+   "goals": 246,
    "assists": 147,
    "saves": 141,
-   "shots": 520,
-   "score_avg": 262.2,
+   "shots": 521,
+   "score_avg": 262.3,
    "goals_avg": 0.87,
-   "shot_pct": 47.1,
+   "shot_pct": 47.2,
    "mvp": 7,
-   "boost_avg": 53.3,
+   "boost_avg": 53.2,
    "rank": null,
    "mmr": null
   },
@@ -258,20 +258,20 @@
   {
    "week": "2026-S49",
    "start": "2026-12-01",
-   "matches": 27,
+   "matches": 28,
    "wins": 15,
    "avg": {
-    "shooting_pct": 22.2,
-    "avg_boost": 55.1,
+    "shooting_pct": 25.0,
+    "avg_boost": 54.7,
     "pct_zero_boost": 12.7,
     "pct_supersonic": 12.4,
-    "pct_behind_ball": 72.6,
-    "pct_def_third": 48.9,
-    "pct_most_forward": 36.7,
-    "bpm": 281.0
+    "pct_behind_ball": 72.4,
+    "pct_def_third": 49.0,
+    "pct_most_forward": 36.8,
+    "bpm": 279.5
    },
-   "saves": 0.85,
-   "goals": 0.41,
+   "saves": 0.82,
+   "goals": 0.43,
    "focus": {
     "k": "pct_full_boost",
     "label": "Temps à 100 boost",
@@ -60781,6 +60781,122 @@
       "label": "Temps à 0 boost",
       "value": 10.7,
       "txt": "Rarement à court de boost"
+     }
+    ]
+   }
+  },
+  {
+   "id": "058EB5C0468E9D097610F187F3DB5C7B",
+   "src": "local",
+   "lid": "058EB5C0468E9D097610F187F3DB5C7B",
+   "date": "2026-12-04T12:17:48Z",
+   "playlist": "3v3",
+   "map": "Farmstead (Pitched)",
+   "duration": 290,
+   "overtime": false,
+   "team_goals": 2,
+   "opp_goals": 5,
+   "result": "loss",
+   "goals": 1,
+   "assists": 0,
+   "saves": 0,
+   "shots": 1,
+   "score": 282,
+   "mvp": false,
+   "boost_avg": 44.5,
+   "bpm": 238,
+   "rank": null,
+   "rank_tier": null,
+   "rank_div": null,
+   "mmr": null,
+   "rl_id": "058EB5C0468E9D097610F187F3DB5C7B",
+   "m": {
+    "shooting_pct": 100.0,
+    "shots_against": 7,
+    "goals_against": 5,
+    "clears": 4,
+    "centers": 4,
+    "aerial_hits": 0,
+    "bpm": 238,
+    "avg_boost": 44.5,
+    "pct_zero_boost": 14.0,
+    "pct_full_boost": 9.9,
+    "stolen": 199.0,
+    "overfill_pct": 1.8,
+    "small_pads": 51,
+    "big_pads": 8,
+    "avg_speed": 1444.0,
+    "pct_supersonic": 12.3,
+    "pct_slow": 54.8,
+    "pct_ground": 64.3,
+    "pct_high_air": 0.9,
+    "powerslides": 16,
+    "pct_def_third": 53.2,
+    "pct_off_third": 22.1,
+    "pct_behind_ball": 68.1,
+    "pct_most_back": 29.6,
+    "pct_most_forward": 40.3,
+    "pct_closest_ball": 36.4,
+    "dist_mates": 3134.0,
+    "demos": 0,
+    "demos_taken": 1
+   },
+   "name": "443Blood",
+   "bots": false,
+   "analysis": {
+    "weaknesses": [
+     {
+      "k": "bpm",
+      "label": "Boost ramassé / min",
+      "value": 238,
+      "bench": [
+       300,
+       null
+      ],
+      "txt": "Tu ramasses peu de boost.",
+      "drill": "Trace tes rotations en passant sur les petites pastilles ; vole les gros boosts adverses quand tu es en attaque."
+     },
+     {
+      "k": "pct_zero_boost",
+      "label": "Temps à 0 boost",
+      "value": 14.0,
+      "bench": [
+       null,
+       12
+      ],
+      "txt": "Tu passes trop de temps sans boost : tu es lent et vulnérable.",
+      "drill": "Après chaque action, repasse par 2-3 petites pastilles avant de revenir ; en free play, fais des tours de terrain en ramassant uniquement les petites pastilles."
+     },
+     {
+      "k": "pct_slow",
+      "label": "Temps à vitesse lente",
+      "value": 54.8,
+      "bench": [
+       null,
+       50
+      ],
+      "txt": "Tu passes beaucoup de temps à vitesse lente.",
+      "drill": "Évite de freiner/attendre : en rotation, flippe au sol pour garder de la vitesse ; entraîne les « half-flips » pour te retourner vite."
+     }
+    ],
+    "strengths": [
+     {
+      "k": "shooting_pct",
+      "label": "Précision de tir",
+      "value": 100.0,
+      "txt": "Bonne précision devant le but"
+     },
+     {
+      "k": "overfill_pct",
+      "label": "Boost gaspillé (surplus)",
+      "value": 1.8,
+      "txt": "Peu de boost gaspillé"
+     },
+     {
+      "k": "avg_boost",
+      "label": "Boost moyen",
+      "value": 44.5,
+      "txt": "Bonne gestion du boost"
      }
     ]
    }
