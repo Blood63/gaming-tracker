@@ -1,6 +1,6 @@
 {
- "v": "d8c25878d41f",
- "at": "2026-12-05T21:41:26+01:00",
+ "v": "6e90cd94a277",
+ "at": "2026-12-06T00:13:20+01:00",
  "f": {
   "history/steam.jsonl": "09b0322793",
   "store.json": "88f76f1d45",
@@ -10,17 +10,17 @@
   "cod_profile.json": "1865e3b77d",
   "cod_ranks.json": "d0b423aa98",
   "setup.json": "97270f7323",
-  "valorant.json": "f6aae4b8b9",
+  "valorant.json": "98b82c13dd",
   "goals.json": "4578cf3573",
   "rocket_league.json": "41747109f8",
-  "ballchasing_latest.json": "a91169ae66",
+  "ballchasing_latest.json": "82a318e616",
   "steam_achievements.json": "032502ce51",
   "rl_local/index.json": "e594131a71",
   "rl_local/summary.json": "05bb796239",
   "rl_local/deep.json": "8fc17418be",
-  "ballchasing_app.json": "e6a77918c0",
+  "ballchasing_app.json": "000505bcec",
   "ballchasing_analysis.json": "ebaaff56ed",
   "steam_latest.json": "6c4e1ed2d4",
-  "home.json": "be5a3bb8f5"
+  "home.json": "cfba7ddb95"
  }
 }
