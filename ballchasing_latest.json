@@ -3,21 +3,21 @@
  "fetched_at": "2026-12-05T00:53:36+01:00",
  "status": "ok",
  "replays_found": 125,
- "replays_count": 543,
+ "replays_count": 545,
  "playlists": {
   "3v3": {
-   "matches": 295,
+   "matches": 297,
    "wins": 152,
-   "win_rate": 51.5,
+   "win_rate": 51.2,
    "goals": 260,
    "assists": 149,
    "saves": 154,
    "shots": 548,
-   "score_avg": 264.1,
+   "score_avg": 262.7,
    "goals_avg": 0.88,
    "shot_pct": 47.4,
    "mvp": 7,
-   "boost_avg": 53.4,
+   "boost_avg": 53.5,
    "rank": null,
    "mmr": null
   },
@@ -258,20 +258,20 @@
   {
    "week": "2026-S49",
    "start": "2026-12-01",
-   "matches": 41,
+   "matches": 43,
    "wins": 21,
    "avg": {
-    "shooting_pct": 29.8,
-    "avg_boost": 55.5,
-    "pct_zero_boost": 12.6,
+    "shooting_pct": 28.4,
+    "avg_boost": 55.8,
+    "pct_zero_boost": 12.5,
     "pct_supersonic": 12.6,
-    "pct_behind_ball": 72.3,
-    "pct_def_third": 49.6,
-    "pct_most_forward": 37.7,
-    "bpm": 274.3
+    "pct_behind_ball": 72.2,
+    "pct_def_third": 49.9,
+    "pct_most_forward": 37.2,
+    "bpm": 272.6
    },
-   "saves": 0.88,
-   "goals": 0.63,
+   "saves": 0.84,
+   "goals": 0.6,
    "focus": {
     "k": "pct_full_boost",
     "label": "Temps à 100 boost",
@@ -61946,6 +61946,122 @@
    }
   },
   {
+   "id": "AFFDA72211F1F0319A1F14B1066AC2C0",
+   "src": "local",
+   "lid": "AFFDA72211F1F0319A1F14B1066AC2C0",
+   "date": "2026-12-04T21:26:02Z",
+   "playlist": "3v3",
+   "map": "Mannfield (Night)",
+   "duration": 259,
+   "overtime": false,
+   "team_goals": 0,
+   "opp_goals": 3,
+   "result": "loss",
+   "goals": 0,
+   "assists": 0,
+   "saves": 0,
+   "shots": 0,
+   "score": 102,
+   "mvp": false,
+   "boost_avg": 64.0,
+   "bpm": 265,
+   "rank": null,
+   "rank_tier": null,
+   "rank_div": null,
+   "mmr": null,
+   "rl_id": "AFFDA72211F1F0319A1F14B1066AC2C0",
+   "m": {
+    "shooting_pct": 0.0,
+    "shots_against": 3,
+    "goals_against": 3,
+    "clears": 2,
+    "centers": 4,
+    "aerial_hits": 0,
+    "bpm": 265,
+    "avg_boost": 64.0,
+    "pct_zero_boost": 11.1,
+    "pct_full_boost": 30.1,
+    "stolen": 233.0,
+    "overfill_pct": 22.2,
+    "small_pads": 33,
+    "big_pads": 10,
+    "avg_speed": 1557.0,
+    "pct_supersonic": 17.6,
+    "pct_slow": 40.7,
+    "pct_ground": 59.1,
+    "pct_high_air": 1.4,
+    "powerslides": 8,
+    "pct_def_third": 49.6,
+    "pct_off_third": 19.8,
+    "pct_behind_ball": 76.2,
+    "pct_most_back": 37.7,
+    "pct_most_forward": 28.3,
+    "pct_closest_ball": 28.4,
+    "dist_mates": 2737.0,
+    "demos": 0,
+    "demos_taken": 1
+   },
+   "name": "443Blood",
+   "bots": false,
+   "analysis": {
+    "weaknesses": [
+     {
+      "k": "pct_full_boost",
+      "label": "Temps à 100 boost",
+      "value": 30.1,
+      "bench": [
+       null,
+       14
+      ],
+      "txt": "Tu gardes ton boost plein trop longtemps (boost « dormant »).",
+      "drill": "Utilise ton boost dès 100 pour gagner en vitesse ou mettre la pression ; vise à arriver à la balle avec 30-60 de boost."
+     },
+     {
+      "k": "shooting_pct",
+      "label": "Précision de tir",
+      "value": 0.0,
+      "bench": [
+       30,
+       null
+      ],
+      "txt": "Tes tirs manquent souvent le cadre.",
+      "drill": "Training packs de tir débutant/intermédiaire (menu Entraînement › Packs de la communauté, recherche « shooting ») et 10 min de free play à frapper la balle au sol vers le but en visant les coins."
+     },
+     {
+      "k": "overfill_pct",
+      "label": "Boost gaspillé (surplus)",
+      "value": 22.2,
+      "bench": [
+       null,
+       15
+      ],
+      "txt": "Tu ramasses des gros boosts alors que tu en as déjà beaucoup.",
+      "drill": "Ne prends un gros boost (100) que sous 50 de boost ; sinon laisse-le ou vole celui de l'adversaire."
+     }
+    ],
+    "strengths": [
+     {
+      "k": "pct_supersonic",
+      "label": "Temps supersonique",
+      "value": 17.6,
+      "txt": "Bonne vitesse de jeu"
+     },
+     {
+      "k": "pct_most_forward",
+      "label": "Temps en joueur le plus avancé",
+      "value": 28.3,
+      "txt": "Bonnes rotations (peu de surengagement)"
+     },
+     {
+      "k": "pct_closest_ball",
+      "label": "Temps au plus près de la balle",
+      "value": 28.4,
+      "txt": "Tu laisses jouer tes coéquipiers"
+     }
+    ]
+   }
+  },
+  {
    "id": "01DF00E54C67647B5EBE54832E636CD8",
    "src": "local",
    "lid": "01DF00E54C67647B5EBE54832E636CD8",
@@ -62162,6 +62278,116 @@
       "label": "Boost gaspillé (surplus)",
       "value": 9.4,
       "txt": "Peu de boost gaspillé"
+     }
+    ]
+   }
+  },
+  {
+   "id": "DD72CBF011F1F0B957A5C987C1621AB2",
+   "src": "local",
+   "lid": "DD72CBF011F1F0B957A5C987C1621AB2",
+   "date": "2026-12-05T13:40:50Z",
+   "playlist": "3v3",
+   "map": "Farmstead (Pitched)",
+   "duration": 130,
+   "overtime": false,
+   "team_goals": 0,
+   "opp_goals": 3,
+   "result": "loss",
+   "goals": 0,
+   "assists": 0,
+   "saves": 0,
+   "shots": 0,
+   "score": 2,
+   "mvp": false,
+   "boost_avg": 62.8,
+   "bpm": 210,
+   "rank": null,
+   "rank_tier": null,
+   "rank_div": null,
+   "mmr": null,
+   "rl_id": "DD72CBF011F1F0B957A5C987C1621AB2",
+   "m": {
+    "shooting_pct": 0.0,
+    "shots_against": 4,
+    "goals_against": 3,
+    "clears": 0,
+    "centers": 0,
+    "aerial_hits": 1,
+    "bpm": 210,
+    "avg_boost": 62.8,
+    "pct_zero_boost": 10.0,
+    "pct_full_boost": 26.0,
+    "stolen": 24.0,
+    "overfill_pct": 23.6,
+    "small_pads": 14,
+    "big_pads": 4,
+    "avg_speed": 1418.0,
+    "pct_supersonic": 9.2,
+    "pct_slow": 53.7,
+    "pct_ground": 57.0,
+    "pct_high_air": 1.2,
+    "powerslides": 6,
+    "pct_def_third": 61.9,
+    "pct_off_third": 11.0,
+    "pct_behind_ball": 63.1,
+    "pct_most_back": 34.1,
+    "pct_most_forward": 24.9,
+    "pct_closest_ball": 45.4,
+    "dist_mates": 3405.0,
+    "demos": 0,
+    "demos_taken": 0
+   },
+   "name": "443Blood",
+   "bots": false,
+   "analysis": {
+    "weaknesses": [
+     {
+      "k": "shooting_pct",
+      "label": "Précision de tir",
+      "value": 0.0,
+      "bench": [
+       30,
+       null
+      ],
+      "txt": "Tes tirs manquent souvent le cadre.",
+      "drill": "Training packs de tir débutant/intermédiaire (menu Entraînement › Packs de la communauté, recherche « shooting ») et 10 min de free play à frapper la balle au sol vers le but en visant les coins."
+     },
+     {
+      "k": "pct_full_boost",
+      "label": "Temps à 100 boost",
+      "value": 26.0,
+      "bench": [
+       null,
+       14
+      ],
+      "txt": "Tu gardes ton boost plein trop longtemps (boost « dormant »).",
+      "drill": "Utilise ton boost dès 100 pour gagner en vitesse ou mettre la pression ; vise à arriver à la balle avec 30-60 de boost."
+     },
+     {
+      "k": "overfill_pct",
+      "label": "Boost gaspillé (surplus)",
+      "value": 23.6,
+      "bench": [
+       null,
+       15
+      ],
+      "txt": "Tu ramasses des gros boosts alors que tu en as déjà beaucoup.",
+      "drill": "Ne prends un gros boost (100) que sous 50 de boost ; sinon laisse-le ou vole celui de l'adversaire."
+     }
+    ],
+    "strengths": [
+     {
+      "k": "pct_most_forward",
+      "label": "Temps en joueur le plus avancé",
+      "value": 24.9,
+      "txt": "Bonnes rotations (peu de surengagement)"
+     },
+     {
+      "k": "pct_zero_boost",
+      "label": "Temps à 0 boost",
+      "value": 10.0,
+      "txt": "Rarement à court de boost"
      }
     ]
    }
