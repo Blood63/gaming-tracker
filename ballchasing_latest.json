@@ -3,19 +3,19 @@
  "fetched_at": "2026-12-06T02:19:00+01:00",
  "status": "ok",
  "replays_found": 125,
- "replays_count": 551,
+ "replays_count": 552,
  "playlists": {
   "3v3": {
-   "matches": 303,
+   "matches": 304,
    "wins": 156,
-   "win_rate": 51.5,
-   "goals": 269,
+   "win_rate": 51.3,
+   "goals": 270,
    "assists": 150,
    "saves": 160,
-   "shots": 561,
+   "shots": 565,
    "score_avg": 264.8,
    "goals_avg": 0.89,
-   "shot_pct": 48.0,
+   "shot_pct": 47.8,
    "mvp": 7,
    "boost_avg": 53.5,
    "rank": null,
@@ -258,20 +258,20 @@
   {
    "week": "2026-S49",
    "start": "2026-12-01",
-   "matches": 49,
+   "matches": 50,
    "wins": 25,
    "avg": {
-    "shooting_pct": 29.7,
-    "avg_boost": 55.9,
-    "pct_zero_boost": 12.5,
-    "pct_supersonic": 12.6,
-    "pct_behind_ball": 72.6,
-    "pct_def_third": 50.4,
+    "shooting_pct": 29.6,
+    "avg_boost": 55.8,
+    "pct_zero_boost": 12.6,
+    "pct_supersonic": 12.8,
+    "pct_behind_ball": 72.5,
+    "pct_def_third": 50.3,
     "pct_most_forward": 36.5,
-    "bpm": 274.9
+    "bpm": 276.4
    },
-   "saves": 0.86,
-   "goals": 0.71,
+   "saves": 0.84,
+   "goals": 0.72,
    "focus": {
     "k": "pct_full_boost",
     "label": "Temps à 100 boost",
@@ -63316,6 +63316,122 @@
       "label": "Temps derrière la balle",
       "value": 70.8,
       "txt": "Bon placement derrière la balle"
+     }
+    ]
+   }
+  },
+  {
+   "id": "E1FF3FAB49D72C7BBFFF73A763D628FD",
+   "src": "local",
+   "lid": "E1FF3FAB49D72C7BBFFF73A763D628FD",
+   "date": "2026-12-06T18:09:42Z",
+   "playlist": "3v3",
+   "map": "Paname Dusk",
+   "duration": 345,
+   "overtime": false,
+   "team_goals": 1,
+   "opp_goals": 3,
+   "result": "loss",
+   "goals": 1,
+   "assists": 0,
+   "saves": 0,
+   "shots": 4,
+   "score": 274,
+   "mvp": false,
+   "boost_avg": 52.7,
+   "bpm": 350,
+   "rank": null,
+   "rank_tier": null,
+   "rank_div": null,
+   "mmr": null,
+   "rl_id": "E1FF3FAB49D72C7BBFFF73A763D628FD",
+   "m": {
+    "shooting_pct": 25.0,
+    "shots_against": 5,
+    "goals_against": 3,
+    "clears": 2,
+    "centers": 4,
+    "aerial_hits": 0,
+    "bpm": 350,
+    "avg_boost": 52.7,
+    "pct_zero_boost": 16.3,
+    "pct_full_boost": 21.2,
+    "stolen": 489.0,
+    "overfill_pct": 8.8,
+    "small_pads": 44,
+    "big_pads": 17,
+    "avg_speed": 1581.0,
+    "pct_supersonic": 18.4,
+    "pct_slow": 41.8,
+    "pct_ground": 58.0,
+    "pct_high_air": 0.9,
+    "powerslides": 38,
+    "pct_def_third": 46.7,
+    "pct_off_third": 25.1,
+    "pct_behind_ball": 67.7,
+    "pct_most_back": 30.5,
+    "pct_most_forward": 36.9,
+    "pct_closest_ball": 34.4,
+    "dist_mates": 3626.0,
+    "demos": 0,
+    "demos_taken": 0
+   },
+   "name": "443Blood",
+   "bots": false,
+   "analysis": {
+    "weaknesses": [
+     {
+      "k": "pct_full_boost",
+      "label": "Temps à 100 boost",
+      "value": 21.2,
+      "bench": [
+       null,
+       14
+      ],
+      "txt": "Tu gardes ton boost plein trop longtemps (boost « dormant »).",
+      "drill": "Utilise ton boost dès 100 pour gagner en vitesse ou mettre la pression ; vise à arriver à la balle avec 30-60 de boost."
+     },
+     {
+      "k": "pct_zero_boost",
+      "label": "Temps à 0 boost",
+      "value": 16.3,
+      "bench": [
+       null,
+       12
+      ],
+      "txt": "Tu passes trop de temps sans boost : tu es lent et vulnérable.",
+      "drill": "Après chaque action, repasse par 2-3 petites pastilles avant de revenir ; en free play, fais des tours de terrain en ramassant uniquement les petites pastilles."
+     },
+     {
+      "k": "avg_boost",
+      "label": "Boost moyen",
+      "value": 52.7,
+      "bench": [
+       28,
+       45
+      ],
+      "txt": "Gestion du boost à revoir.",
+      "drill": "Joue « Boost minimum » : ramasse surtout les petites pastilles sur ton trajet et ne roule pas en boostant à fond sans raison."
+     }
+    ],
+    "strengths": [
+     {
+      "k": "pct_supersonic",
+      "label": "Temps supersonique",
+      "value": 18.4,
+      "txt": "Bonne vitesse de jeu"
+     },
+     {
+      "k": "overfill_pct",
+      "label": "Boost gaspillé (surplus)",
+      "value": 8.8,
+      "txt": "Peu de boost gaspillé"
+     },
+     {
+      "k": "pct_closest_ball",
+      "label": "Temps au plus près de la balle",
+      "value": 34.4,
+      "txt": "Tu laisses jouer tes coéquipiers"
      }
     ]
    }
