@@ -4,6 +4,10 @@ Suivi de mes stats Steam, Valorant, Rocket League + COD Mobile (saisie dans l'ap
 ## Relevés automatiques (heure de Paris)
 - **Valorant** (HenrikDev) et **Rocket League** (replays ballchasing) : tous les jours à **18:00** et **01:00**.
 - **Steam** (temps de jeu, succès, boutique) : **mercredi** et **dimanche** à **00:00**.
+- GitHub retarde les crons (parfois de plus de 15 h). Chaque créneau est donc une **fenêtre** sans trou ni chevauchement (Valorant : [13:00, 21:00) = « 18:00 », [21:00, 13:00) = « 01:00 » ; Steam : [mardi 20:30, samedi 20:30) = « mercredi », [samedi 20:30, mardi 20:30) = « dimanche ») : plusieurs passages de cron par fenêtre, mais **un seul relevé** (`tools/cron_gate.py`). Un relevé Steam incomplet est réessayé (3 essais max) et n'écrase jamais un bon relevé.
+- Après chaque relevé publié, le workflow lance **Pages** explicitement (`gh workflow run pages.yml`). Attention : le nom d'un workflow listé dans le filtre `workflow_run` de `pages.yml` ne doit contenir ni `+`, ni `*`, ni `?`, ni `[` `]` `!` (ce sont des motifs : le workflow ne déclencherait jamais Pages).
+- **Veille** : `watchdog.yml` (4 fois par jour) lance `tools/check_freshness.py` : run rouge (e-mail GitHub) si un créneau reste sans relevé ; tableau des 7 derniers jours dans le résumé du run. L'appli affiche aussi un bandeau « Relevé en retard » sur les onglets Valorant et Steam.
+- Les listes de crons de `valorant.yml` et `fetch.yml` sont **générées** par `python3 -c "import sys;sys.path.insert(0,'tools');import cron_gate as g;print(*g.crons('valorant'),sep='\n')"` (un test vérifie qu'elles correspondent).
 - tracker.gg n'est plus interrogé (clé refusée) ; les anciens fichiers `history/valorant.jsonl` et `history/rocket_league.jsonl` sont conservés tels quels.
 
 ## Chargement

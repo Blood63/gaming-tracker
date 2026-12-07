@@ -375,3 +375,26 @@ function valTips(matches,opt={}){const N=opt.n||20,MIN=opt.min||MIN_SAMPLE,all=v
   if(tips.some(t=>t.k=='adr')&&tips.some(t=>t.k=='acs')){const a=tips.find(t=>t.k=='adr'),c=tips.find(t=>t.k=='acs');tips.splice(tips.indexOf(a.gap>=c.gap?c:a),1)}
   tips.sort((a,b)=>b.gap-a.gap);
   return{few:false,n:R.length,main,role,goal:gT,refN:ref.n,me,tips:tips.slice(0,opt.max||6),strong:strong.sort((a,b)=>Math.abs(b.v-b.ref)/b.ref-Math.abs(a.v-a.ref)/a.ref).slice(0,3)}}
+
+/* ========== relevés planifiés : fenêtres de créneaux et retard (miroir de tools/cron_gate.py, heure de Paris) ========== */
+/* Valorant/RL : [13:00, 21:00) = créneau « 18:00 », [21:00, 13:00 le lendemain) = « 01:00 ». Steam : [mardi 20:30, samedi 20:30) = « mercredi 00:00 »,
+   [samedi 20:30, mardi 20:30) = « dimanche 00:00 ». Fenêtres sans trou ni chevauchement : un seul relevé par fenêtre. */
+const SNAP_STARTS={valorant:[[null,13,0],[null,21,0]],steam:[[1,20,30],[5,20,30]]};
+const SNAP_GRACE={valorant:8*36e5,steam:24*36e5};   // retard toléré après l'ouverture de la fenêtre (le cron GitHub traîne souvent de plusieurs heures)
+const parisAt=(y,m,d,h,mi)=>{const g=Date.UTC(y,m-1,d,h,mi);let t=g-tzOff(g);t=g-tzOff(t);return t};
+/* ouvertures de fenêtre (ms UTC, ordre croissant) comprises dans [a, b] */
+function snapStarts(kind,a,b){const out=[],[y,m,d]=parisYMD(a);
+  for(let i=-1;;i++){const u=new Date(Date.UTC(y,m-1,d+i)),Y=u.getUTCFullYear(),M=u.getUTCMonth()+1,D2=u.getUTCDate(),wd=(u.getUTCDay()+6)%7;
+    if(Date.UTC(Y,M-1,D2)>b+864e5)break;
+    for(const[w,h,mi]of SNAP_STARTS[kind]){if(w!=null&&w!=wd)continue;const t=parisAt(Y,M,D2,h,mi);if(t>=a&&t<=b)out.push(t)}}
+  return out.sort((x,y2)=>x-y2)}
+/* ouverture de la fenêtre en cours à l'instant now */
+function snapSlotStart(kind,now){const s=snapStarts(kind,now-9*864e5,now);return s.length?s.at(-1):null}
+/* null si le dernier relevé couvre le créneau en cours (ou si rien à comparer) ; sinon {slot: ouverture du créneau sans relevé, late: ms de retard} */
+function snapOverdue(kind,fetchedMs,nowMs){
+  if(fetchedMs==null||isNaN(fetchedMs)||nowMs==null)return null;
+  const cur=snapSlotStart(kind,nowMs);if(cur==null||fetchedMs>=cur)return null;
+  const prev=snapSlotStart(kind,cur-1);
+  if(prev!=null&&fetchedMs<prev)return{slot:prev,late:nowMs-prev};     // le créneau précédent n'a jamais été relevé
+  if(nowMs>=cur+SNAP_GRACE[kind])return{slot:cur,late:nowMs-cur};
+  return null}

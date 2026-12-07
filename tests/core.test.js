@@ -417,3 +417,36 @@ test('top 15 n°6 : palier Valorant échappé, couleur de style filtrée',()=>{
   assert.equal(run("safeCol('\"><script>')"),'');
   assert.equal(run("safeCol({})"),'');
 });
+
+/* ---- créneaux de relevé et retard (check-up du 7 déc. 2026) ---- */
+const P=(y,m,d,h,mi=0)=>run(`parisAt(${y},${m},${d},${h},${mi})`);
+test('snapSlotStart : fenêtres Valorant sans trou ni chevauchement',()=>{
+  const s=t=>run(`snapSlotStart('valorant',${t})`);
+  assert.equal(s(P(2026,12,7,12,59)),P(2026,12,6,21));
+  assert.equal(s(P(2026,12,7,13)),P(2026,12,7,13));
+  assert.equal(s(P(2026,12,7,20,59)),P(2026,12,7,13));
+  assert.equal(s(P(2026,12,7,21)),P(2026,12,7,21));
+  assert.equal(s(P(2026,12,8,0,30)),P(2026,12,7,21));
+});
+test('snapSlotStart : Steam mardi/samedi 20:30, et changement d\'heure',()=>{
+  const s=t=>run(`snapSlotStart('steam',${t})`);
+  assert.equal(s(P(2026,12,2,16,47)),P(2026,12,1,20,30));
+  assert.equal(s(P(2026,12,5,20,29)),P(2026,12,1,20,30));
+  assert.equal(s(P(2026,12,5,20,30)),P(2026,12,5,20,30));
+  assert.equal(s(P(2026,12,7,11)),P(2026,12,5,20,30));
+  assert.equal(run(`snapSlotStart('valorant',${P(2026,10,26,12)})`),P(2026,10,25,21));   // 25 oct. 2026 : fin de l'heure d'été
+});
+test('snapOverdue : ok, en attente, en retard, créneau précédent perdu',()=>{
+  const o=(k,f,n)=>run(`snapOverdue('${k}',${f},${n})`);
+  assert.equal(o('valorant',P(2026,12,6,21,43),P(2026,12,7,0,19)),null);          // relevé de la fenêtre en cours
+  assert.equal(o('valorant',P(2026,12,6,21,43),P(2026,12,7,13,30)),null);         // nouvelle fenêtre ouverte depuis 30 min : on attend
+  const late=o('valorant',P(2026,12,6,21,43),P(2026,12,7,21,30));                 // fenêtre 13:00 jamais relevée
+  assert.equal(late.slot,P(2026,12,7,13));
+  const lost=o('valorant',P(2026,12,5,22),P(2026,12,7,14));                       // le créneau du 6/12 21:00 est perdu
+  assert.equal(lost.slot,P(2026,12,6,21));
+  assert.equal(o('valorant',null,Date.now()),null);
+  assert.equal(o('steam',P(2026,12,2,16,47),P(2026,12,6,0)),null);                // Steam : relevé de la fenêtre mardi→samedi
+  assert.equal(o('steam',P(2026,12,2,16,47),P(2026,12,6,10)),null);                // grace 24 h pas encore écoulée
+  assert.equal(o('steam',P(2026,12,2,16,47),P(2026,12,7,10)).slot,P(2026,12,5,20,30));
+  assert.equal(o('steam',P(2026,12,2,16,47),P(2026,12,5,23)),null);               // sat. 20:30 + 24 h de grâce non écoulées
+});

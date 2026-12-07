@@ -6,6 +6,9 @@ const dfmt=o=>{const f=new Intl.DateTimeFormat('fr-FR',{...TZ,...o});return s=>{
 const fdate0=dfmt({day:'numeric',month:'short',year:'numeric'}),fhm0=dfmt({day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}),fshort0=dfmt({day:'numeric',month:'short'});
 const fdate=s=>s?fdate0(s):'—';
 const fhm=s=>s?fhm0(s).replace(',',' à'):'—'; // date + heure réelle (heure de Paris)
+/* alerte « relevé en retard » : le créneau en cours (ou le précédent) n'a pas de relevé après le délai de grâce — snapOverdue (core.js) */
+const snapBanner=(kind,at)=>{const o=snapOverdue(kind,Date.parse(at),Date.now());if(!o)return'';
+  return `<p class="pill warn" id="snap-late" role="status">⚠️ Relevé ${kind=='steam'?'Steam':'Valorant'} en retard : rien depuis le ${fhm(at)}. Le créneau ouvert le ${fhm(new Date(o.slot).toISOString())} n'a pas encore de relevé (GitHub retarde parfois le robot) ; il sera rattrapé automatiquement au prochain passage.</p>`};
 const fshort=s=>s?fshort0(s):'—';
 const ago=t=>{const d=Math.floor((Date.now()-t)/864e5);return d<=0?"aujourd'hui":d==1?'hier':d<30?`il y a ${d} j`:d<365?`il y a ${Math.round(d/30)} mois`:`il y a ${Math.round(d/365)} an(s)`};
 // Clé de cache = empreinte des données (build.json, régénéré par les robots à chaque changement) : un seul fichier en cache par version,
@@ -56,12 +59,20 @@ const chart=(el,cfg)=>{if(!el)return;try{
   cfg.options=cfg.options||{};const type=cfg.type||cfg.data?.datasets?.[0]?.type||'line',arc=['doughnut','pie','polarArea'].includes(type);
   cfg.options.interaction=arc?{mode:'nearest',intersect:true,axis:'xy'}:{mode:'index',intersect:false,axis:'x'};
   cfg.options.plugins=cfg.options.plugins||{};cfg.options.plugins.tooltip={...(cfg.options.plugins.tooltip||{}),enabled:false};
-  const read=document.createElement('div');read.className='chart-read';read.innerHTML='<span class="mut">👆 Glisse sur le graphique (ou touche un point / une part) pour voir ses valeurs.</span>';const host=el.closest('.chart')||el.parentNode;if(host.previousElementSibling?.classList.contains('chart-read'))host.previousElementSibling.remove();host.parentNode.insertBefore(read,host);if(arc&&host.offsetHeight<300)host.style.height='300px';
+  const read=document.createElement('div');read.className='chart-read';read.innerHTML='<span class="mut">👆 Glisse sur le graphique (ou touche un point / une part) pour voir ses valeurs.</span>';const host=el.closest('.chart')||el.parentNode;
+  // Dans une grille (.two : 2 colonnes sur ordinateur) le cadre de lecture ne doit PAS être un frère du graphique : il deviendrait une 3e cellule
+  // (grand cadre vide à côté du beignet, check-up du 7 déc. 2026). Il est alors rangé dans la carte, au-dessus du canvas.
+  const card=host.classList.contains('chart')&&!!host.parentNode&&/grid|flex/.test(getComputedStyle(host.parentNode).display);
+  if(card){host.querySelectorAll(':scope>.chart-read').forEach(x=>x.remove());host.classList.add('in-card');host.classList.toggle('arc',arc);
+    let cv=el.parentNode;if(!cv.classList.contains('chart-cv')){cv=document.createElement('div');cv.className='chart-cv';el.parentNode.insertBefore(cv,el);cv.appendChild(el)}
+    host.insertBefore(read,cv)}
+  else{if(host.previousElementSibling?.classList.contains('chart-read'))host.previousElementSibling.remove();host.parentNode.insertBefore(read,host);if(arc&&host.offsetHeight<300)host.style.height='300px'}
   cfg.options.layout={padding:{top:2,bottom:2},...(cfg.options.layout||{})};
   cfg.options.plugins.legend={...(cfg.options.plugins.legend||{}),labels:{usePointStyle:true,pointStyle:'circle',boxWidth:7,boxHeight:7,padding:10,font:{size:11},...((cfg.options.plugins.legend||{}).labels||{})}};
   if(cfg.options.scales)for(const[k,v]of Object.entries(cfg.options.scales)){v.ticks={font:{size:11},maxTicksLimit:k=='x'?6:8,...(v.ticks||{})}}
   const mk=()=>{if(!el.isConnected||!read.isConnected)return;Chart.getChart(el)?.destroy();const ch=new Chart(el,cfg);ch.$read=read;charts.push(ch);bindCursor(ch,arc);
-  // valeur par défaut : dernier point, pour que le cadre ne soit jamais vide
+  // valeur par défaut : dernier point, pour que le cadre ne soit jamais vide (pas pour un beignet : « dernière part » n'a pas de sens)
+  if(arc)return;
   const n=Math.max(0,...cfg.data.datasets.map(d=>(d.data||[]).length));for(let i=n-1;i>=0;i--){const els=cfg.data.datasets.map((d,di)=>({datasetIndex:di,index:i})).filter(e=>cfg.data.datasets[e.datasetIndex].data[i]!=null);if(els.length){ch.setActiveElements(els);showRead(ch,els);ch.draw();break}}};
   const q=()=>{chartQ.push(()=>{try{mk()}catch(e){console.error(e)}});if(!chartQ.t)chartQ.t=requestAnimationFrame(()=>setTimeout(chartRun,0))},start=()=>{if(window.Chart)q();else loadChart().then(q,()=>{if(read.isConnected)read.innerHTML='<span class="mut">Graphique indisponible hors connexion.</span>'})};
   // top 15 n°8 : le graphique n'est construit que lorsque son canvas approche de l'écran (une page RL en compte une dizaine)
@@ -389,7 +400,7 @@ function valPage(){
   const V=D.vh,M=V.mmr,A=V.account,all=V.matches,f=sessionStorage.getItem('valQ')||'Competitive';
   const m=f=='all'?all:all.filter(x=>x.mode==f),g=vAgg(m),H=V.mmr_history,last=all.at(-1);
   const modes=[...new Set(all.map(x=>x.mode))];
-  let h=`${valHero(A,M)}
+  let h=`${valHero(A,M)}${snapBanner('valorant',V.fetched_at)}
   <div class="glass pad" style="display:flex;gap:1rem;align-items:center;margin-top:.7rem">${vIcon(M.tier_id,64)}<div style="flex:1;min-width:0"><div class="mut" style="font-size:.8rem">RANG ACTUEL</div><div style="font-size:1.4rem;font-weight:800">${esc(vTier(M.tier))} · ${fnum(M.rr)} RR</div>${bar(M.rr)}
    <div class="mut" style="font-size:.85rem;margin-top:.3rem">Dernier match : <b class="${M.last_change>0?'up':M.last_change<0?'down':''}">${M.last_change>0?'+':''}${fnum(M.last_change)} RR</b> · Rang max : ${vIcon(M.peak_id,20)} <b>${esc(vTier(M.peak))}</b>${M.peak_season?' ('+esc(M.peak_season.toUpperCase())+')':''}</div></div></div>
   <h2>Statistiques</h2><div class="seg" id="vq">${[['Competitive','Compétition'],['all','Tout'],...modes.filter(x=>x!='Competitive').map(x=>[x,vMode(x)])].map(([k,n])=>`<button class="${k==f?'on':''}" data-q="${esc(k)}">${esc(n)} (${k=='all'?all.length:all.filter(x=>x.mode==k).length})</button>`).join('')}</div>
@@ -777,8 +788,15 @@ async function storageFill(){const el=$('#stor');if(!el)return;const fmt=b=>b==n
   let rows='';try{const ls={};let tot=0;for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i),v=localStorage.getItem(k)||'';ls[k]=(ls[k]||0)+v.length*2;tot+=v.length*2}
     rows+=Object.entries(ls).sort((a,b)=>b[1]-a[1]).map(([k,v])=>`<span>${esc(k)}</span><span>${fmt(v)}</span>`).join('')+`<span><b>Total local (app)</b></span><span><b>${fmt(tot)}</b></span>`}catch(e){rows+='<span>Stockage local</span><span>indisponible</span>'}
   if(navigator.storage&&navigator.storage.estimate){try{const e=await navigator.storage.estimate();rows+=`<span>Utilisé par ce site (navigateur)</span><span>${fmt(e.usage)}</span><span>Quota du navigateur (estimation)</span><span>${fmt(e.quota)}</span><span>Restant (estimation)</span><span>${e.quota!=null?fmt(Math.max(0,e.quota-(e.usage||0))):'—'}</span>`}catch(e){}}
-  try{const r=await fetch('https://api.github.com/repos/Blood63/gaming-tracker');if(r.ok){const j=await r.json();rows+=`<span>Taille du dépôt GitHub (API publique)</span><span>${fmt((j.size||0)*1024)}</span>`}}catch(e){}
-  el.innerHTML=`<div class="kv">${rows||'<span>Aucune mesure disponible</span><span>—</span>'}</div>`}
+  // Taille du dépôt : l'API GitHub publique est limitée (60 appels/h par adresse IP → erreur 403 dans la console). Plus d'appel automatique :
+  // mesure à la demande (bouton), mémorisée 24 h.
+  let rs=null;try{rs=JSON.parse(localStorage.getItem('gt-reposz')||'null')}catch(e){}
+  const fresh=rs&&rs.size!=null&&Date.now()-rs.at<864e5;
+  rows+=`<span>Taille du dépôt GitHub (API publique)</span><span>${fresh?fmt(rs.size*1024):rs&&rs.err?'indisponible (limite GitHub)':'—'} <button class="btn" id="reposz" type="button" style="min-height:44px;padding:0 .8rem;font-size:.85rem">${fresh?'Actualiser':'Mesurer'}</button></span>`;
+  el.innerHTML=`<div class="kv">${rows||'<span>Aucune mesure disponible</span><span>—</span>'}</div>`;
+  const rb=$('#reposz');if(rb)rb.onclick=async()=>{rb.disabled=true;rb.textContent='Mesure…';let o;
+    try{const r=await fetch('https://api.github.com/repos/Blood63/gaming-tracker');o=r.ok?{at:Date.now(),size:(await r.json()).size||0}:{at:Date.now(),err:r.status}}catch(e){o={at:Date.now(),err:1}}
+    try{localStorage.setItem('gt-reposz',JSON.stringify(o))}catch(e){}storageFill()}}
 
 /* Temps de jeu Steam depuis history/steam.jsonl (deltas playtime_forever, calculé) */
 function bindPlayRows(){setTimeout(()=>$$('tr[data-g]').forEach(r=>r.onclick=()=>go('#/steam/'+r.dataset.g)),0)}
@@ -789,6 +807,7 @@ function steamPlaytimeHTML(){
   const rows=D.games.map(g=>{const a=(win.games||[]).find(x=>x.appid==g.appid),b=(last.games||[]).find(x=>x.appid==g.appid);if(!a||!b)return null;const d=pf(b)-pf(a);return{name:g.name,appid:g.appid,d,ach:(b.ach_unlocked||0)-(a.ach_unlocked||0)}}).filter(x=>x&&(x.d>0||x.ach>0)).sort((a,b)=>b.d-a.d);
   const tot=rows.reduce((s,x)=>s+x.d,0);
   return `<h2>Temps de jeu ${base7?'cette semaine':'depuis le premier relevé'} (calculé)</h2>
+  ${snapBanner('steam',last.fetched_at)}
   ${base7?'':`<p class="pill warn">Historique Steam encore court (premier relevé le ${fdate(H[0].fetched_at)}) : la comparaison « 7 jours » ne sera fiable qu'après le ${fdate(new Date(new Date(H[0].fetched_at).getTime()+7*864e5))}. En attendant, deltas depuis le premier relevé.</p>`}
   ${rows.length?`<div class="stats">${stat('Total joué',fnum(tot/60,1)+' h',`${rows.length} jeu${rows.length>1?'x':''} · du ${fshort(win.fetched_at)} au ${fshort(last.fetched_at)}`)}${stat('Jeu n°1',esc(rows[0].name),fnum(rows[0].d/60,1)+' h')}</div>
   <div class="glass tbl" style="margin-top:.6rem"><table><tr><th>Jeu</th><th>Temps</th><th>Succès</th></tr>${rows.map(x=>`<tr data-g="${x.appid}" style="cursor:pointer"><td><b>${esc(x.name)}</b></td><td>${x.d>=60?fnum(x.d/60,1)+' h':fnum(x.d,0)+' min'}</td><td>${x.ach>0?'+'+x.ach:'—'}</td></tr>`).join('')}</table></div>`:'<div class="glass empty">Aucun temps de jeu supplémentaire entre les relevés.</div>'}`;
