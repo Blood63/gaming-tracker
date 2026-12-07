@@ -1,0 +1,27 @@
+name: Veille des relevés
+# Alerte (run rouge = e-mail GitHub) si un créneau de relevé est resté sans relevé : Valorant/RL 18:00 et 01:00, Steam mercredi et dimanche 00:00.
+# Écrit aussi le tableau des 7 derniers jours (ok / manqué / doublon) dans le résumé du run. Ne modifie rien.
+# GitHub retarde les crons : 4 passages par jour, un seul suffit à détecter un retard.
+on:
+  schedule:
+    - cron: "23 5 * * *"
+    - cron: "23 11 * * *"
+    - cron: "23 17 * * *"
+    - cron: "23 22 * * *"
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: watchdog
+  cancel-in-progress: true
+jobs:
+  freshness:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v5
+        with: { fetch-depth: 0 }
+      - name: Créneaux sans relevé ?
+        env: { TZ: Europe/Paris }
+        # --ignore-before : les créneaux perdus avant le correctif du 7 déc. 2026 restent visibles dans le tableau sans rougir le run
+        run: python3 tools/check_freshness.py --ignore-before 2026-12-08T00:00:00+01:00

@@ -15,8 +15,12 @@ on:
       - "tools/**"
       - ".github/workflows/tests.yml"
   # contrôle hebdomadaire des données publiées (doublons, vie privée, secrets) : les poussées de données des robots ne lancent pas ce workflow
+  # GitHub retarde ou saute des crons : passages de secours le lundi 12:37 et le mardi 07:37 UTC, sautés (job « gate ») si un contrôle
+  # planifié a déjà réussi dans les 5 derniers jours (donc un seul vrai contrôle par semaine en temps normal).
   schedule:
     - cron: "37 7 * * 1"
+    - cron: "37 12 * * 1"
+    - cron: "37 7 * * 2"
   workflow_dispatch:
   pull_request:
     paths:
@@ -32,7 +36,29 @@ on:
 permissions:
   contents: read
 jobs:
+  gate:
+    runs-on: ubuntu-latest
+    permissions:
+      actions: read
+    outputs:
+      run: ${{ steps.g.outputs.run }}
+    steps:
+      - id: g
+        env:
+          GH_TOKEN: ${{ github.token }}
+          EVENT: ${{ github.event_name }}
+        run: |
+          run=true
+          if [ "$EVENT" = "schedule" ]; then
+            since=$(date -u -d '5 days ago' +%Y-%m-%dT%H:%M:%SZ)
+            n=$(gh run list -R "$GITHUB_REPOSITORY" --workflow tests.yml --event schedule --status success --created ">=$since" --json databaseId --jq length || echo 0)
+            [ "${n:-0}" -gt 0 ] && run=false
+            echo "contrôles planifiés réussis depuis 5 jours : ${n:-0} → run=$run"
+          fi
+          echo "run=$run" >> "$GITHUB_OUTPUT"
   test:
+    needs: gate
+    if: needs.gate.outputs.run == 'true'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
@@ -52,6 +78,8 @@ jobs:
   # Analyseur Rust des replays (top 15 n°9) : tests sans corpus (codes de sortie, index-merge, tests purs) + clippy sans avertissement.
   # Les tests « golden » restent sur la machine de build (RL_TEST_DIR) : aucun .replay n'est publié.
   rust:
+    needs: gate
+    if: needs.gate.outputs.run == 'true'
     runs-on: ubuntu-latest
     defaults:
       run:

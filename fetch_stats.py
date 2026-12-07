@@ -13,10 +13,34 @@ def steam_status(out):
     if out.get("privacyState") and out.get("onlineState"): return "ok"
     return "incomplete"
 
+def _gate():
+    """tools/cron_gate.py (fenêtres de créneaux), absent dans certains contextes de test : None."""
+    try:
+        import importlib.util
+        sp=importlib.util.spec_from_file_location("cron_gate",f"{D}/tools/cron_gate.py"); m=importlib.util.module_from_spec(sp); sp.loader.exec_module(m); return m
+    except Exception: return None
+
 def save(game,data):
+    """Ajoute le relevé à history/<jeu>.jsonl et met à jour <jeu>_latest.json.
+    Check-up du 7 déc. 2026 : un relevé Steam « incomplet » ou en erreur ne remplace JAMAIS un bon relevé :
+    - <jeu>_latest.json garde le dernier relevé « ok » (les robots boutique/succès y lisent la liste des jeux) ;
+    - s'il existe déjà un relevé « ok » dans la fenêtre du créneau en cours, le relevé raté n'est même pas ajouté à l'historique."""
     now=datetime.datetime.now().astimezone().isoformat()
-    with open(f"{D}/history/{game}.jsonl","a") as f: f.write(json.dumps({"fetched_at":now,**data},ensure_ascii=False)+"\n")
-    json.dump({"fetched_at":now,**data},open(f"{D}/{game}_latest.json","w"),ensure_ascii=False,indent=1)
+    rec={"fetched_at":now,**data}
+    latest=f"{D}/{game}_latest.json"
+    if game=="steam" and data.get("status")!="ok":
+        try: prev=json.load(open(latest))
+        except Exception: prev=None
+        if prev and prev.get("status")=="ok":
+            g=_gate(); start=g.slot_start("steam") if g else None
+            fa=g.parse_iso(prev.get("fetched_at")) if g else None
+            if start and fa and fa>=start:
+                print(f"relevé {data.get('status')} ignoré : un relevé ok existe déjà dans ce créneau ({prev.get('fetched_at')})"); return False
+            with open(f"{D}/history/{game}.jsonl","a") as f: f.write(json.dumps(rec,ensure_ascii=False)+"\n")
+            print(f"relevé {data.get('status')} ajouté à l'historique ; {game}_latest.json conserve le dernier relevé ok"); return False
+    with open(f"{D}/history/{game}.jsonl","a") as f: f.write(json.dumps(rec,ensure_ascii=False)+"\n")
+    json.dump(rec,open(latest,"w"),ensure_ascii=False,indent=1)
+    return True
 import subprocess, sys
 # Valorant : HenrikDev (valorant.json). tracker.gg : plus aucun appel (voir en-tête).
 # NB : rocket_league.json = données manuelles (captures tracker.gg), jamais écrit par ce script.

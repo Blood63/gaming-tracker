@@ -4,6 +4,9 @@ name: Pages
 # Les commits des robots (GITHUB_TOKEN : relevés Valorant/Steam, fusion des replays, synchro de l'appli,
 # formulaires) ne déclenchent pas « push » : on se relance donc à la fin de ces workflows (workflow_run),
 # seulement s'ils ont réellement poussé un commit (main a bougé). On déploie toujours le dernier main.
+# Les relevés Valorant / Steam lancent en plus Pages explicitement (gh workflow run) après leur publication vérifiée.
+# ATTENTION : dans le filtre « workflows » ci-dessous, + ? * [ ] ! sont des motifs : un workflow dont le nom en contient
+# ne déclenche jamais Pages (c'était le cas de l'ancien « Valorant + Rocket League (HenrikDev, ballchasing) »).
 on:
   push:
     branches: [main]
@@ -18,7 +21,7 @@ on:
   workflow_dispatch:
   workflow_run:
     workflows:
-      - "Valorant + Rocket League (HenrikDev, ballchasing)"
+      - "Relevés Valorant et Rocket League"
       - "Fetch stats"
       - "Replays locaux"
       - "Synchro app"

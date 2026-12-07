@@ -1,17 +1,35 @@
 name: Fetch stats
-# Relevé Steam (+ boutique, succès, ballchasing) visé mercredi et dimanche à 00:00 heure de Paris.
-# Premier passage 20:43 la veille ; secours 00:43 le jour même, sauté si un relevé de ce créneau existe déjà.
-# 2 crons par passage (été/hiver), filtrés par tools/cron_gate.py.
+# Relevé Steam (+ boutique, succès, ballchasing) deux fois par semaine : mercredi et dimanche à 00:00, heure de Paris.
+# Fenêtres sans chevauchement : [mardi 20:30, samedi 20:30) = « mercredi », [samedi 20:30, mardi 20:30) = « dimanche ».
+# Chaque passage (12 par semaine, ×2 pour l'heure d'été/d'hiver), même très en retard, relève seulement si la fenêtre n'a pas
+# encore de relevé « ok » (tools/cron_gate.py) ; un relevé incomplet est réessayé (3 essais max, 1 h d'écart) et n'écrase jamais
+# un bon relevé (fetch_stats.py). La liste ci-dessous est générée depuis cron_gate.ATTEMPTS (un test vérifie qu'elle correspond).
 on:
   schedule:
     - cron: "43 18 * * 2"
-    - cron: "43 18 * * 6"
     - cron: "43 19 * * 2"
-    - cron: "43 19 * * 6"
+    - cron: "43 20 * * 2"
+    - cron: "43 21 * * 2"
     - cron: "43 22 * * 2"
-    - cron: "43 22 * * 6"
     - cron: "43 23 * * 2"
+    - cron: "43 1 * * 3"
+    - cron: "43 2 * * 3"
+    - cron: "43 6 * * 3"
+    - cron: "43 7 * * 3"
+    - cron: "43 12 * * 3"
+    - cron: "43 13 * * 3"
+    - cron: "43 18 * * 6"
+    - cron: "43 19 * * 6"
+    - cron: "43 20 * * 6"
+    - cron: "43 21 * * 6"
+    - cron: "43 22 * * 6"
     - cron: "43 23 * * 6"
+    - cron: "43 1 * * 0"
+    - cron: "43 2 * * 0"
+    - cron: "43 6 * * 0"
+    - cron: "43 7 * * 0"
+    - cron: "43 12 * * 0"
+    - cron: "43 13 * * 0"
   workflow_dispatch:
     inputs:
       only:
@@ -20,6 +38,7 @@ on:
         default: ""
 permissions:
   contents: write
+  actions: write   # lancer le déploiement de Pages après la publication
 # File partagée par TOUS les robots qui écrivent sur main ; queue: max = les exécutions en attente patientent au lieu d'être annulées.
 concurrency:
   group: data-commit
@@ -60,8 +79,13 @@ jobs:
         run: python3 tools/fetch_steam_ach.py || echo "steam achievements failed"
         env:
           STEAM_API_KEY: ${{ secrets.STEAM_API_KEY }}
-      - if: steps.season.outputs.run == 'true' && (steps.slot.outputs.skip != 'true' || inputs.only == 'achievements')
+      - id: pub
+        if: steps.season.outputs.run == 'true' && (steps.slot.outputs.skip != 'true' || inputs.only == 'achievements')
         # Publication vérifiée (5 essais sur la dernière version de main, relevé conservé, check_data.py) : rouge si non publiée.
         env: { KEEP: "1", ADD: "history steam_latest.json ballchasing_latest.json store.json valorant.json steam_achievements.json", TZ: Europe/Paris }
         run: |
           MSG="Snapshot $(date -I)" bash tools/push_data.sh
+      - name: Déployer le site (Pages)
+        if: steps.pub.outputs.status == 'pushed'
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: gh workflow run pages.yml --ref main || echo "::warning::Pages n'a pas pu être lancé (il sera déployé au prochain commit)"
