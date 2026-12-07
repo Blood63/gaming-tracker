@@ -3,19 +3,19 @@
  "fetched_at": "2026-12-07T00:19:27+01:00",
  "status": "ok",
  "replays_found": 125,
- "replays_count": 559,
+ "replays_count": 560,
  "playlists": {
   "3v3": {
-   "matches": 311,
-   "wins": 159,
-   "win_rate": 51.1,
-   "goals": 274,
-   "assists": 154,
-   "saves": 167,
-   "shots": 574,
-   "score_avg": 265.0,
+   "matches": 312,
+   "wins": 160,
+   "win_rate": 51.3,
+   "goals": 275,
+   "assists": 156,
+   "saves": 169,
+   "shots": 575,
+   "score_avg": 265.5,
    "goals_avg": 0.88,
-   "shot_pct": 47.7,
+   "shot_pct": 47.8,
    "mvp": 7,
    "boost_avg": 53.5,
    "rank": null,
@@ -282,25 +282,25 @@
   {
    "week": "2026-S50",
    "start": "2026-12-07",
-   "matches": 4,
-   "wins": 1,
+   "matches": 5,
+   "wins": 2,
    "avg": {
-    "shooting_pct": 25.0,
-    "avg_boost": 53.2,
-    "pct_zero_boost": 13.3,
-    "pct_supersonic": 11.1,
-    "pct_behind_ball": 72.2,
-    "pct_def_third": 50.9,
-    "pct_most_forward": 32.0,
-    "bpm": 297.5
+    "shooting_pct": 40.0,
+    "avg_boost": 53.6,
+    "pct_zero_boost": 12.7,
+    "pct_supersonic": 11.5,
+    "pct_behind_ball": 72.6,
+    "pct_def_third": 51.5,
+    "pct_most_forward": 33.1,
+    "bpm": 293.4
    },
-   "saves": 1.0,
-   "goals": 0.25,
+   "saves": 1.2,
+   "goals": 0.4,
    "focus": {
-    "k": "shooting_pct",
-    "label": "Précision de tir",
-    "txt": "Tes tirs manquent souvent le cadre.",
-    "drill": "Training packs de tir débutant/intermédiaire (menu Entraînement › Packs de la communauté, recherche « shooting ») et 10 min de free play à frapper la balle au sol vers le but en visant les coins."
+    "k": "pct_full_boost",
+    "label": "Temps à 100 boost",
+    "txt": "Tu gardes ton boost plein trop longtemps (boost « dormant »).",
+    "drill": "Utilise ton boost dès 100 pour gagner en vitesse ou mettre la pression ; vise à arriver à la balle avec 30-60 de boost."
    }
   }
  ],
@@ -64257,6 +64257,122 @@
       "label": "Temps au plus près de la balle",
       "value": 34.6,
       "txt": "Tu laisses jouer tes coéquipiers"
+     }
+    ]
+   }
+  },
+  {
+   "id": "D138EFC34A3DABA2E03BBDAD4AEC9593",
+   "src": "local",
+   "lid": "D138EFC34A3DABA2E03BBDAD4AEC9593",
+   "date": "2026-12-07T19:04:13Z",
+   "playlist": "3v3",
+   "map": "Deadeye Canyon (Oasis)",
+   "duration": 374,
+   "overtime": false,
+   "team_goals": 4,
+   "opp_goals": 3,
+   "result": "win",
+   "goals": 1,
+   "assists": 2,
+   "saves": 2,
+   "shots": 1,
+   "score": 427,
+   "mvp": false,
+   "boost_avg": 55.4,
+   "bpm": 277,
+   "rank": null,
+   "rank_tier": null,
+   "rank_div": null,
+   "mmr": null,
+   "rl_id": "D138EFC34A3DABA2E03BBDAD4AEC9593",
+   "m": {
+    "shooting_pct": 100.0,
+    "shots_against": 6,
+    "goals_against": 3,
+    "clears": 0,
+    "centers": 6,
+    "aerial_hits": 2,
+    "bpm": 277,
+    "avg_boost": 55.4,
+    "pct_zero_boost": 10.4,
+    "pct_full_boost": 22.9,
+    "stolen": 473.0,
+    "overfill_pct": 10.8,
+    "small_pads": 40,
+    "big_pads": 15,
+    "avg_speed": 1372.0,
+    "pct_supersonic": 13.2,
+    "pct_slow": 56.9,
+    "pct_ground": 63.7,
+    "pct_high_air": 1.8,
+    "powerslides": 23,
+    "pct_def_third": 54.1,
+    "pct_off_third": 25.6,
+    "pct_behind_ball": 74.2,
+    "pct_most_back": 46.4,
+    "pct_most_forward": 37.6,
+    "pct_closest_ball": 41.4,
+    "dist_mates": 3141.0,
+    "demos": 0,
+    "demos_taken": 0
+   },
+   "name": "443Blood",
+   "bots": false,
+   "analysis": {
+    "weaknesses": [
+     {
+      "k": "pct_full_boost",
+      "label": "Temps à 100 boost",
+      "value": 22.9,
+      "bench": [
+       null,
+       14
+      ],
+      "txt": "Tu gardes ton boost plein trop longtemps (boost « dormant »).",
+      "drill": "Utilise ton boost dès 100 pour gagner en vitesse ou mettre la pression ; vise à arriver à la balle avec 30-60 de boost."
+     },
+     {
+      "k": "avg_boost",
+      "label": "Boost moyen",
+      "value": 55.4,
+      "bench": [
+       28,
+       45
+      ],
+      "txt": "Gestion du boost à revoir.",
+      "drill": "Joue « Boost minimum » : ramasse surtout les petites pastilles sur ton trajet et ne roule pas en boostant à fond sans raison."
+     },
+     {
+      "k": "pct_slow",
+      "label": "Temps à vitesse lente",
+      "value": 56.9,
+      "bench": [
+       null,
+       50
+      ],
+      "txt": "Tu passes beaucoup de temps à vitesse lente.",
+      "drill": "Évite de freiner/attendre : en rotation, flippe au sol pour garder de la vitesse ; entraîne les « half-flips » pour te retourner vite."
+     }
+    ],
+    "strengths": [
+     {
+      "k": "shooting_pct",
+      "label": "Précision de tir",
+      "value": 100.0,
+      "txt": "Bonne précision devant le but"
+     },
+     {
+      "k": "pct_supersonic",
+      "label": "Temps supersonique",
+      "value": 13.2,
+      "txt": "Bonne vitesse de jeu"
+     },
+     {
+      "k": "overfill_pct",
+      "label": "Boost gaspillé (surplus)",
+      "value": 10.8,
+      "txt": "Peu de boost gaspillé"
      }
     ]
    }
