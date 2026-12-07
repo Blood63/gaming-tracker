@@ -47,7 +47,7 @@ et analyse le replay dans les secondes qui suivent. Seuls les replays à partir 
 | `3-Reessayer-les-analyses.bat` | Efface les échecs d'analyse (pas `analyzed.log`) et remet dans la file les fiches écartées : nouvel essai au passage suivant (v2.0.3) |
 | `4-Changer-le-jeton-GitHub.bat` | Nouveau jeton GitHub |
 | `5-Tester-un-replay.bat` | Analyse un replay sans rien envoyer |
-| `6-Voir-letat.bat` | Dossiers surveillés, file d'attente, fiches écartées, échecs d'analyse, derniers envois |
+| `6-Voir-letat.bat` | Dossiers surveillés, file d'attente, fiches écartées, échecs d'analyse, derniers envois, état du nettoyage (v2.0.4) |
 | `7-Mettre-a-jour.bat` | Télécharge la dernière version (SHA‑256 vérifié), sauvegarde l’ancienne, et relance l’uploader — **manuel**, jamais automatique |
 | `8-Desinstaller.bat` | Retire le démarrage automatique et arrête l'uploader |
 
@@ -69,6 +69,15 @@ et analyse le replay dans les secondes qui suivent. Seuls les replays à partir 
 - **Fiche refusée par GitHub** (v2.0.3) : après 5 refus, elle est écartée dans `queue\failed` et la file continue derrière elle.
 - **Fichier prêt** (v2.0.3) : taille stable sur deux lectures puis ouverture en lecture partagée (OneDrive n'empêche plus l'analyse) ;
   plus d'attente de 3 s par fichier pendant la surveillance.
+- **Nettoyage des vieux replays** (v2.0.4) : un `.replay` du dossier `DemosEpic` est envoyé à la **Corbeille Windows** (récupérable, jamais de
+  suppression définitive) seulement si **toutes** ces conditions sont réunies : c'est un `*.replay` directement dans `DemosEpic` (pas de sous-dossier,
+  jamais un autre type de fichier, ni le dossier Steam `Demos`) ; il a été analysé **et** son envoi à l'app est confirmé (`analyzed.log` état `queued` +
+  `pushed.log` ; si l'envoi ballchasing est actif, `uploaded.log` aussi) ; sa date de modification a plus de `cleanupDays` jours (7 par défaut) ;
+  personne ne l'utilise (ouverture exclusive : le jeu qui écrit, OneDrive qui synchronise… = on garde et on réessaie plus tard) ; la corbeille est utilisable
+  pour ce disque (disque fixe, corbeille non désactivée, pas un dossier réseau, pas un fichier OneDrive « en ligne seulement »). **Au moindre doute, on garde**
+  (état inconnu, échec d'analyse, envoi en attente, taille différente de celle analysée, erreur) et on le note dans le journal. Il tourne au démarrage (après le
+  rattrapage et l'envoi) puis 1 fois par jour : une ligne par replay nettoyé et une ligne de bilan dans `activity.log`, historique dans `cleaned.log`.
+  Les statistiques déjà envoyées à l'app ne sont jamais touchées : seul le fichier `.replay` du PC disparaît.
 - **Journaux** : au‑delà de 1 Mo, seules les 5 000 dernières lignes sont gardées ; les dossiers temporaires de plus de 7 jours sont supprimés.
 - **Mise à jour** (`7-Mettre-a-jour.bat`) : seuls les fichiers de l'outil (liste fixe) peuvent être remplacés, dans ce dossier,
   et chacun doit avoir l'empreinte SHA‑256 de `latest.json`.
@@ -79,8 +88,11 @@ et analyse le replay dans les secondes qui suivent. Seuls les replays à partir 
 - `"demos"` : un dossier de replays de plus (ou une liste), par ex. `"D:\\Replays"` si tu as changé le dossier dans le jeu.
   OneDrive personnel et professionnel (`OneDriveCommercial`) sont déjà surveillés.
 - `"epic"` : un id Epic ou une liste (`["id1", "id2"]`) si un second compte Epic joue sur ce Windows (tous écrivent dans le même `DemosEpic`).
+- `"cleanupDays"` (v2.0.4) : âge, en jours, au‑delà duquel un replay **déjà envoyé** de `DemosEpic` part à la Corbeille (défaut **7** ; `0` = nettoyage coupé).
+- `"cleanup"` (v2.0.4) : `false` coupe le nettoyage automatique (défaut `true`). Raccourcis : `.\rl-replay-uploader.ps1 -CleanupOff` / `-CleanupOn`.
+- Nettoyage à la demande : `.\rl-replay-uploader.ps1 -CleanupNow` ; **`-CleanupNow -DryRun` liste ce qui serait mis à la Corbeille sans rien supprimer**.
 
-## Analyseur 0.2.0 (avec l'uploader 2.0.3)
+## Analyseur 0.2.0 (avec l'uploader 2.0.3 / 2.0.4)
 
 - Prolongations détectées (`overtime`) ; carte de chaleur sur le jeu actif seulement (plus le compte à rebours des coups d'envoi) ;
   « bot » seulement pour un vrai bot (un joueur Steam sans compte Epic n'est plus pris pour un bot) ; refus (nouvel essai) si les

@@ -17,18 +17,23 @@
     -Update          : telecharge la derniere version (ps1 + exe, verifiee par SHA-256) depuis le depot
     -Status          : affiche l'etat (dossiers surveilles, file d'attente, echecs, derniers envois)
     -RetryFailed     : efface les echecs d'analyse et remet les fiches bloquees (queue\failed) dans la file, pour un nouvel essai
+    -CleanupNow      : nettoyage immediat des vieux replays (DemosEpic) puis quitte ; avec -DryRun : liste seulement, ne supprime rien
+    -CleanupOff / -CleanupOn : coupe / remet le nettoyage automatique (reglage conserve dans config.json)
 
   config.json (%APPDATA%\rl-replay-uploader) accepte aussi :
     "demos" : "D:\\Replays" ou une liste de dossiers de replays en plus (chemin choisi dans le jeu, autre disque)
     "epic"  : un id Epic ou une liste d'ids (second compte Epic sur le meme Windows)
+    "cleanup" : false coupe le nettoyage automatique des vieux replays (defaut : true)
+    "cleanupDays" : age (en jours, d'apres la date de modification du fichier) au-dela duquel un replay DEJA ENVOYE a l'app est mis a la
+                    corbeille Windows (defaut : 7 ; 0 = nettoyage coupe). Seuls les *.replay du dossier DemosEpic sont concernes.
 #>
 [CmdletBinding()]
 param([switch]$Once,[switch]$DryRun,[string]$TestFile,[switch]$ResetKey,[switch]$ResetToken,[switch]$BallchasingOff,[switch]$BallchasingOn,
-      [switch]$Install,[switch]$Uninstall,[switch]$Update,[switch]$Ping,[switch]$Status,[switch]$RetryFailed,[switch]$Quiet,[int]$IntervalSec=15,
-      [string]$Endpoint,[string]$GitHubApi,[string]$Analyzer,[string]$ConfigDir,[string]$DemosDir,[string]$UpdateBase)
+      [switch]$Install,[switch]$Uninstall,[switch]$Update,[switch]$Ping,[switch]$Status,[switch]$RetryFailed,[switch]$CleanupNow,[switch]$CleanupOff,[switch]$CleanupOn,[switch]$Quiet,[int]$IntervalSec=15,
+      [string]$Endpoint,[string]$GitHubApi,[string]$Analyzer,[string]$ConfigDir,[string]$DemosDir,[string]$UpdateBase,[string]$TrashDir)
 
 $ErrorActionPreference = 'Stop'
-$UploaderVersion = '2.0.3'
+$UploaderVersion = '2.0.4'
 $AppName  = 'rl-replay-uploader'
 $IsWin = ([Environment]::OSVersion.Platform -eq [PlatformID]::Win32NT)
 if ($ConfigDir) { $CfgDir = $ConfigDir }
@@ -44,6 +49,8 @@ $FailedDir = Join-Path $QueueDir 'failed'            # fiches refusees 5 fois pa
 $PutFails  = Join-Path $QueueDir 'put-fails.txt'     # id|nombre d'echecs d'envoi
 $MaxAnalyzeTries = 3                                 # essais d'analyse (meme version de l'analyseur) avant d'abandonner
 $MaxPutTries = 5
+$CleanLog  = Join-Path $CfgDir 'cleaned.log'         # nom:taille|id|date|octets (replays mis a la corbeille par le nettoyage)
+$CleanLast = Join-Path $CfgDir 'cleanup-last.txt'    # date|mis a la corbeille|gardes (pas envoyes)|recents|octets
 $ExpFile   = Join-Path $CfgDir 'token-expiry.txt'    # date d'expiration du jeton GitHub (lue dans les reponses de GitHub, pas un secret)
 $UploadUrl = 'https://ballchasing.com/api/v2/upload?visibility=public'
 if ($Endpoint) { $UploadUrl = $Endpoint }            # tests uniquement
@@ -63,6 +70,9 @@ $script:ExpWarnDay = ''          # avertissement d'expiration du jeton : une foi
 $script:TokenCheckAt = [DateTime]::MinValue
 $script:SeenSize = @{}            # taille vue au passage precedent (fichier en cours d'ecriture ?)
 $script:Toast = $null
+$script:CleanupAt = [DateTime]::MinValue   # dernier nettoyage (1 fois par jour)
+$script:RecycleVol = @{}              # racine de disque -> $null (corbeille utilisable) ou raison du refus
+$script:BinMaxMB = @{}
 $NulDev = '/dev/null'; if ($IsWin) { $NulDev = 'NUL' }
 
 function Write-Line([string]$msg, [string]$color = 'Gray') {
@@ -118,7 +128,7 @@ function Clear-OldTemp {
 
 # ---------------- configuration / secrets ----------------
 function Read-Cfg {
-  $c = @{ names = @('443Blood','M8_Blood'); epic = '8d1cf32b760442a297d5e317093fe9b0'; repo = 'Blood63/gaming-tracker'; branch = 'main'; minDate = '2026-10-01'; bc = $false; key = $null; gh = $null; demos = @() }
+  $c = @{ names = @('443Blood','M8_Blood'); epic = '8d1cf32b760442a297d5e317093fe9b0'; repo = 'Blood63/gaming-tracker'; branch = 'main'; minDate = '2026-10-01'; bc = $false; key = $null; gh = $null; demos = @(); cleanup = $true; cleanupDays = 7 }
   if (Test-Path $CfgFile) {
     try {
       $j = Get-Content $CfgFile -Raw | ConvertFrom-Json
@@ -529,6 +539,151 @@ function Invoke-Flush([string]$token) {
   } finally { Remove-Item $work -Recurse -Force -ErrorAction SilentlyContinue }
 }
 
+# ---------------- nettoyage des vieux replays (v2.0.4) ----------------
+# Un replay n'est mis a la corbeille QUE si : (1) c'est un *.replay directement dans un dossier DemosEpic surveille (pas de sous-dossier,
+# jamais un autre type de fichier) ; (2) il a ete analyse (analyzed.log, etat "queued") ET son envoi a l'app est confirme (pushed.log) -
+# et, si l'envoi a ballchasing est actif, il y est aussi (uploaded.log) ; (3) sa date de modification a plus de "cleanupDays" jours ;
+# (4) personne ne l'utilise (ouverture exclusive) ; (5) la corbeille Windows est utilisable pour ce disque. Au moindre doute : on garde.
+# Jamais de suppression definitive : corbeille indisponible (reseau, disque amovible, corbeille desactivee...) = on saute et on le journalise.
+function Get-CleanupDays {
+  # 0 = nettoyage coupe (cleanup = false, cleanupDays = 0, ou valeur illisible)
+  $c = $script:Cfg
+  if ($null -ne $c.cleanup) {
+    if ($c.cleanup -is [string]) { if ([string]$c.cleanup -match '^(0|false|off|non|no)$') { return 0 } }
+    elseif (-not [bool]$c.cleanup) { return 0 }
+  }
+  $d = 7
+  if ($null -ne $c.cleanupDays) { $x = 0; if ([int]::TryParse(([string]$c.cleanupDays).Trim(), [ref]$x)) { $d = $x } else { return 0 } }
+  if ($d -lt 1) { return 0 }
+  return $d
+}
+function Get-CleanupDirs {
+  $o = @()
+  foreach ($d in (Get-DemoDirs)) {
+    $leaf = [IO.Path]::GetFileName(([string]$d).TrimEnd('\', '/'))
+    if ($leaf -ieq 'DemosEpic' -and (Test-Path -LiteralPath $d -PathType Container)) { $o += [string]$d }
+  }
+  return $o
+}
+function Get-AnalyzedMap {
+  # nom:taille -> id, pour les replays analyses et mis en file (etat "queued") ; les "old" (avant la date mini) ne sont jamais envoyes : gardes
+  $m = @{}
+  if (Test-Path $AnLog) { foreach ($l in Get-Content $AnLog) { $p = $l -split '\|'; if ($p.Count -ge 3 -and $p[0] -and $p[1] -and $p[2] -eq 'queued') { $m[$p[0]] = $p[1] } } }
+  return $m
+}
+function Get-CleanupPlan([int]$days) {
+  $r = @{ del = (New-Object System.Collections.ArrayList); recent = 0; unsent = 0; total = 0; skipped = 0 }
+  $an = Get-AnalyzedMap; $pushed = Read-KeySet $PushLog; $bcDone = $null
+  if ($script:Cfg.bc) { $bcDone = Read-KeySet $LogFile }
+  $limit = (Get-Date).AddDays(-$days)
+  foreach ($dir in (Get-CleanupDirs)) {
+    foreach ($f in @(Get-ChildItem -LiteralPath $dir -Filter *.replay -File -ErrorAction SilentlyContinue)) {
+      if ($f.Extension -ine '.replay') { continue }                       # jamais un autre type de fichier
+      $r.total++
+      if ($f.LastWriteTime -ge $limit) { $r.recent++; continue }
+      # fichier OneDrive "en ligne seulement" (Offline / RecallOnOpen / RecallOnDataAccess) ou lien symbolique : on n'y touche pas
+      if (([int]$f.Attributes -band 0x441000) -or $f.LinkType -eq 'SymbolicLink' -or $f.LinkType -eq 'Junction') { $r.skipped++; continue }
+      $key = '{0}:{1}' -f $f.Name, $f.Length
+      $id = $an[$key]
+      if (-not $id -or -not $pushed.ContainsKey($id)) { $r.unsent++; continue }                 # etat inconnu / pas encore envoye / echec : GARDE
+      if ($bcDone -and -not $bcDone.ContainsKey($key)) { $r.unsent++; continue }               # ballchasing actif et pas encore envoye : GARDE
+      [void]$r.del.Add(@{ file = $f; id = [string]$id; key = $key })
+    }
+  }
+  return $r
+}
+function Test-RecycleVolume([string]$root) {
+  # $null = la corbeille Windows est utilisable pour ce disque ; sinon la raison (en cas de doute : refus)
+  try {
+    if ((New-Object IO.DriveInfo($root)).DriveType -ne [IO.DriveType]::Fixed) { return 'disque non fixe (pas de corbeille fiable)' }
+    foreach ($hive in 'HKLM:', 'HKCU:') {
+      $pol = Get-ItemProperty -Path ($hive + '\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\Explorer') -Name NoRecycleFiles -ErrorAction SilentlyContinue
+      if ($pol -and $pol.NoRecycleFiles -eq 1) { return 'corbeille desactivee par une strategie Windows' }
+    }
+    if (-not ('Rlu.Vol' -as [type])) {
+      Add-Type -Namespace Rlu -Name Vol -MemberDefinition '[System.Runtime.InteropServices.DllImport("kernel32.dll", CharSet = System.Runtime.InteropServices.CharSet.Unicode, SetLastError = true)] public static extern bool GetVolumeNameForVolumeMountPointW(string mountPoint, System.Text.StringBuilder volumeName, uint bufferLength);' -ErrorAction Stop
+    }
+    $sb = New-Object System.Text.StringBuilder 100
+    if (-not [Rlu.Vol]::GetVolumeNameForVolumeMountPointW($root, $sb, 100)) { return 'volume du disque inconnu' }
+    $g = [regex]::Match($sb.ToString(), '\{[0-9a-fA-F-]+\}').Value
+    if (-not $g) { return 'volume du disque illisible' }
+    $k = 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Explorer\BitBucket\Volume\' + $g
+    if (Test-Path $k) {
+      $p = Get-ItemProperty -Path $k
+      if ($p.NukeOnDelete -eq 1) { return 'corbeille desactivee sur ce disque (suppression directe)' }
+      if ($p.MaxCapacity) { $script:BinMaxMB[$root] = [double]$p.MaxCapacity }
+    }
+    return $null
+  } catch { return 'corbeille non verifiable : ' + $_.Exception.Message }
+}
+function Test-RecycleOk([IO.FileInfo]$f) {
+  if ($TrashDir) { return $null }                       # tests uniquement : la "corbeille" est un dossier
+  if (-not $IsWin) { return 'corbeille Windows indisponible sur ce systeme' }
+  try {
+    $root = [IO.Path]::GetPathRoot($f.FullName)
+    if (-not $root -or $root.StartsWith('\\')) { return 'dossier reseau (pas de corbeille)' }
+    if (-not $script:RecycleVol.ContainsKey($root)) { $script:RecycleVol[$root] = Test-RecycleVolume $root }
+    if ($script:RecycleVol[$root]) { return $script:RecycleVol[$root] }
+    $mx = $script:BinMaxMB[$root]
+    if ($mx -and ($f.Length / 1MB) -ge ($mx * 0.5)) { return 'fichier trop gros pour la corbeille de ce disque' }
+    return $null
+  } catch { return 'corbeille non verifiable : ' + $_.Exception.Message }
+}
+function Send-ToRecycleBin([string]$path) {
+  if ($TrashDir) {
+    New-Item -ItemType Directory -Path $TrashDir -Force | Out-Null
+    Move-Item -LiteralPath $path -Destination (Join-Path $TrashDir ([IO.Path]::GetFileName($path))) -Force
+    return
+  }
+  Add-Type -AssemblyName Microsoft.VisualBasic -ErrorAction Stop
+  [Microsoft.VisualBasic.FileIO.FileSystem]::DeleteFile($path, [Microsoft.VisualBasic.FileIO.UIOption]::OnlyErrorDialogs, [Microsoft.VisualBasic.FileIO.RecycleOption]::SendToRecycleBin, [Microsoft.VisualBasic.FileIO.UICancelOption]::ThrowException)
+}
+function Invoke-Cleanup([switch]$Preview) {
+  # ne leve jamais d'exception : le nettoyage ne doit pas arreter la surveillance
+  $script:CleanupAt = Get-Date
+  $nDel = 0; $bytes = 0L; $nKeep = 0; $nRecent = 0
+  try {
+    $days = Get-CleanupDays
+    if ($days -le 0) { return 0 }
+    $plan = Get-CleanupPlan $days
+    $nKeep = $plan.unsent + $plan.skipped; $nRecent = $plan.recent
+    $limit = (Get-Date).AddDays(-$days); $skip = @{}
+    foreach ($c in $plan.del) {
+      $f = $c.file
+      try {
+        $f.Refresh()
+        if (-not (Test-Path -LiteralPath $f.FullName)) { continue }
+        # le fichier doit etre exactement celui qui a ete analyse et envoye, et toujours assez vieux
+        if (('{0}:{1}' -f $f.Name, $f.Length) -ne $c.key -or $f.LastWriteTime -ge $limit) { $nKeep++; continue }
+        $age = [int]((Get-Date) - $f.LastWriteTime).TotalDays
+        if ($Preview) { Write-Line ("[test] serait mis a la corbeille : {0} ({1} j, {2:N1} Mo)" -f $f.Name, $age, ($f.Length / 1MB)) 'Yellow'; $nDel++; $bytes += $f.Length; continue }
+        # pas en cours d'utilisation (jeu qui ecrit, OneDrive qui synchronise, antivirus...) : ouverture exclusive ou on garde
+        try { $fs = [IO.File]::Open($f.FullName, 'Open', 'Read', 'None'); $fs.Close() } catch { $nKeep++; $skip['en cours d''utilisation'] = 1 + [int]$skip['en cours d''utilisation']; continue }
+        $why = Test-RecycleOk $f
+        if ($why) { $nKeep++; $skip[$why] = 1 + [int]$skip[$why]; continue }
+        $len = $f.Length; $name = $f.Name
+        Send-ToRecycleBin $f.FullName
+        if (Test-Path -LiteralPath $f.FullName) { $nKeep++; $skip['suppression refusee'] = 1 + [int]$skip['suppression refusee']; continue }
+        Add-Content -Path $CleanLog -Value ('{0}|{1}|{2}|{3}' -f $c.key, $c.id, (Get-Date -Format s), $len) -Encoding UTF8
+        Write-Line ("Nettoyage : {0} mis a la corbeille ({1} j, {2:N1} Mo, deja envoye a l'app)" -f $name, $age, ($len / 1MB)) 'DarkGray'
+        $nDel++; $bytes += $len
+      } catch {
+        $nKeep++; $skip['erreur'] = 1 + [int]$skip['erreur']
+        Write-Line ("Nettoyage : {0} conserve ({1})" -f $f.Name, $_.Exception.Message) 'Yellow'
+      }
+    }
+    if ($plan.skipped) { Write-Line ("Nettoyage : {0} replay(s) conserve(s) - fichier OneDrive en ligne seulement ou lien (non touche)" -f $plan.skipped) 'Yellow' }
+    foreach ($k in @($skip.Keys)) { Write-Line ("Nettoyage : {0} replay(s) conserve(s) - {1}" -f $skip[$k], $k) 'Yellow' }
+    $verb = 'mis a la corbeille'; if ($Preview) { $verb = 'a mettre a la corbeille (test)' }
+    Write-Line ("Nettoyage (> {0} j) : {1} replay(s) {2} ({3:N1} Mo) ; {4} garde(s) (pas encore envoye(s) a l'app ou non nettoyables) ; {5} recent(s)." -f $days, $nDel, $verb, ($bytes / 1MB), $nKeep, $nRecent) 'Cyan'
+    if (-not $Preview -and -not $DryRun) { try { Set-Content -Path $CleanLast -Value ('{0}|{1}|{2}|{3}|{4}' -f (Get-Date -Format s), $nDel, $nKeep, $nRecent, $bytes) -Encoding ASCII } catch { } }
+  } catch { Write-Line ('Nettoyage : ' + $_.Exception.Message) 'Red' }
+  return $nDel
+}
+function Invoke-CleanupIfDue {
+  if (((Get-Date) - $script:CleanupAt).TotalHours -ge 24) { [void](Invoke-Cleanup) }
+}
+
 function Get-AllReplayFiles {
   $all = @()
   foreach ($dir in (Get-DemoDirs)) { $all += @(Get-ChildItem -Path $dir -Filter *.replay -File -ErrorAction SilentlyContinue) }
@@ -657,6 +812,8 @@ if ($BallchasingOn) {
   if ($k -and (Test-BcKey $k) -eq 200) { $c0.bc = $true; Save-Cfg $c0 } else { [void](Get-BcKey $c0 -Force); $c0 = Read-Cfg }
   Write-Line ('Envoi vers ballchasing : ' + $(if ($c0.bc) { 'active' } else { 'desactive' })) 'Green'; return
 }
+if ($CleanupOff) { $c0 = Read-Cfg; $c0.cleanup = $false; Save-Cfg $c0; Write-Line 'Nettoyage automatique des vieux replays : desactive' 'Green'; return }
+if ($CleanupOn) { $c0 = Read-Cfg; $c0.cleanup = $true; if (-not ([int]$c0.cleanupDays -ge 1)) { $c0.cleanupDays = 7 }; Save-Cfg $c0; Write-Line ('Nettoyage automatique des vieux replays : active (> {0} jours, dossier DemosEpic, seulement apres envoi a l''app)' -f $c0.cleanupDays) 'Green'; return }
 if ($RetryFailed) { Invoke-RetryFailed; return }
 if (-not (Test-Path $Exe)) { Write-Line ("rl-analyzer introuvable : $Exe. Garde rl-analyzer.exe dans le meme dossier que ce script (ou lance -Update).") 'Red'; exit 2 }
 $script:Cfg = Read-Cfg
@@ -685,8 +842,24 @@ if ($Status) {
   if ($fv.Count) { Write-Host ("Analyses en echec ({0}) : {1} definitif(s), {2} abandonne(s) apres {3} essais, {4} a reessayer -> 3-Reessayer-les-analyses.bat" -f $ver, $fperm, $fstop, $MaxAnalyzeTries, $fretry) -ForegroundColor Yellow }
   Write-Host ("Envoyes a l'app : {0}" -f (Read-KeySet $PushLog).Keys.Count)
   Write-Host ("ballchasing : {0}" -f $(if ($script:Cfg.bc) { 'actif' } else { 'desactive' }))
+  $cd = Get-CleanupDays
+  if ($cd -le 0) { Write-Host 'Nettoyage des vieux replays : desactive (config.json : "cleanup" / "cleanupDays")' }
+  elseif (-not (Get-CleanupDirs)) { Write-Host ("Nettoyage des vieux replays : actif (> {0} j) mais aucun dossier DemosEpic trouve" -f $cd) }
+  else {
+    $pl = Get-CleanupPlan $cd
+    Write-Host ("Nettoyage des vieux replays : actif (> {0} j, corbeille Windows, seulement apres envoi a l'app) | DemosEpic : {1} replay(s), {2} a nettoyer, {3} gardes (pas encore envoyes), {4} recents" -f $cd, $pl.total, $pl.del.Count, ($pl.unsent + $pl.skipped), $pl.recent)
+    if (Test-Path $CleanLast) { $cl = ([string](Get-Content $CleanLast -Raw)).Trim() -split '\|'; if ($cl.Count -ge 5) { Write-Host ("Dernier nettoyage : {0} : {1} replay(s) mis a la corbeille ({2:N1} Mo), {3} gardes" -f $cl[0], $cl[1], ([double]$cl[4] / 1MB), $cl[2]) } }
+    Write-Host ("Replays deja nettoyes au total : {0}" -f (Read-KeySet $CleanLog).Keys.Count)
+  }
   if (Test-Path $ExpFile) { $e = ([string](Get-Content $ExpFile -Raw)).Trim(); Write-Host ("Jeton GitHub : expire le {0} (dans {1} j)" -f $e, (Get-DaysLeft $e)) } else { Write-Host 'Jeton GitHub : pas de date d''expiration connue' }
   if (Test-Path $TextLog) { Get-Content $TextLog -Tail 8 }
+  return
+}
+
+if ($CleanupNow) {
+  # nettoyage immediat (sans jeton ni analyse) ; avec -DryRun : liste ce qui serait mis a la corbeille, ne supprime rien
+  if ((Get-CleanupDays) -le 0) { Write-Line 'Nettoyage desactive (config.json : "cleanup": false ou "cleanupDays": 0). -CleanupOn pour le remettre.' 'Yellow'; return }
+  if ($DryRun) { [void](Invoke-Cleanup -Preview) } else { [void](Invoke-Cleanup) }
   return
 }
 
@@ -717,13 +890,15 @@ if (-not $DryRun) {
   if (-not $owned) { Write-Line 'Deja en cours d''execution.' 'Yellow'; return }
 }
 Clear-OldTemp
-foreach ($lf in $LogFile, $AnLog, $PushLog, $FailLog) { Limit-Log $lf }
+foreach ($lf in $LogFile, $AnLog, $PushLog, $FailLog, $CleanLog) { Limit-Log $lf }
 try {
   $dirs = Get-DemoDirs
   if (-not $dirs) { Write-Line 'Dossier des replays introuvable pour l''instant (Documents\My Games\Rocket League\TAGame\DemosEpic pour Epic, ou \Demos pour Steam). Il sera cree a ton 1er replay sauvegarde ; surveillance active.' 'Yellow' }
   else { Write-Line ('Surveillance : ' + ($dirs -join ' ; ') + '  [uploader ' + $UploaderVersion + ', analyseur ' + $ver + ']') 'Cyan' }
   $n = Invoke-Pass $bcKey $ghToken
   Write-Line ("Rattrapage termine : {0} replay(s) analyse(s)." -f $n) 'Cyan'
-  if ($Once -or $DryRun) { return }
-  while ($true) { Start-Sleep -Seconds $IntervalSec; [void](Invoke-Pass $bcKey $ghToken) }
+  if ($DryRun) { if ((Get-CleanupDays) -gt 0) { [void](Invoke-Cleanup -Preview) }; return }
+  Invoke-CleanupIfDue      # v2.0.4 : nettoyage au demarrage (apres le rattrapage et l'envoi), puis 1 fois par jour
+  if ($Once) { return }
+  while ($true) { Start-Sleep -Seconds $IntervalSec; [void](Invoke-Pass $bcKey $ghToken); Invoke-CleanupIfDue }
 } finally { Close-Toast; if ($mtx) { try { $mtx.ReleaseMutex() } catch { } } }

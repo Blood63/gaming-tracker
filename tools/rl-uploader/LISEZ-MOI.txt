@@ -14,4 +14,8 @@ Les cles sont stockees chiffrees sur ton PC (%APPDATA%\rl-replay-uploader), jama
 Probleme ? 6-Voir-letat.bat (dossiers surveilles, file, echecs), et le journal %APPDATA%\rl-replay-uploader\activity.log
 Un replay en echec (config corrigee, autre compte Epic...) : 3-Reessayer-les-analyses.bat.
 Mise a jour : 7-Mettre-a-jour.bat (verifie l'empreinte SHA-256 de chaque fichier).
+Nettoyage (v2.0.4) : les replays du dossier DemosEpic de plus de 7 jours, DEJA analyses et envoyes a l'app, sont mis a la CORBEILLE
+  Windows (jamais supprimes definitivement ; un replay pas encore envoye est toujours garde). Au demarrage puis 1 fois par jour ;
+  chaque suppression est dans le journal activity.log, 6-Voir-letat.bat affiche le bilan. Reglages dans config.json :
+  "cleanupDays": 7 (autre duree, ou 0 = coupe) et "cleanup": false (coupe). Voir sans rien supprimer : rl-replay-uploader.ps1 -CleanupNow -DryRun
 Guide complet : README.md (meme dossier).

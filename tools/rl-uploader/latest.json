@@ -1,10 +1,10 @@
 {
-  "version": "2.0.3",
+  "version": "2.0.4",
   "analyzer": "0.2.0",
   "files": {
-    "rl-replay-uploader.ps1": "0cfb6574a57e533b3ffcb45fca9c190d517559b556fe6c15a153933a9203c14e",
+    "rl-replay-uploader.ps1": "f943c2956a6264bce4f3050ff95791abf10b3b74bde56ab543f075d60aaa8c57",
     "rl-analyzer.exe": "de88f6b33061ebe6e3bae5a2e31301707523d7df94390879467d5bb336491e10",
-    "LISEZ-MOI.txt": "ff26887730815ee8b509918f91cdc726785b3862cbbfb7033216a049de916d7d",
+    "LISEZ-MOI.txt": "5300721c5dd8419b854a05735797e182bc6fa105c8e8387e0bb94ace3a56b929",
     "1-Installer.bat": "baf44e661ce59675c602ebb8a1f62beb23f5ea7093b7dc3d29df92cb7d8bebc7",
     "2-Lancer-maintenant.bat": "acab65d5b2620b91622208583788930bb95e4e73ca10ca82187eeede409fe65e",
     "3-Reessayer-les-analyses.bat": "64fdf58de5ad7e361071ca89ec41d293e005cd2e9126b11a49857cc685e4bb11",
