@@ -3,17 +3,17 @@
  "fetched_at": "2026-12-08T03:18:01+01:00",
  "status": "ok",
  "replays_found": 125,
- "replays_count": 564,
+ "replays_count": 565,
  "playlists": {
   "3v3": {
-   "matches": 316,
+   "matches": 317,
    "wins": 162,
-   "win_rate": 51.3,
-   "goals": 277,
+   "win_rate": 51.1,
+   "goals": 278,
    "assists": 160,
-   "saves": 170,
-   "shots": 580,
-   "score_avg": 264.8,
+   "saves": 171,
+   "shots": 581,
+   "score_avg": 264.6,
    "goals_avg": 0.88,
    "shot_pct": 47.8,
    "mvp": 7,
@@ -282,20 +282,20 @@
   {
    "week": "2026-S50",
    "start": "2026-12-07",
-   "matches": 9,
+   "matches": 10,
    "wins": 4,
    "avg": {
-    "shooting_pct": 44.4,
-    "avg_boost": 55.7,
-    "pct_zero_boost": 11.5,
-    "pct_supersonic": 12.2,
+    "shooting_pct": 50.0,
+    "avg_boost": 56.1,
+    "pct_zero_boost": 11.2,
+    "pct_supersonic": 12.0,
     "pct_behind_ball": 73.7,
-    "pct_def_third": 48.3,
-    "pct_most_forward": 31.9,
-    "bpm": 294.8
+    "pct_def_third": 48.9,
+    "pct_most_forward": 32.3,
+    "bpm": 289.8
    },
-   "saves": 0.78,
-   "goals": 0.44,
+   "saves": 0.8,
+   "goals": 0.5,
    "focus": {
     "k": "pct_full_boost",
     "label": "Temps à 100 boost",
@@ -64826,6 +64826,122 @@
       "label": "Temps en joueur le plus avancé",
       "value": 33.5,
       "txt": "Bonnes rotations (peu de surengagement)"
+     }
+    ]
+   }
+  },
+  {
+   "id": "D68DB7674D84CE9076990D8F346D40CF",
+   "src": "local",
+   "lid": "D68DB7674D84CE9076990D8F346D40CF",
+   "date": "2026-12-08T13:34:45Z",
+   "playlist": "3v3",
+   "map": "Champions Field (Day)",
+   "duration": 362,
+   "overtime": false,
+   "team_goals": 2,
+   "opp_goals": 4,
+   "result": "loss",
+   "goals": 1,
+   "assists": 0,
+   "saves": 1,
+   "shots": 1,
+   "score": 204,
+   "mvp": false,
+   "boost_avg": 60.3,
+   "bpm": 245,
+   "rank": null,
+   "rank_tier": null,
+   "rank_div": null,
+   "mmr": null,
+   "rl_id": "D68DB7674D84CE9076990D8F346D40CF",
+   "m": {
+    "shooting_pct": 100.0,
+    "shots_against": 8,
+    "goals_against": 4,
+    "clears": 0,
+    "centers": 2,
+    "aerial_hits": 1,
+    "bpm": 245,
+    "avg_boost": 60.3,
+    "pct_zero_boost": 7.9,
+    "pct_full_boost": 17.2,
+    "stolen": 655.0,
+    "overfill_pct": 18.8,
+    "small_pads": 51,
+    "big_pads": 13,
+    "avg_speed": 1436.0,
+    "pct_supersonic": 10.4,
+    "pct_slow": 54.7,
+    "pct_ground": 63.7,
+    "pct_high_air": 2.4,
+    "powerslides": 25,
+    "pct_def_third": 54.4,
+    "pct_off_third": 17.1,
+    "pct_behind_ball": 73.8,
+    "pct_most_back": 31.2,
+    "pct_most_forward": 36.7,
+    "pct_closest_ball": 31.9,
+    "dist_mates": 3300.0,
+    "demos": 1,
+    "demos_taken": 0
+   },
+   "name": "443Blood",
+   "bots": false,
+   "analysis": {
+    "weaknesses": [
+     {
+      "k": "avg_boost",
+      "label": "Boost moyen",
+      "value": 60.3,
+      "bench": [
+       28,
+       45
+      ],
+      "txt": "Gestion du boost à revoir.",
+      "drill": "Joue « Boost minimum » : ramasse surtout les petites pastilles sur ton trajet et ne roule pas en boostant à fond sans raison."
+     },
+     {
+      "k": "overfill_pct",
+      "label": "Boost gaspillé (surplus)",
+      "value": 18.8,
+      "bench": [
+       null,
+       15
+      ],
+      "txt": "Tu ramasses des gros boosts alors que tu en as déjà beaucoup.",
+      "drill": "Ne prends un gros boost (100) que sous 50 de boost ; sinon laisse-le ou vole celui de l'adversaire."
+     },
+     {
+      "k": "pct_full_boost",
+      "label": "Temps à 100 boost",
+      "value": 17.2,
+      "bench": [
+       null,
+       14
+      ],
+      "txt": "Tu gardes ton boost plein trop longtemps (boost « dormant »).",
+      "drill": "Utilise ton boost dès 100 pour gagner en vitesse ou mettre la pression ; vise à arriver à la balle avec 30-60 de boost."
+     }
+    ],
+    "strengths": [
+     {
+      "k": "shooting_pct",
+      "label": "Précision de tir",
+      "value": 100.0,
+      "txt": "Bonne précision devant le but"
+     },
+     {
+      "k": "pct_zero_boost",
+      "label": "Temps à 0 boost",
+      "value": 7.9,
+      "txt": "Rarement à court de boost"
+     },
+     {
+      "k": "pct_closest_ball",
+      "label": "Temps au plus près de la balle",
+      "value": 31.9,
+      "txt": "Tu laisses jouer tes coéquipiers"
      }
     ]
    }
