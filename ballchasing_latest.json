@@ -3,19 +3,19 @@
  "fetched_at": "2026-12-09T18:58:20+01:00",
  "status": "ok",
  "replays_found": 125,
- "replays_count": 579,
+ "replays_count": 580,
  "playlists": {
   "3v3": {
-   "matches": 331,
-   "wins": 166,
-   "win_rate": 50.2,
-   "goals": 285,
-   "assists": 166,
+   "matches": 332,
+   "wins": 167,
+   "win_rate": 50.3,
+   "goals": 287,
+   "assists": 167,
    "saves": 176,
-   "shots": 598,
-   "score_avg": 261.6,
+   "shots": 600,
+   "score_avg": 262.0,
    "goals_avg": 0.86,
-   "shot_pct": 47.7,
+   "shot_pct": 47.8,
    "mvp": 7,
    "boost_avg": 53.6,
    "rank": null,
@@ -282,20 +282,20 @@
   {
    "week": "2026-S50",
    "start": "2026-12-07",
-   "matches": 24,
-   "wins": 8,
+   "matches": 25,
+   "wins": 9,
    "avg": {
-    "shooting_pct": 34.7,
-    "avg_boost": 54.0,
-    "pct_zero_boost": 13.3,
-    "pct_supersonic": 12.8,
-    "pct_behind_ball": 72.3,
+    "shooting_pct": 37.3,
+    "avg_boost": 54.3,
+    "pct_zero_boost": 13.1,
+    "pct_supersonic": 13.1,
+    "pct_behind_ball": 72.4,
     "pct_def_third": 49.7,
-    "pct_most_forward": 35.7,
-    "bpm": 291.8
+    "pct_most_forward": 35.5,
+    "bpm": 294.3
    },
-   "saves": 0.54,
-   "goals": 0.5,
+   "saves": 0.52,
+   "goals": 0.56,
    "focus": {
     "k": "pct_full_boost",
     "label": "Temps à 100 boost",
@@ -66566,6 +66566,111 @@
       "label": "Temps en joueur le plus avancé",
       "value": 30.8,
       "txt": "Bonnes rotations (peu de surengagement)"
+     }
+    ]
+   }
+  },
+  {
+   "id": "87838CDF472D548C120D2096191905F7",
+   "src": "local",
+   "lid": "87838CDF472D548C120D2096191905F7",
+   "date": "2026-12-09T20:46:57Z",
+   "playlist": "3v3",
+   "map": "AquaDome (Salty Shallows)",
+   "duration": 343,
+   "overtime": false,
+   "team_goals": 3,
+   "opp_goals": 1,
+   "result": "win",
+   "goals": 2,
+   "assists": 1,
+   "saves": 0,
+   "shots": 2,
+   "score": 366,
+   "mvp": false,
+   "boost_avg": 61.2,
+   "bpm": 355,
+   "rank": null,
+   "rank_tier": null,
+   "rank_div": null,
+   "mmr": null,
+   "rl_id": "87838CDF472D548C120D2096191905F7",
+   "m": {
+    "shooting_pct": 100.0,
+    "shots_against": 3,
+    "goals_against": 1,
+    "clears": 2,
+    "centers": 3,
+    "aerial_hits": 0,
+    "bpm": 355,
+    "avg_boost": 61.2,
+    "pct_zero_boost": 8.6,
+    "pct_full_boost": 23.5,
+    "stolen": 446.0,
+    "overfill_pct": 7.8,
+    "small_pads": 47,
+    "big_pads": 17,
+    "avg_speed": 1560.0,
+    "pct_supersonic": 18.2,
+    "pct_slow": 42.4,
+    "pct_ground": 63.5,
+    "pct_high_air": 0.3,
+    "powerslides": 25,
+    "pct_def_third": 48.4,
+    "pct_off_third": 24.4,
+    "pct_behind_ball": 74.5,
+    "pct_most_back": 32.3,
+    "pct_most_forward": 31.1,
+    "pct_closest_ball": 32.3,
+    "dist_mates": 3181.0,
+    "demos": 1,
+    "demos_taken": 1
+   },
+   "name": "443Blood",
+   "bots": false,
+   "analysis": {
+    "weaknesses": [
+     {
+      "k": "pct_full_boost",
+      "label": "Temps à 100 boost",
+      "value": 23.5,
+      "bench": [
+       null,
+       14
+      ],
+      "txt": "Tu gardes ton boost plein trop longtemps (boost « dormant »).",
+      "drill": "Utilise ton boost dès 100 pour gagner en vitesse ou mettre la pression ; vise à arriver à la balle avec 30-60 de boost."
+     },
+     {
+      "k": "avg_boost",
+      "label": "Boost moyen",
+      "value": 61.2,
+      "bench": [
+       28,
+       45
+      ],
+      "txt": "Gestion du boost à revoir.",
+      "drill": "Joue « Boost minimum » : ramasse surtout les petites pastilles sur ton trajet et ne roule pas en boostant à fond sans raison."
+     }
+    ],
+    "strengths": [
+     {
+      "k": "shooting_pct",
+      "label": "Précision de tir",
+      "value": 100.0,
+      "txt": "Bonne précision devant le but"
+     },
+     {
+      "k": "pct_supersonic",
+      "label": "Temps supersonique",
+      "value": 18.2,
+      "txt": "Bonne vitesse de jeu"
+     },
+     {
+      "k": "overfill_pct",
+      "label": "Boost gaspillé (surplus)",
+      "value": 7.8,
+      "txt": "Peu de boost gaspillé"
      }
     ]
    }
