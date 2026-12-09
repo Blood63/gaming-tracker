@@ -1,5 +1,5 @@
 {
- "fetched_at": "2026-12-06T02:15:46.308392+01:00",
+ "fetched_at": "2026-12-09T05:20:12.299076+01:00",
  "steamid64": "76561198754159593",
  "steamID": "Blood",
  "privacyState": "public",
@@ -7,9 +7,9 @@
  "memberSince": "December 29, 2025",
  "hoursPlayed2Wk": "0.0",
  "vacBanned": "0",
- "level": 6,
+ "level": 7,
  "recent": {
-  "total_count": 2,
+  "total_count": 3,
   "games": [
    {
     "appid": 3159330,
@@ -25,10 +25,21 @@
    {
     "appid": 1888930,
     "name": "The Last of Us™ Part I",
-    "playtime_2weeks": 201,
-    "playtime_forever": 1171,
+    "playtime_2weeks": 339,
+    "playtime_forever": 1310,
     "img_icon_url": "6991d13038a61e35bade3aabea400c74bbbf966d",
-    "playtime_windows_forever": 1171,
+    "playtime_windows_forever": 1310,
+    "playtime_mac_forever": 0,
+    "playtime_linux_forever": 0,
+    "playtime_deck_forever": 0
+   },
+   {
+    "appid": 431960,
+    "name": "Wallpaper Engine",
+    "playtime_2weeks": 8,
+    "playtime_forever": 8,
+    "img_icon_url": "72edaed9d748c6cf7397ffb1c83f0b837b9ebd9d",
+    "playtime_windows_forever": 8,
     "playtime_mac_forever": 0,
     "playtime_linux_forever": 0,
     "playtime_deck_forever": 0
@@ -78,6 +89,27 @@
    "ach_total": 23
   },
   {
+   "appid": 1888930,
+   "name": "The Last of Us™ Part I",
+   "playtime_2weeks": 339,
+   "playtime_forever": 1310,
+   "img_icon_url": "6991d13038a61e35bade3aabea400c74bbbf966d",
+   "has_community_visible_stats": true,
+   "playtime_windows_forever": 1310,
+   "playtime_mac_forever": 0,
+   "playtime_linux_forever": 0,
+   "playtime_deck_forever": 0,
+   "rtime_last_played": 1796594188,
+   "content_descriptorids": [
+    2,
+    5
+   ],
+   "playtime_disconnected": 0,
+   "hours": 21.8,
+   "ach_unlocked": 9,
+   "ach_total": 29
+  },
+  {
    "appid": 532210,
    "name": "Life is Strange 2",
    "playtime_forever": 1279,
@@ -96,27 +128,6 @@
    "hours": 21.3,
    "ach_unlocked": 25,
    "ach_total": 46
-  },
-  {
-   "appid": 1888930,
-   "name": "The Last of Us™ Part I",
-   "playtime_2weeks": 201,
-   "playtime_forever": 1171,
-   "img_icon_url": "6991d13038a61e35bade3aabea400c74bbbf966d",
-   "has_community_visible_stats": true,
-   "playtime_windows_forever": 1171,
-   "playtime_mac_forever": 0,
-   "playtime_linux_forever": 0,
-   "playtime_deck_forever": 0,
-   "rtime_last_played": 1796246897,
-   "content_descriptorids": [
-    2,
-    5
-   ],
-   "playtime_disconnected": 0,
-   "hours": 19.5,
-   "ach_unlocked": 8,
-   "ach_total": 29
   },
   {
    "appid": 960990,
@@ -242,6 +253,23 @@
    "playtime_disconnected": 0,
    "hours": 0.3,
    "ach_unlocked": 1,
+   "ach_total": 17
+  },
+  {
+   "appid": 431960,
+   "name": "Wallpaper Engine",
+   "playtime_2weeks": 8,
+   "playtime_forever": 8,
+   "img_icon_url": "72edaed9d748c6cf7397ffb1c83f0b837b9ebd9d",
+   "has_community_visible_stats": true,
+   "playtime_windows_forever": 8,
+   "playtime_mac_forever": 0,
+   "playtime_linux_forever": 0,
+   "playtime_deck_forever": 0,
+   "rtime_last_played": 1796749938,
+   "playtime_disconnected": 0,
+   "hours": 0.1,
+   "ach_unlocked": 0,
    "ach_total": 17
   },
   {
