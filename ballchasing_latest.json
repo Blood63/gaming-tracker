@@ -3,19 +3,19 @@
  "fetched_at": "2026-12-10T15:33:53+01:00",
  "status": "ok",
  "replays_found": 125,
- "replays_count": 591,
+ "replays_count": 592,
  "playlists": {
   "3v3": {
-   "matches": 343,
-   "wins": 175,
-   "win_rate": 51.0,
-   "goals": 298,
-   "assists": 180,
+   "matches": 344,
+   "wins": 176,
+   "win_rate": 51.2,
+   "goals": 299,
+   "assists": 181,
    "saves": 184,
-   "shots": 625,
-   "score_avg": 264.6,
+   "shots": 630,
+   "score_avg": 264.7,
    "goals_avg": 0.87,
-   "shot_pct": 47.7,
+   "shot_pct": 47.5,
    "mvp": 7,
    "boost_avg": 53.6,
    "rank": null,
@@ -282,20 +282,20 @@
   {
    "week": "2026-S50",
    "start": "2026-12-07",
-   "matches": 36,
-   "wins": 17,
+   "matches": 37,
+   "wins": 18,
    "avg": {
-    "shooting_pct": 37.5,
-    "avg_boost": 54.3,
+    "shooting_pct": 37.0,
+    "avg_boost": 54.4,
     "pct_zero_boost": 13.0,
-    "pct_supersonic": 13.3,
-    "pct_behind_ball": 72.8,
-    "pct_def_third": 48.4,
+    "pct_supersonic": 13.4,
+    "pct_behind_ball": 73.0,
+    "pct_def_third": 48.2,
     "pct_most_forward": 35.8,
-    "bpm": 300.3
+    "bpm": 301.3
    },
-   "saves": 0.58,
-   "goals": 0.69,
+   "saves": 0.57,
+   "goals": 0.7,
    "focus": {
     "k": "pct_full_boost",
     "label": "Temps à 100 boost",
@@ -67930,6 +67930,122 @@
       "label": "Temps à 0 boost",
       "value": 8.2,
       "txt": "Rarement à court de boost"
+     }
+    ]
+   }
+  },
+  {
+   "id": "557227544E4BD7A70B4FBE93BB6547F9",
+   "src": "local",
+   "lid": "557227544E4BD7A70B4FBE93BB6547F9",
+   "date": "2026-12-10T17:59:10Z",
+   "playlist": "3v3",
+   "map": "Neo Tokyo (Arcade)",
+   "duration": 322,
+   "overtime": false,
+   "team_goals": 4,
+   "opp_goals": 0,
+   "result": "win",
+   "goals": 1,
+   "assists": 1,
+   "saves": 0,
+   "shots": 5,
+   "score": 302,
+   "mvp": false,
+   "boost_avg": 59.9,
+   "bpm": 339,
+   "rank": null,
+   "rank_tier": null,
+   "rank_div": null,
+   "mmr": null,
+   "rl_id": "557227544E4BD7A70B4FBE93BB6547F9",
+   "m": {
+    "shooting_pct": 20.0,
+    "shots_against": 1,
+    "goals_against": 0,
+    "clears": 2,
+    "centers": 2,
+    "aerial_hits": 1,
+    "bpm": 339,
+    "avg_boost": 59.9,
+    "pct_zero_boost": 10.9,
+    "pct_full_boost": 23.9,
+    "stolen": 372.0,
+    "overfill_pct": 11.9,
+    "small_pads": 42,
+    "big_pads": 15,
+    "avg_speed": 1539.0,
+    "pct_supersonic": 16.0,
+    "pct_slow": 44.7,
+    "pct_ground": 61.8,
+    "pct_high_air": 0.7,
+    "powerslides": 19,
+    "pct_def_third": 39.7,
+    "pct_off_third": 25.9,
+    "pct_behind_ball": 81.8,
+    "pct_most_back": 38.0,
+    "pct_most_forward": 36.0,
+    "pct_closest_ball": 34.9,
+    "dist_mates": 3429.0,
+    "demos": 3,
+    "demos_taken": 0
+   },
+   "name": "443Blood",
+   "bots": false,
+   "analysis": {
+    "weaknesses": [
+     {
+      "k": "pct_full_boost",
+      "label": "Temps à 100 boost",
+      "value": 23.9,
+      "bench": [
+       null,
+       14
+      ],
+      "txt": "Tu gardes ton boost plein trop longtemps (boost « dormant »).",
+      "drill": "Utilise ton boost dès 100 pour gagner en vitesse ou mettre la pression ; vise à arriver à la balle avec 30-60 de boost."
+     },
+     {
+      "k": "shooting_pct",
+      "label": "Précision de tir",
+      "value": 20.0,
+      "bench": [
+       30,
+       null
+      ],
+      "txt": "Tes tirs manquent souvent le cadre.",
+      "drill": "Training packs de tir débutant/intermédiaire (menu Entraînement › Packs de la communauté, recherche « shooting ») et 10 min de free play à frapper la balle au sol vers le but en visant les coins."
+     },
+     {
+      "k": "avg_boost",
+      "label": "Boost moyen",
+      "value": 59.9,
+      "bench": [
+       28,
+       45
+      ],
+      "txt": "Gestion du boost à revoir.",
+      "drill": "Joue « Boost minimum » : ramasse surtout les petites pastilles sur ton trajet et ne roule pas en boostant à fond sans raison."
+     }
+    ],
+    "strengths": [
+     {
+      "k": "pct_supersonic",
+      "label": "Temps supersonique",
+      "value": 16.0,
+      "txt": "Bonne vitesse de jeu"
+     },
+     {
+      "k": "pct_behind_ball",
+      "label": "Temps derrière la balle",
+      "value": 81.8,
+      "txt": "Bon placement derrière la balle"
+     },
+     {
+      "k": "overfill_pct",
+      "label": "Boost gaspillé (surplus)",
+      "value": 11.9,
+      "txt": "Peu de boost gaspillé"
      }
     ]
    }
