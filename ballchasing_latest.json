@@ -3,16 +3,16 @@
  "fetched_at": "2026-12-12T15:53:21+01:00",
  "status": "ok",
  "replays_found": 125,
- "replays_count": 628,
+ "replays_count": 629,
  "playlists": {
   "3v3": {
-   "matches": 380,
-   "wins": 195,
-   "win_rate": 51.3,
-   "goals": 334,
-   "assists": 204,
+   "matches": 381,
+   "wins": 196,
+   "win_rate": 51.4,
+   "goals": 335,
+   "assists": 205,
    "saves": 207,
-   "shots": 711,
+   "shots": 713,
    "score_avg": 267.6,
    "goals_avg": 0.88,
    "shot_pct": 47.0,
@@ -282,19 +282,19 @@
   {
    "week": "2026-S50",
    "start": "2026-12-07",
-   "matches": 73,
-   "wins": 37,
+   "matches": 74,
+   "wins": 38,
    "avg": {
-    "shooting_pct": 35.5,
-    "avg_boost": 55.0,
+    "shooting_pct": 35.7,
+    "avg_boost": 55.1,
     "pct_zero_boost": 12.3,
-    "pct_supersonic": 13.8,
+    "pct_supersonic": 13.9,
     "pct_behind_ball": 72.5,
     "pct_def_third": 48.5,
-    "pct_most_forward": 36.2,
-    "bpm": 307.8
+    "pct_most_forward": 36.3,
+    "bpm": 308.1
    },
-   "saves": 0.6,
+   "saves": 0.59,
    "goals": 0.84,
    "focus": {
     "k": "pct_full_boost",
@@ -72178,6 +72178,122 @@
       "label": "Temps à vitesse lente",
       "value": 37.3,
       "txt": "Rarement à l'arrêt"
+     }
+    ]
+   }
+  },
+  {
+   "id": "AE54DFB645D356B2EBDF98811B13CB7D",
+   "src": "local",
+   "lid": "AE54DFB645D356B2EBDF98811B13CB7D",
+   "date": "2026-12-12T23:26:11Z",
+   "playlist": "3v3",
+   "map": "AquaDome (Salty Shallows)",
+   "duration": 342,
+   "overtime": false,
+   "team_goals": 3,
+   "opp_goals": 1,
+   "result": "win",
+   "goals": 1,
+   "assists": 1,
+   "saves": 0,
+   "shots": 2,
+   "score": 252,
+   "mvp": false,
+   "boost_avg": 62.0,
+   "bpm": 326,
+   "rank": null,
+   "rank_tier": null,
+   "rank_div": null,
+   "mmr": null,
+   "rl_id": "AE54DFB645D356B2EBDF98811B13CB7D",
+   "m": {
+    "shooting_pct": 50.0,
+    "shots_against": 3,
+    "goals_against": 1,
+    "clears": 0,
+    "centers": 5,
+    "aerial_hits": 0,
+    "bpm": 326,
+    "avg_boost": 62.0,
+    "pct_zero_boost": 7.8,
+    "pct_full_boost": 29.5,
+    "stolen": 894.0,
+    "overfill_pct": 17.8,
+    "small_pads": 43,
+    "big_pads": 18,
+    "avg_speed": 1541.0,
+    "pct_supersonic": 18.7,
+    "pct_slow": 42.3,
+    "pct_ground": 54.3,
+    "pct_high_air": 0.5,
+    "powerslides": 12,
+    "pct_def_third": 48.3,
+    "pct_off_third": 27.8,
+    "pct_behind_ball": 68.9,
+    "pct_most_back": 31.0,
+    "pct_most_forward": 40.9,
+    "pct_closest_ball": 33.2,
+    "dist_mates": 3365.0,
+    "demos": 1,
+    "demos_taken": 1
+   },
+   "name": "443Blood",
+   "bots": false,
+   "analysis": {
+    "weaknesses": [
+     {
+      "k": "pct_full_boost",
+      "label": "Temps à 100 boost",
+      "value": 29.5,
+      "bench": [
+       null,
+       14
+      ],
+      "txt": "Tu gardes ton boost plein trop longtemps (boost « dormant »).",
+      "drill": "Utilise ton boost dès 100 pour gagner en vitesse ou mettre la pression ; vise à arriver à la balle avec 30-60 de boost."
+     },
+     {
+      "k": "avg_boost",
+      "label": "Boost moyen",
+      "value": 62.0,
+      "bench": [
+       28,
+       45
+      ],
+      "txt": "Gestion du boost à revoir.",
+      "drill": "Joue « Boost minimum » : ramasse surtout les petites pastilles sur ton trajet et ne roule pas en boostant à fond sans raison."
+     },
+     {
+      "k": "overfill_pct",
+      "label": "Boost gaspillé (surplus)",
+      "value": 17.8,
+      "bench": [
+       null,
+       15
+      ],
+      "txt": "Tu ramasses des gros boosts alors que tu en as déjà beaucoup.",
+      "drill": "Ne prends un gros boost (100) que sous 50 de boost ; sinon laisse-le ou vole celui de l'adversaire."
+     }
+    ],
+    "strengths": [
+     {
+      "k": "pct_supersonic",
+      "label": "Temps supersonique",
+      "value": 18.7,
+      "txt": "Bonne vitesse de jeu"
+     },
+     {
+      "k": "shooting_pct",
+      "label": "Précision de tir",
+      "value": 50.0,
+      "txt": "Bonne précision devant le but"
+     },
+     {
+      "k": "pct_zero_boost",
+      "label": "Temps à 0 boost",
+      "value": 7.8,
+      "txt": "Rarement à court de boost"
      }
     ]
    }
