@@ -3,17 +3,17 @@
  "fetched_at": "2026-12-13T14:34:02+01:00",
  "status": "ok",
  "replays_found": 125,
- "replays_count": 645,
+ "replays_count": 646,
  "playlists": {
   "3v3": {
-   "matches": 395,
-   "wins": 202,
-   "win_rate": 51.1,
-   "goals": 345,
+   "matches": 396,
+   "wins": 203,
+   "win_rate": 51.3,
+   "goals": 346,
    "assists": 216,
-   "saves": 215,
-   "shots": 736,
-   "score_avg": 267.1,
+   "saves": 216,
+   "shots": 738,
+   "score_avg": 267.4,
    "goals_avg": 0.87,
    "shot_pct": 46.9,
    "mvp": 7,
@@ -298,16 +298,16 @@
   {
    "week": "2026-S50",
    "start": "2026-12-07",
-   "matches": 90,
-   "wins": 45,
+   "matches": 91,
+   "wins": 46,
    "avg": {
-    "shooting_pct": 35.1,
-    "avg_boost": 54.9,
-    "pct_zero_boost": 12.7,
+    "shooting_pct": 35.3,
+    "avg_boost": 54.8,
+    "pct_zero_boost": 12.8,
     "pct_supersonic": 14.3,
     "pct_behind_ball": 72.2,
-    "pct_def_third": 47.8,
-    "pct_most_forward": 36.5,
+    "pct_def_third": 48.0,
+    "pct_most_forward": 36.4,
     "bpm": 315.0
    },
    "saves": 0.58,
@@ -74155,6 +74155,122 @@
       "label": "Temps derrière la balle",
       "value": 75.0,
       "txt": "Bon placement derrière la balle"
+     }
+    ]
+   }
+  },
+  {
+   "id": "C1788562457FECC6CD7DBB8E197D7C53",
+   "src": "local",
+   "lid": "C1788562457FECC6CD7DBB8E197D7C53",
+   "date": "2026-12-13T22:07:54Z",
+   "playlist": "3v3",
+   "map": "Estadio Vida (Dusk)",
+   "duration": 370,
+   "overtime": false,
+   "team_goals": 4,
+   "opp_goals": 3,
+   "result": "win",
+   "goals": 1,
+   "assists": 0,
+   "saves": 1,
+   "shots": 2,
+   "score": 378,
+   "mvp": false,
+   "boost_avg": 43.6,
+   "bpm": 323,
+   "rank": null,
+   "rank_tier": null,
+   "rank_div": null,
+   "mmr": null,
+   "rl_id": "C1788562457FECC6CD7DBB8E197D7C53",
+   "m": {
+    "shooting_pct": 50.0,
+    "shots_against": 10,
+    "goals_against": 3,
+    "clears": 5,
+    "centers": 5,
+    "aerial_hits": 3,
+    "bpm": 323,
+    "avg_boost": 43.6,
+    "pct_zero_boost": 20.0,
+    "pct_full_boost": 19.6,
+    "stolen": 357.0,
+    "overfill_pct": 6.4,
+    "small_pads": 49,
+    "big_pads": 16,
+    "avg_speed": 1511.0,
+    "pct_supersonic": 13.0,
+    "pct_slow": 50.3,
+    "pct_ground": 59.7,
+    "pct_high_air": 2.3,
+    "powerslides": 13,
+    "pct_def_third": 62.2,
+    "pct_off_third": 16.3,
+    "pct_behind_ball": 76.5,
+    "pct_most_back": 34.2,
+    "pct_most_forward": 29.6,
+    "pct_closest_ball": 30.2,
+    "dist_mates": 3061.0,
+    "demos": 1,
+    "demos_taken": 0
+   },
+   "name": "443Blood",
+   "bots": false,
+   "analysis": {
+    "weaknesses": [
+     {
+      "k": "pct_zero_boost",
+      "label": "Temps à 0 boost",
+      "value": 20.0,
+      "bench": [
+       null,
+       12
+      ],
+      "txt": "Tu passes trop de temps sans boost : tu es lent et vulnérable.",
+      "drill": "Après chaque action, repasse par 2-3 petites pastilles avant de revenir ; en free play, fais des tours de terrain en ramassant uniquement les petites pastilles."
+     },
+     {
+      "k": "pct_full_boost",
+      "label": "Temps à 100 boost",
+      "value": 19.6,
+      "bench": [
+       null,
+       14
+      ],
+      "txt": "Tu gardes ton boost plein trop longtemps (boost « dormant »).",
+      "drill": "Utilise ton boost dès 100 pour gagner en vitesse ou mettre la pression ; vise à arriver à la balle avec 30-60 de boost."
+     },
+     {
+      "k": "pct_slow",
+      "label": "Temps à vitesse lente",
+      "value": 50.3,
+      "bench": [
+       null,
+       50
+      ],
+      "txt": "Tu passes beaucoup de temps à vitesse lente.",
+      "drill": "Évite de freiner/attendre : en rotation, flippe au sol pour garder de la vitesse ; entraîne les « half-flips » pour te retourner vite."
+     }
+    ],
+    "strengths": [
+     {
+      "k": "shooting_pct",
+      "label": "Précision de tir",
+      "value": 50.0,
+      "txt": "Bonne précision devant le but"
+     },
+     {
+      "k": "overfill_pct",
+      "label": "Boost gaspillé (surplus)",
+      "value": 6.4,
+      "txt": "Peu de boost gaspillé"
+     },
+     {
+      "k": "avg_boost",
+      "label": "Boost moyen",
+      "value": 43.6,
+      "txt": "Bonne gestion du boost"
      }
     ]
    }
