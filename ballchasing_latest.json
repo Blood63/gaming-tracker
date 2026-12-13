@@ -3,19 +3,19 @@
  "fetched_at": "2026-12-13T14:34:02+01:00",
  "status": "ok",
  "replays_found": 125,
- "replays_count": 638,
+ "replays_count": 639,
  "playlists": {
   "3v3": {
-   "matches": 389,
+   "matches": 390,
    "wins": 199,
-   "win_rate": 51.2,
-   "goals": 340,
+   "win_rate": 51.0,
+   "goals": 341,
    "assists": 211,
    "saves": 211,
-   "shots": 724,
-   "score_avg": 267.0,
+   "shots": 727,
+   "score_avg": 266.8,
    "goals_avg": 0.87,
-   "shot_pct": 47.0,
+   "shot_pct": 46.9,
    "mvp": 7,
    "boost_avg": 53.9,
    "rank": null,
@@ -298,19 +298,19 @@
   {
    "week": "2026-S50",
    "start": "2026-12-07",
-   "matches": 83,
+   "matches": 84,
    "wins": 41,
    "avg": {
-    "shooting_pct": 35.5,
-    "avg_boost": 55.2,
+    "shooting_pct": 35.4,
+    "avg_boost": 55.1,
     "pct_zero_boost": 12.4,
-    "pct_supersonic": 14.2,
+    "pct_supersonic": 14.3,
     "pct_behind_ball": 72.2,
-    "pct_def_third": 48.0,
+    "pct_def_third": 47.9,
     "pct_most_forward": 36.5,
-    "bpm": 311.1
+    "bpm": 312.8
    },
-   "saves": 0.58,
+   "saves": 0.57,
    "goals": 0.81,
    "focus": {
     "k": "pct_full_boost",
@@ -73343,6 +73343,122 @@
       "label": "Temps à vitesse lente",
       "value": 45.5,
       "txt": "Rarement à l'arrêt"
+     }
+    ]
+   }
+  },
+  {
+   "id": "0D77D11E42B2C3446B7FF9A98E37E449",
+   "src": "local",
+   "lid": "0D77D11E42B2C3446B7FF9A98E37E449",
+   "date": "2026-12-13T15:49:09Z",
+   "playlist": "3v3",
+   "map": "Champions Field (Day)",
+   "duration": 275,
+   "overtime": false,
+   "team_goals": 1,
+   "opp_goals": 4,
+   "result": "loss",
+   "goals": 1,
+   "assists": 0,
+   "saves": 0,
+   "shots": 3,
+   "score": 196,
+   "mvp": false,
+   "boost_avg": 49.7,
+   "bpm": 453,
+   "rank": null,
+   "rank_tier": null,
+   "rank_div": null,
+   "mmr": null,
+   "rl_id": "0D77D11E42B2C3446B7FF9A98E37E449",
+   "m": {
+    "shooting_pct": 33.3,
+    "shots_against": 4,
+    "goals_against": 4,
+    "clears": 1,
+    "centers": 2,
+    "aerial_hits": 0,
+    "bpm": 453,
+    "avg_boost": 49.7,
+    "pct_zero_boost": 15.6,
+    "pct_full_boost": 19.0,
+    "stolen": 200.0,
+    "overfill_pct": 6.0,
+    "small_pads": 29,
+    "big_pads": 17,
+    "avg_speed": 1665.0,
+    "pct_supersonic": 26.2,
+    "pct_slow": 36.9,
+    "pct_ground": 57.6,
+    "pct_high_air": 2.5,
+    "powerslides": 7,
+    "pct_def_third": 46.3,
+    "pct_off_third": 25.2,
+    "pct_behind_ball": 70.1,
+    "pct_most_back": 28.9,
+    "pct_most_forward": 34.7,
+    "pct_closest_ball": 32.1,
+    "dist_mates": 3385.0,
+    "demos": 2,
+    "demos_taken": 1
+   },
+   "name": "443Blood",
+   "bots": false,
+   "analysis": {
+    "weaknesses": [
+     {
+      "k": "pct_full_boost",
+      "label": "Temps à 100 boost",
+      "value": 19.0,
+      "bench": [
+       null,
+       14
+      ],
+      "txt": "Tu gardes ton boost plein trop longtemps (boost « dormant »).",
+      "drill": "Utilise ton boost dès 100 pour gagner en vitesse ou mettre la pression ; vise à arriver à la balle avec 30-60 de boost."
+     },
+     {
+      "k": "pct_zero_boost",
+      "label": "Temps à 0 boost",
+      "value": 15.6,
+      "bench": [
+       null,
+       12
+      ],
+      "txt": "Tu passes trop de temps sans boost : tu es lent et vulnérable.",
+      "drill": "Après chaque action, repasse par 2-3 petites pastilles avant de revenir ; en free play, fais des tours de terrain en ramassant uniquement les petites pastilles."
+     },
+     {
+      "k": "avg_boost",
+      "label": "Boost moyen",
+      "value": 49.7,
+      "bench": [
+       28,
+       45
+      ],
+      "txt": "Gestion du boost à revoir.",
+      "drill": "Joue « Boost minimum » : ramasse surtout les petites pastilles sur ton trajet et ne roule pas en boostant à fond sans raison."
+     }
+    ],
+    "strengths": [
+     {
+      "k": "pct_supersonic",
+      "label": "Temps supersonique",
+      "value": 26.2,
+      "txt": "Bonne vitesse de jeu"
+     },
+     {
+      "k": "overfill_pct",
+      "label": "Boost gaspillé (surplus)",
+      "value": 6.0,
+      "txt": "Peu de boost gaspillé"
+     },
+     {
+      "k": "bpm",
+      "label": "Boost ramassé / min",
+      "value": 453,
+      "txt": "Bon ramassage de boost"
      }
     ]
    }
