@@ -3,19 +3,19 @@
  "fetched_at": "2026-12-13T14:34:02+01:00",
  "status": "ok",
  "replays_found": 125,
- "replays_count": 637,
+ "replays_count": 638,
  "playlists": {
   "3v3": {
-   "matches": 388,
+   "matches": 389,
    "wins": 199,
-   "win_rate": 51.3,
+   "win_rate": 51.2,
    "goals": 340,
-   "assists": 209,
-   "saves": 210,
-   "shots": 722,
-   "score_avg": 266.9,
-   "goals_avg": 0.88,
-   "shot_pct": 47.1,
+   "assists": 211,
+   "saves": 211,
+   "shots": 724,
+   "score_avg": 267.0,
+   "goals_avg": 0.87,
+   "shot_pct": 47.0,
    "mvp": 7,
    "boost_avg": 53.9,
    "rank": null,
@@ -298,20 +298,20 @@
   {
    "week": "2026-S50",
    "start": "2026-12-07",
-   "matches": 82,
+   "matches": 83,
    "wins": 41,
    "avg": {
-    "shooting_pct": 35.9,
+    "shooting_pct": 35.5,
     "avg_boost": 55.2,
     "pct_zero_boost": 12.4,
     "pct_supersonic": 14.2,
     "pct_behind_ball": 72.2,
     "pct_def_third": 48.0,
-    "pct_most_forward": 36.4,
-    "bpm": 311.0
+    "pct_most_forward": 36.5,
+    "bpm": 311.1
    },
-   "saves": 0.57,
-   "goals": 0.82,
+   "saves": 0.58,
+   "goals": 0.81,
    "focus": {
     "k": "pct_full_boost",
     "label": "Temps à 100 boost",
@@ -72658,6 +72658,122 @@
       "label": "Temps à 0 boost",
       "value": 7.8,
       "txt": "Rarement à court de boost"
+     }
+    ]
+   }
+  },
+  {
+   "id": "8452256011F1F7091FABB58B18155A90",
+   "src": "local",
+   "lid": "8452256011F1F7091FABB58B18155A90",
+   "date": "2026-12-13T14:26:07Z",
+   "playlist": "3v3",
+   "map": "Sovereign Heights (Dusk)",
+   "duration": 381,
+   "overtime": false,
+   "team_goals": 3,
+   "opp_goals": 5,
+   "result": "loss",
+   "goals": 0,
+   "assists": 2,
+   "saves": 1,
+   "shots": 2,
+   "score": 276,
+   "mvp": false,
+   "boost_avg": 55.2,
+   "bpm": 319,
+   "rank": null,
+   "rank_tier": null,
+   "rank_div": null,
+   "mmr": null,
+   "rl_id": "8452256011F1F7091FABB58B18155A90",
+   "m": {
+    "shooting_pct": 0.0,
+    "shots_against": 7,
+    "goals_against": 5,
+    "clears": 1,
+    "centers": 5,
+    "aerial_hits": 1,
+    "bpm": 319,
+    "avg_boost": 55.2,
+    "pct_zero_boost": 12.1,
+    "pct_full_boost": 26.0,
+    "stolen": 461.0,
+    "overfill_pct": 13.0,
+    "small_pads": 50,
+    "big_pads": 19,
+    "avg_speed": 1493.0,
+    "pct_supersonic": 15.5,
+    "pct_slow": 48.9,
+    "pct_ground": 56.1,
+    "pct_high_air": 1.5,
+    "powerslides": 15,
+    "pct_def_third": 41.3,
+    "pct_off_third": 27.8,
+    "pct_behind_ball": 71.4,
+    "pct_most_back": 25.6,
+    "pct_most_forward": 41.7,
+    "pct_closest_ball": 40.3,
+    "dist_mates": 2997.0,
+    "demos": 3,
+    "demos_taken": 0
+   },
+   "name": "443Blood",
+   "bots": false,
+   "analysis": {
+    "weaknesses": [
+     {
+      "k": "shooting_pct",
+      "label": "Précision de tir",
+      "value": 0.0,
+      "bench": [
+       30,
+       null
+      ],
+      "txt": "Tes tirs manquent souvent le cadre.",
+      "drill": "Training packs de tir débutant/intermédiaire (menu Entraînement › Packs de la communauté, recherche « shooting ») et 10 min de free play à frapper la balle au sol vers le but en visant les coins."
+     },
+     {
+      "k": "pct_full_boost",
+      "label": "Temps à 100 boost",
+      "value": 26.0,
+      "bench": [
+       null,
+       14
+      ],
+      "txt": "Tu gardes ton boost plein trop longtemps (boost « dormant »).",
+      "drill": "Utilise ton boost dès 100 pour gagner en vitesse ou mettre la pression ; vise à arriver à la balle avec 30-60 de boost."
+     },
+     {
+      "k": "avg_boost",
+      "label": "Boost moyen",
+      "value": 55.2,
+      "bench": [
+       28,
+       45
+      ],
+      "txt": "Gestion du boost à revoir.",
+      "drill": "Joue « Boost minimum » : ramasse surtout les petites pastilles sur ton trajet et ne roule pas en boostant à fond sans raison."
+     }
+    ],
+    "strengths": [
+     {
+      "k": "pct_supersonic",
+      "label": "Temps supersonique",
+      "value": 15.5,
+      "txt": "Bonne vitesse de jeu"
+     },
+     {
+      "k": "overfill_pct",
+      "label": "Boost gaspillé (surplus)",
+      "value": 13.0,
+      "txt": "Peu de boost gaspillé"
+     },
+     {
+      "k": "pct_behind_ball",
+      "label": "Temps derrière la balle",
+      "value": 71.4,
+      "txt": "Bon placement derrière la balle"
      }
     ]
    }
