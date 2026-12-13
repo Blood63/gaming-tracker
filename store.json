@@ -1,5 +1,5 @@
 {
- "fetched_at": "2026-12-09T04:20:12.363691+00:00",
+ "fetched_at": "2026-12-13T08:12:37.168918+00:00",
  "apps": {
   "3159330": {
    "name": "Assassin’s Creed Shadows",
@@ -44,9 +44,9 @@
    "release_date": "19 mars 2025",
    "metacritic": null,
    "price": {
-    "text": "69,99€",
-    "initial": null,
-    "discount": 0
+    "text": "27,99€",
+    "initial": "69,99€",
+    "discount": 60
    },
    "screenshots": [
     "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3159330/7257f31bb96b01f5b596ae5e0fa714319e43d64a/ss_7257f31bb96b01f5b596ae5e0fa714319e43d64a.600x338.jpg?t=1792778493",
@@ -75,9 +75,9 @@
      "appid": 3362550,
      "name": "Assassin's Creed Shadows - Traque sur Awaji ",
      "price": {
-      "text": "24,99€",
-      "initial": null,
-      "discount": 0
+      "text": "16,24€",
+      "initial": "24,99€",
+      "discount": 35
      },
      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3362550/cfcb8cb1b78980966698d929d0496d865d012558/header_french.jpg?t=1764868996",
      "release": "16 sept. 2025",
@@ -506,9 +506,9 @@
     "url": "https://www.metacritic.com/game/pc/gundam-breaker-4?ftag=MCD-06-10aaa1f"
    },
    "price": {
-    "text": "59,99€",
-    "initial": null,
-    "discount": 0
+    "text": "23,99€",
+    "initial": "59,99€",
+    "discount": 60
    },
    "screenshots": [
     "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1672500/ss_43c49626d2334cf7c6d6d6c86a5203178d037a7c.600x338.jpg?t=1788195356",
@@ -537,9 +537,9 @@
      "appid": 2884450,
      "name": "GUNDAM BREAKER 4 Season Pass",
      "price": {
-      "text": "29,99€",
-      "initial": null,
-      "discount": 0
+      "text": "17,99€",
+      "initial": "29,99€",
+      "discount": 40
      },
      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2884450/header.jpg?t=1788195365",
      "release": "28 aout 2024",
@@ -549,9 +549,9 @@
      "appid": 3498540,
      "name": "GUNDAM BREAKER 4 - Builder and Power-Up Set",
      "price": {
-      "text": "14,99€",
-      "initial": null,
-      "discount": 0
+      "text": "9,74€",
+      "initial": "14,99€",
+      "discount": 35
      },
      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3498540/b7f474d129382825dffa0821bddd112c5403f17f/header.jpg?t=1788195441",
      "release": "26 mars 2025",
@@ -561,9 +561,9 @@
      "appid": 3498520,
      "name": "GUNDAM BREAKER 4 - Builders' Vault Bundle",
      "price": {
-      "text": "9,99€",
-      "initial": null,
-      "discount": 0
+      "text": "6,99€",
+      "initial": "9,99€",
+      "discount": 30
      },
      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3498520/ea7290d50fbba41cd7ca451413670a635f4de522/header.jpg?t=1788290714",
      "release": "26 mars 2025",
@@ -573,9 +573,9 @@
      "appid": 3498530,
      "name": "GUNDAM BREAKER 4 - Power-up Booster Bundle",
      "price": {
-      "text": "5,99€",
-      "initial": null,
-      "discount": 0
+      "text": "4,19€",
+      "initial": "5,99€",
+      "discount": 30
      },
      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3498530/2873257601dc0b75cf66c8234cd16296e9a55d24/header.jpg?t=1788195447",
      "release": "26 mars 2025",
@@ -585,9 +585,9 @@
      "appid": 2884460,
      "name": "GUNDAM BREAKER 4 Diorama Pack Set",
      "price": {
-      "text": "14,99€",
-      "initial": null,
-      "discount": 0
+      "text": "9,74€",
+      "initial": "14,99€",
+      "discount": 35
      },
      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2884460/header.jpg?t=1788195411",
      "release": "28 aout 2024",
@@ -597,9 +597,9 @@
      "appid": 2884330,
      "name": "GUNDAM BREAKER 4 - Story Mission DLC 1 - GO! RESTART!!",
      "price": {
-      "text": "6,99€",
-      "initial": null,
-      "discount": 0
+      "text": "4,89€",
+      "initial": "6,99€",
+      "discount": 30
      },
      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2884330/header.jpg?t=1788195371",
      "release": "23 oct. 2024",
@@ -609,9 +609,9 @@
      "appid": 2884340,
      "name": "GUNDAM BREAKER 4 - Story Mission DLC 2 - BRAVE DIVE",
      "price": {
-      "text": "6,99€",
-      "initial": null,
-      "discount": 0
+      "text": "4,89€",
+      "initial": "6,99€",
+      "discount": 30
      },
      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2884340/header.jpg?t=1788195376",
      "release": "30 oct. 2024",
@@ -621,9 +621,9 @@
      "appid": 2884350,
      "name": "GUNDAM BREAKER 4 - Story Mission DLC 3 - BATTLE TOURNAMENT",
      "price": {
-      "text": "6,99€",
-      "initial": null,
-      "discount": 0
+      "text": "4,89€",
+      "initial": "6,99€",
+      "discount": 30
      },
      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2884350/header.jpg?t=1788195390",
      "release": "6 nov. 2024",
@@ -633,9 +633,9 @@
      "appid": 2884360,
      "name": "GUNDAM BREAKER 4 - Story Mission DLC 4 - BATTLE FIERCELY",
      "price": {
-      "text": "6,99€",
-      "initial": null,
-      "discount": 0
+      "text": "4,89€",
+      "initial": "6,99€",
+      "discount": 30
      },
      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2884360/header.jpg?t=1788195394",
      "release": "13 nov. 2024",
@@ -645,9 +645,9 @@
      "appid": 2884370,
      "name": "GUNDAM BREAKER 4 - Story Mission DLC 5 - BEYOND BORDERS",
      "price": {
-      "text": "6,99€",
-      "initial": null,
-      "discount": 0
+      "text": "4,89€",
+      "initial": "6,99€",
+      "discount": 30
      },
      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2884370/header.jpg?t=1788195406",
      "release": "13 nov. 2024",
@@ -657,9 +657,9 @@
      "appid": 2884390,
      "name": "GUNDAM BREAKER 4 - Diorama Pack 1 - Colony Set",
      "price": {
-      "text": "3,99€",
-      "initial": null,
-      "discount": 0
+      "text": "2,79€",
+      "initial": "3,99€",
+      "discount": 30
      },
      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2884390/header.jpg?t=1788195415",
      "release": "23 oct. 2024",
@@ -669,9 +669,9 @@
      "appid": 2884400,
      "name": "GUNDAM BREAKER 4 - Diorama Pack 2 - Mobile Weapon & Colony Laser Inner Wall",
      "price": {
-      "text": "3,99€",
-      "initial": null,
-      "discount": 0
+      "text": "2,79€",
+      "initial": "3,99€",
+      "discount": 30
      },
      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2884400/header.jpg?t=1788195419",
      "release": "30 oct. 2024",
@@ -681,9 +681,9 @@
      "appid": 2884410,
      "name": "GUNDAM BREAKER 4 - Diorama Pack 3 - Class Room Set & Haro",
      "price": {
-      "text": "3,99€",
-      "initial": null,
-      "discount": 0
+      "text": "2,79€",
+      "initial": "3,99€",
+      "discount": 30
      },
      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2884410/header.jpg?t=1788195421",
      "release": "6 nov. 2024",
@@ -693,9 +693,9 @@
      "appid": 2884420,
      "name": "GUNDAM BREAKER 4 - Diorama Pack 4 - Beach Set & Effect",
      "price": {
-      "text": "3,99€",
-      "initial": null,
-      "discount": 0
+      "text": "2,79€",
+      "initial": "3,99€",
+      "discount": 30
      },
      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2884420/header.jpg?t=1788195427",
      "release": "13 nov. 2024",
@@ -851,9 +851,9 @@
    "name": "Aniimo",
    "type": "game",
    "short_description": "Aniimo est un RPG en monde ouvert nouvelle génération de capture de créatures. Explorez un vaste continent, fusionnez avec des Aniimos uniques pour débloquer de nouvelles capacités, et rencontrez d'autres Nomades pour vivre des combats palpitants et percer les mystères de ce monde.",
-   "header_image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4126040/c1ee5babadf5d46000587a5eaf5901bbb6b7013c/header.jpg?t=1796375736",
-   "capsule": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4126040/806a53273c53fc64acc49093c7aade6719fed512/capsule_231x87.jpg?t=1796375736",
-   "background": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4126040/437120a74f1cb3a7dd315852485f645e49787967/page_bg_raw.jpg?t=1796375736",
+   "header_image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4126040/f2b4f7746305a58ed8025206aea05f4ab61aad97/header.jpg?t=1796994190",
+   "capsule": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4126040/980f28e5edf08dda3c80dfe65aaa6ec074e2c138/capsule_231x87.jpg?t=1796994190",
+   "background": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4126040/973f4439c616cf6c418059b9339127ca10b45f22/page_bg_raw.jpg?t=1796994190",
    "developers": [
     "Pawprint Studio"
    ],
@@ -886,24 +886,24 @@
     "text": "Gratuit"
    },
    "screenshots": [
-    "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4126040/c6c6dfe1260dd953b538e83298e257c4ca3c2e9a/ss_c6c6dfe1260dd953b538e83298e257c4ca3c2e9a.600x338.jpg?t=1796375736",
-    "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4126040/25c0c7e6c5c5fd530c056ee032b7ba366fb81c0c/ss_25c0c7e6c5c5fd530c056ee032b7ba366fb81c0c.600x338.jpg?t=1796375736",
-    "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4126040/a2c7b9293be7978b904bb672d49ede44d5bb52f7/ss_a2c7b9293be7978b904bb672d49ede44d5bb52f7.600x338.jpg?t=1796375736",
-    "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4126040/19c6132b647c83a81f901ded78b0c49bb0035fe5/ss_19c6132b647c83a81f901ded78b0c49bb0035fe5.600x338.jpg?t=1796375736",
-    "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4126040/010d3e6e76d4b32866c4c7b1395c7d40f445e7aa/ss_010d3e6e76d4b32866c4c7b1395c7d40f445e7aa.600x338.jpg?t=1796375736",
-    "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4126040/519a496bd09ac75d726ac45baa9c9ac44f480acf/ss_519a496bd09ac75d726ac45baa9c9ac44f480acf.600x338.jpg?t=1796375736",
-    "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4126040/48555a45adb748849eea04efc29349211398ce38/ss_48555a45adb748849eea04efc29349211398ce38.600x338.jpg?t=1796375736",
-    "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4126040/624f41ad7ea2443274c70ea95cc70d090c8f0011/ss_624f41ad7ea2443274c70ea95cc70d090c8f0011.600x338.jpg?t=1796375736"
+    "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4126040/c6c6dfe1260dd953b538e83298e257c4ca3c2e9a/ss_c6c6dfe1260dd953b538e83298e257c4ca3c2e9a.600x338.jpg?t=1796994190",
+    "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4126040/25c0c7e6c5c5fd530c056ee032b7ba366fb81c0c/ss_25c0c7e6c5c5fd530c056ee032b7ba366fb81c0c.600x338.jpg?t=1796994190",
+    "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4126040/a2c7b9293be7978b904bb672d49ede44d5bb52f7/ss_a2c7b9293be7978b904bb672d49ede44d5bb52f7.600x338.jpg?t=1796994190",
+    "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4126040/19c6132b647c83a81f901ded78b0c49bb0035fe5/ss_19c6132b647c83a81f901ded78b0c49bb0035fe5.600x338.jpg?t=1796994190",
+    "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4126040/010d3e6e76d4b32866c4c7b1395c7d40f445e7aa/ss_010d3e6e76d4b32866c4c7b1395c7d40f445e7aa.600x338.jpg?t=1796994190",
+    "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4126040/519a496bd09ac75d726ac45baa9c9ac44f480acf/ss_519a496bd09ac75d726ac45baa9c9ac44f480acf.600x338.jpg?t=1796994190",
+    "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4126040/48555a45adb748849eea04efc29349211398ce38/ss_48555a45adb748849eea04efc29349211398ce38.600x338.jpg?t=1796994190",
+    "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4126040/624f41ad7ea2443274c70ea95cc70d090c8f0011/ss_624f41ad7ea2443274c70ea95cc70d090c8f0011.600x338.jpg?t=1796994190"
    ],
    "screenshots_full": [
-    "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4126040/c6c6dfe1260dd953b538e83298e257c4ca3c2e9a/ss_c6c6dfe1260dd953b538e83298e257c4ca3c2e9a.1920x1080.jpg?t=1796375736",
-    "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4126040/25c0c7e6c5c5fd530c056ee032b7ba366fb81c0c/ss_25c0c7e6c5c5fd530c056ee032b7ba366fb81c0c.1920x1080.jpg?t=1796375736",
-    "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4126040/a2c7b9293be7978b904bb672d49ede44d5bb52f7/ss_a2c7b9293be7978b904bb672d49ede44d5bb52f7.1920x1080.jpg?t=1796375736",
-    "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4126040/19c6132b647c83a81f901ded78b0c49bb0035fe5/ss_19c6132b647c83a81f901ded78b0c49bb0035fe5.1920x1080.jpg?t=1796375736",
-    "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4126040/010d3e6e76d4b32866c4c7b1395c7d40f445e7aa/ss_010d3e6e76d4b32866c4c7b1395c7d40f445e7aa.1920x1080.jpg?t=1796375736",
-    "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4126040/519a496bd09ac75d726ac45baa9c9ac44f480acf/ss_519a496bd09ac75d726ac45baa9c9ac44f480acf.1920x1080.jpg?t=1796375736",
-    "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4126040/48555a45adb748849eea04efc29349211398ce38/ss_48555a45adb748849eea04efc29349211398ce38.1920x1080.jpg?t=1796375736",
-    "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4126040/624f41ad7ea2443274c70ea95cc70d090c8f0011/ss_624f41ad7ea2443274c70ea95cc70d090c8f0011.1920x1080.jpg?t=1796375736"
+    "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4126040/c6c6dfe1260dd953b538e83298e257c4ca3c2e9a/ss_c6c6dfe1260dd953b538e83298e257c4ca3c2e9a.1920x1080.jpg?t=1796994190",
+    "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4126040/25c0c7e6c5c5fd530c056ee032b7ba366fb81c0c/ss_25c0c7e6c5c5fd530c056ee032b7ba366fb81c0c.1920x1080.jpg?t=1796994190",
+    "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4126040/a2c7b9293be7978b904bb672d49ede44d5bb52f7/ss_a2c7b9293be7978b904bb672d49ede44d5bb52f7.1920x1080.jpg?t=1796994190",
+    "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4126040/19c6132b647c83a81f901ded78b0c49bb0035fe5/ss_19c6132b647c83a81f901ded78b0c49bb0035fe5.1920x1080.jpg?t=1796994190",
+    "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4126040/010d3e6e76d4b32866c4c7b1395c7d40f445e7aa/ss_010d3e6e76d4b32866c4c7b1395c7d40f445e7aa.1920x1080.jpg?t=1796994190",
+    "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4126040/519a496bd09ac75d726ac45baa9c9ac44f480acf/ss_519a496bd09ac75d726ac45baa9c9ac44f480acf.1920x1080.jpg?t=1796994190",
+    "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4126040/48555a45adb748849eea04efc29349211398ce38/ss_48555a45adb748849eea04efc29349211398ce38.1920x1080.jpg?t=1796994190",
+    "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4126040/624f41ad7ea2443274c70ea95cc70d090c8f0011/ss_624f41ad7ea2443274c70ea95cc70d090c8f0011.1920x1080.jpg?t=1796994190"
    ],
    "achievements_total": 64,
    "dlc_count": 0,
@@ -1583,9 +1583,9 @@
    "name": "Call of Duty®",
    "type": "game",
    "short_description": "L'expérience Call of Duty® prend en charge Modern Warfare® 4, Black Ops 7 et Call of Duty®: Warzone™.",
-   "header_image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1938090/23af6cf41e2d09620caa07700a4cb3288dbcbaa8/header.jpg?t=1794591176",
-   "capsule": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1938090/0ac3cc02398b9db61c8db4fef2e3e1b4b8b66e4b/capsule_231x87.jpg?t=1794591176",
-   "background": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1938090/daf5d7dee8c89ae737aaac6b712288b934ee84dc/page_bg_raw.jpg?t=1794591176",
+   "header_image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1938090/23af6cf41e2d09620caa07700a4cb3288dbcbaa8/header.jpg?t=1797010951",
+   "capsule": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1938090/0ac3cc02398b9db61c8db4fef2e3e1b4b8b66e4b/capsule_231x87.jpg?t=1797010951",
+   "background": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1938090/daf5d7dee8c89ae737aaac6b712288b934ee84dc/page_bg_raw.jpg?t=1797010951",
    "developers": [
     "Treyarch",
     "Raven Software",
@@ -1616,24 +1616,24 @@
    "metacritic": null,
    "price": null,
    "screenshots": [
-    "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1938090/ee5f6b6aebe4dc9e86b49c4e309d361b132df308/ss_ee5f6b6aebe4dc9e86b49c4e309d361b132df308.600x338.jpg?t=1794591176",
-    "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1938090/6b8f4040a1e923f036e04d9eb21ecb0f866be57e/ss_6b8f4040a1e923f036e04d9eb21ecb0f866be57e.600x338.jpg?t=1794591176",
-    "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1938090/10d6a60711209aa8019cedab4667532af49f5d2a/ss_10d6a60711209aa8019cedab4667532af49f5d2a.600x338.jpg?t=1794591176",
-    "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1938090/c487faffcf6ee3dab12f7973265fc0608c621275/ss_c487faffcf6ee3dab12f7973265fc0608c621275.600x338.jpg?t=1794591176",
-    "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1938090/22eeb7b79a4053916a834d83330fe3934bd9650b/ss_22eeb7b79a4053916a834d83330fe3934bd9650b.600x338.jpg?t=1794591176",
-    "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1938090/3b091c0e1911b3b070baa3ae40471a9ec4a98ab7/ss_3b091c0e1911b3b070baa3ae40471a9ec4a98ab7.600x338.jpg?t=1794591176",
-    "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1938090/ef9d52864b9713b4cab9a89229a5904479762ebe/ss_ef9d52864b9713b4cab9a89229a5904479762ebe.600x338.jpg?t=1794591176",
-    "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1938090/e84101a7dbd98363f74472d8f00bdf6bdd12a1ad/ss_e84101a7dbd98363f74472d8f00bdf6bdd12a1ad.600x338.jpg?t=1794591176"
+    "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1938090/ee5f6b6aebe4dc9e86b49c4e309d361b132df308/ss_ee5f6b6aebe4dc9e86b49c4e309d361b132df308.600x338.jpg?t=1797010951",
+    "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1938090/6b8f4040a1e923f036e04d9eb21ecb0f866be57e/ss_6b8f4040a1e923f036e04d9eb21ecb0f866be57e.600x338.jpg?t=1797010951",
+    "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1938090/10d6a60711209aa8019cedab4667532af49f5d2a/ss_10d6a60711209aa8019cedab4667532af49f5d2a.600x338.jpg?t=1797010951",
+    "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1938090/c487faffcf6ee3dab12f7973265fc0608c621275/ss_c487faffcf6ee3dab12f7973265fc0608c621275.600x338.jpg?t=1797010951",
+    "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1938090/22eeb7b79a4053916a834d83330fe3934bd9650b/ss_22eeb7b79a4053916a834d83330fe3934bd9650b.600x338.jpg?t=1797010951",
+    "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1938090/3b091c0e1911b3b070baa3ae40471a9ec4a98ab7/ss_3b091c0e1911b3b070baa3ae40471a9ec4a98ab7.600x338.jpg?t=1797010951",
+    "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1938090/ef9d52864b9713b4cab9a89229a5904479762ebe/ss_ef9d52864b9713b4cab9a89229a5904479762ebe.600x338.jpg?t=1797010951",
+    "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1938090/e84101a7dbd98363f74472d8f00bdf6bdd12a1ad/ss_e84101a7dbd98363f74472d8f00bdf6bdd12a1ad.600x338.jpg?t=1797010951"
    ],
    "screenshots_full": [
-    "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1938090/ee5f6b6aebe4dc9e86b49c4e309d361b132df308/ss_ee5f6b6aebe4dc9e86b49c4e309d361b132df308.1920x1080.jpg?t=1794591176",
-    "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1938090/6b8f4040a1e923f036e04d9eb21ecb0f866be57e/ss_6b8f4040a1e923f036e04d9eb21ecb0f866be57e.1920x1080.jpg?t=1794591176",
-    "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1938090/10d6a60711209aa8019cedab4667532af49f5d2a/ss_10d6a60711209aa8019cedab4667532af49f5d2a.1920x1080.jpg?t=1794591176",
-    "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1938090/c487faffcf6ee3dab12f7973265fc0608c621275/ss_c487faffcf6ee3dab12f7973265fc0608c621275.1920x1080.jpg?t=1794591176",
-    "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1938090/22eeb7b79a4053916a834d83330fe3934bd9650b/ss_22eeb7b79a4053916a834d83330fe3934bd9650b.1920x1080.jpg?t=1794591176",
-    "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1938090/3b091c0e1911b3b070baa3ae40471a9ec4a98ab7/ss_3b091c0e1911b3b070baa3ae40471a9ec4a98ab7.1920x1080.jpg?t=1794591176",
-    "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1938090/ef9d52864b9713b4cab9a89229a5904479762ebe/ss_ef9d52864b9713b4cab9a89229a5904479762ebe.1920x1080.jpg?t=1794591176",
-    "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1938090/e84101a7dbd98363f74472d8f00bdf6bdd12a1ad/ss_e84101a7dbd98363f74472d8f00bdf6bdd12a1ad.1920x1080.jpg?t=1794591176"
+    "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1938090/ee5f6b6aebe4dc9e86b49c4e309d361b132df308/ss_ee5f6b6aebe4dc9e86b49c4e309d361b132df308.1920x1080.jpg?t=1797010951",
+    "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1938090/6b8f4040a1e923f036e04d9eb21ecb0f866be57e/ss_6b8f4040a1e923f036e04d9eb21ecb0f866be57e.1920x1080.jpg?t=1797010951",
+    "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1938090/10d6a60711209aa8019cedab4667532af49f5d2a/ss_10d6a60711209aa8019cedab4667532af49f5d2a.1920x1080.jpg?t=1797010951",
+    "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1938090/c487faffcf6ee3dab12f7973265fc0608c621275/ss_c487faffcf6ee3dab12f7973265fc0608c621275.1920x1080.jpg?t=1797010951",
+    "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1938090/22eeb7b79a4053916a834d83330fe3934bd9650b/ss_22eeb7b79a4053916a834d83330fe3934bd9650b.1920x1080.jpg?t=1797010951",
+    "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1938090/3b091c0e1911b3b070baa3ae40471a9ec4a98ab7/ss_3b091c0e1911b3b070baa3ae40471a9ec4a98ab7.1920x1080.jpg?t=1797010951",
+    "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1938090/ef9d52864b9713b4cab9a89229a5904479762ebe/ss_ef9d52864b9713b4cab9a89229a5904479762ebe.1920x1080.jpg?t=1797010951",
+    "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1938090/e84101a7dbd98363f74472d8f00bdf6bdd12a1ad/ss_e84101a7dbd98363f74472d8f00bdf6bdd12a1ad.1920x1080.jpg?t=1797010951"
    ],
    "achievements_total": 175,
    "dlc_count": 48,
@@ -1649,6 +1649,150 @@
      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5008910/41b276803b04fad12399cf0bf9e9bcda84736883/header.jpg?t=1794424554",
      "release": "5 nov. 2026",
      "url": "https://store.steampowered.com/app/5008910/"
+    },
+    {
+     "appid": 5092360,
+     "name": "Call of Duty League™ - Pack d'équipe M80 Boston 2027",
+     "price": {
+      "text": "11,99€",
+      "initial": null,
+      "discount": 0
+     },
+     "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5092360/98c8908b0ee072756f021fad66335967e227abed/header.jpg?t=1797012095",
+     "release": "11 déc. 2026",
+     "url": "https://store.steampowered.com/app/5092360/"
+    },
+    {
+     "appid": 5092370,
+     "name": "Call of Duty League™ - Pack d'équipe Carolina Royal Ravens 2027",
+     "price": {
+      "text": "11,99€",
+      "initial": null,
+      "discount": 0
+     },
+     "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5092370/acbccb275d5ee50f94247ba2d03f795b67782376/header.jpg?t=1797012172",
+     "release": "11 déc. 2026",
+     "url": "https://store.steampowered.com/app/5092370/"
+    },
+    {
+     "appid": 5092380,
+     "name": "Call of Duty League™ - Pack d'équipe Los Angeles Thieves 2027",
+     "price": {
+      "text": "11,99€",
+      "initial": null,
+      "discount": 0
+     },
+     "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5092380/5615bbe88ccdbf1c4427e1d6a955b83da563e15c/header.jpg?t=1797012246",
+     "release": "11 déc. 2026",
+     "url": "https://store.steampowered.com/app/5092380/"
+    },
+    {
+     "appid": 5092390,
+     "name": "Call of Duty League™ - Pack d'équipe FaZe Vegas 2027",
+     "price": {
+      "text": "11,99€",
+      "initial": null,
+      "discount": 0
+     },
+     "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5092390/d21130964b165802d6554831c7ffb6d3dc086834/header.jpg?t=1797012314",
+     "release": "11 déc. 2026",
+     "url": "https://store.steampowered.com/app/5092390/"
+    },
+    {
+     "appid": 5092400,
+     "name": "Call of Duty League™ - Pack d'équipe Miami Heretics 2027",
+     "price": {
+      "text": "11,99€",
+      "initial": null,
+      "discount": 0
+     },
+     "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5092400/94fa1027616146ff3e8c8a402e1dce1f4d2b6f8a/header.jpg?t=1797012389",
+     "release": "11 déc. 2026",
+     "url": "https://store.steampowered.com/app/5092400/"
+    },
+    {
+     "appid": 5092410,
+     "name": "Call of Duty League™ - Pack d'équipe G2 Minnesota 2027",
+     "price": {
+      "text": "11,99€",
+      "initial": null,
+      "discount": 0
+     },
+     "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5092410/a40d2981323f967fab802967c70af74c3eb84a72/header.jpg?t=1797012484",
+     "release": "11 déc. 2026",
+     "url": "https://store.steampowered.com/app/5092410/"
+    },
+    {
+     "appid": 5092420,
+     "name": "Call of Duty League™ - Pack d'équipe Cloud9 New York 2027",
+     "price": {
+      "text": "11,99€",
+      "initial": null,
+      "discount": 0
+     },
+     "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5092420/053141518b4f754310cb9e2572aefe9512a21f95/header.jpg?t=1797012556",
+     "release": "11 déc. 2026",
+     "url": "https://store.steampowered.com/app/5092420/"
+    },
+    {
+     "appid": 5092430,
+     "name": "Call of Duty League™ - Pack d'équipe Paris Gentle Mates 2027",
+     "price": {
+      "text": "11,99€",
+      "initial": null,
+      "discount": 0
+     },
+     "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5092430/0c83783eb1692a95af84c5e3c24ff12c48503a34/header.jpg?t=1797012676",
+     "release": "11 déc. 2026",
+     "url": "https://store.steampowered.com/app/5092430/"
+    },
+    {
+     "appid": 5092440,
+     "name": "Call of Duty League™ - Pack d'équipe Riyadh Falcons 2027",
+     "price": {
+      "text": "11,99€",
+      "initial": null,
+      "discount": 0
+     },
+     "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5092440/f030d3ef3b1324e9ee8e962c5648586cf90f5802/header.jpg?t=1797012877",
+     "release": "11 déc. 2026",
+     "url": "https://store.steampowered.com/app/5092440/"
+    },
+    {
+     "appid": 5092460,
+     "name": "Call of Duty League™ - Pack d'équipe Toronto KOI 2027",
+     "price": {
+      "text": "11,99€",
+      "initial": null,
+      "discount": 0
+     },
+     "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5092460/32425409a409a586e314e6203dbc7993d8155c36/header.jpg?t=1797012989",
+     "release": "11 déc. 2026",
+     "url": "https://store.steampowered.com/app/5092460/"
+    },
+    {
+     "appid": 5092490,
+     "name": "Call of Duty League™ - Pack d'équipe OpTic Texas 2027",
+     "price": {
+      "text": "11,99€",
+      "initial": null,
+      "discount": 0
+     },
+     "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5092490/9eec121abd9fa37e7e15ac204afc385dce0dc654/header.jpg?t=1797013062",
+     "release": "11 déc. 2026",
+     "url": "https://store.steampowered.com/app/5092490/"
+    },
+    {
+     "appid": 5092510,
+     "name": "Call of Duty League™ - Pack d'équipe Vancouver Surge 2027",
+     "price": {
+      "text": "11,99€",
+      "initial": null,
+      "discount": 0
+     },
+     "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5092510/6872ced2cc0a4c2ed8a931bb4d08b82b5c7a2c33/header.jpg?t=1797013165",
+     "release": "11 déc. 2026",
+     "url": "https://store.steampowered.com/app/5092510/"
     },
     {
      "appid": 5358330,
@@ -1697,150 +1841,6 @@
      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4233760/a5cf425f8d2ae8053f7f2f799adcf7105432084a/header_french.jpg?t=1773938829",
      "release": "18 mars 2026",
      "url": "https://store.steampowered.com/app/4233760/"
-    },
-    {
-     "appid": 4085000,
-     "name": "Call of Duty League™ - Pack d'équipe Boston Breach 2026",
-     "price": {
-      "text": "11,99€",
-      "initial": null,
-      "discount": 0
-     },
-     "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4085000/818ac857b9a05a33256629604121a5616710e3b1/header.jpg?t=1765908038",
-     "release": "16 déc. 2025",
-     "url": "https://store.steampowered.com/app/4085000/"
-    },
-    {
-     "appid": 4085010,
-     "name": "Call of Duty League™ - Pack d'équipe Carolina Royal Ravens 2026",
-     "price": {
-      "text": "11,99€",
-      "initial": null,
-      "discount": 0
-     },
-     "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4085010/314e69eb45a5818a66306aa99787d4b7c7f35331/header.jpg?t=1765908033",
-     "release": "16 déc. 2025",
-     "url": "https://store.steampowered.com/app/4085010/"
-    },
-    {
-     "appid": 4085020,
-     "name": "Call of Duty League™ - Pack d'équipe Los Angeles Thieves 2026",
-     "price": {
-      "text": "11,99€",
-      "initial": null,
-      "discount": 0
-     },
-     "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4085020/5d3856ec105ee06d751716ed8bd811120cd44071/header.jpg?t=1765908034",
-     "release": "16 déc. 2025",
-     "url": "https://store.steampowered.com/app/4085020/"
-    },
-    {
-     "appid": 4085030,
-     "name": "Call of Duty League™ - Pack d'équipe FaZe Vegas 2026",
-     "price": {
-      "text": "11,99€",
-      "initial": null,
-      "discount": 0
-     },
-     "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4085030/823d5ba1c7beabdaaed58497a5681dd40576e39e/header.jpg?t=1765908023",
-     "release": "16 déc. 2025",
-     "url": "https://store.steampowered.com/app/4085030/"
-    },
-    {
-     "appid": 4085040,
-     "name": "Call of Duty League™ - Pack d'équipe Miami Heretics 2026",
-     "price": {
-      "text": "11,99€",
-      "initial": null,
-      "discount": 0
-     },
-     "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4085040/982d32bb422d6f77ab140964016607ead5ef18e9/header.jpg?t=1765908025",
-     "release": "16 déc. 2025",
-     "url": "https://store.steampowered.com/app/4085040/"
-    },
-    {
-     "appid": 4085060,
-     "name": "Call of Duty League™ - Pack d'équipe G2 Minnesota 2026",
-     "price": {
-      "text": "11,99€",
-      "initial": null,
-      "discount": 0
-     },
-     "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4085060/8b0fef12f199e6abf2438097ca0b85560c003058/header.jpg?t=1765908031",
-     "release": "16 déc. 2025",
-     "url": "https://store.steampowered.com/app/4085060/"
-    },
-    {
-     "appid": 4085070,
-     "name": "Call of Duty League™ - Pack d'équipe Cloud9 New York 2026",
-     "price": {
-      "text": "11,99€",
-      "initial": null,
-      "discount": 0
-     },
-     "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4085070/bda0b4feaa720b1277744f3f0215bb783aa112a6/header.jpg?t=1765908018",
-     "release": "16 déc. 2025",
-     "url": "https://store.steampowered.com/app/4085070/"
-    },
-    {
-     "appid": 4085080,
-     "name": "Call of Duty League™ - Pack d'équipe Paris Gentle Mates 2026",
-     "price": {
-      "text": "11,99€",
-      "initial": null,
-      "discount": 0
-     },
-     "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4085080/4fe8e38f09188cbfccbe2089eb9f604b6dfc7c3a/header.jpg?t=1765908020",
-     "release": "16 déc. 2025",
-     "url": "https://store.steampowered.com/app/4085080/"
-    },
-    {
-     "appid": 4085090,
-     "name": "Call of Duty League™ - Pack d'équipe Riyadh Falcons 2026",
-     "price": {
-      "text": "11,99€",
-      "initial": null,
-      "discount": 0
-     },
-     "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4085090/d79228d2eadc97bbfa4c75905bde1353043277f7/header.jpg?t=1765908012",
-     "release": "16 déc. 2025",
-     "url": "https://store.steampowered.com/app/4085090/"
-    },
-    {
-     "appid": 4085110,
-     "name": "Call of Duty League™ - Pack d'équipe Toronto KOI 2026",
-     "price": {
-      "text": "11,99€",
-      "initial": null,
-      "discount": 0
-     },
-     "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4085110/17222460cfa04f6b4fe1a9211eec011c8a515105/header.jpg?t=1765908015",
-     "release": "16 déc. 2025",
-     "url": "https://store.steampowered.com/app/4085110/"
-    },
-    {
-     "appid": 4085120,
-     "name": "Call of Duty League™ - Pack d'équipe OpTic Texas 2026",
-     "price": {
-      "text": "11,99€",
-      "initial": null,
-      "discount": 0
-     },
-     "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4085120/4707599f00ae9a8f014816fb03945a5d60dd43f1/header.jpg?t=1765908016",
-     "release": "16 déc. 2025",
-     "url": "https://store.steampowered.com/app/4085120/"
-    },
-    {
-     "appid": 4085130,
-     "name": "Call of Duty League™ - Pack d'équipe Vancouver Surge 2026",
-     "price": {
-      "text": "11,99€",
-      "initial": null,
-      "discount": 0
-     },
-     "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4085130/e2596f2d5f1b53e2eea736590f776a41d9039265/header.jpg?t=1765908011",
-     "release": "16 déc. 2025",
-     "url": "https://store.steampowered.com/app/4085130/"
     },
     {
      "appid": 4098660,
