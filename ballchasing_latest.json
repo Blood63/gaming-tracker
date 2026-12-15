@@ -3,7 +3,7 @@
  "fetched_at": "2026-12-15T13:02:52+01:00",
  "status": "ok",
  "replays_found": 125,
- "replays_count": 679,
+ "replays_count": 680,
  "playlists": {
   "3v3": {
    "matches": 415,
@@ -22,16 +22,16 @@
    "mmr": null
   },
   "2v2": {
-   "matches": 254,
-   "wins": 137,
-   "win_rate": 53.9,
-   "goals": 377,
-   "assists": 166,
-   "saves": 209,
-   "shots": 711,
-   "score_avg": 401.4,
+   "matches": 255,
+   "wins": 138,
+   "win_rate": 54.1,
+   "goals": 378,
+   "assists": 167,
+   "saves": 211,
+   "shots": 712,
+   "score_avg": 401.6,
    "goals_avg": 1.48,
-   "shot_pct": 53.0,
+   "shot_pct": 53.1,
    "mvp": 15,
    "boost_avg": 49.8,
    "rank": null,
@@ -322,19 +322,19 @@
   {
    "week": "2026-S51",
    "start": "2026-12-14",
-   "matches": 27,
-   "wins": 18,
+   "matches": 28,
+   "wins": 19,
    "avg": {
-    "shooting_pct": 34.2,
-    "avg_boost": 51.5,
-    "pct_zero_boost": 14.6,
-    "pct_supersonic": 15.7,
-    "pct_behind_ball": 72.3,
-    "pct_def_third": 46.2,
-    "pct_most_forward": 45.3,
-    "bpm": 374.4
+    "shooting_pct": 36.6,
+    "avg_boost": 51.4,
+    "pct_zero_boost": 14.7,
+    "pct_supersonic": 15.6,
+    "pct_behind_ball": 72.5,
+    "pct_def_third": 46.0,
+    "pct_most_forward": 45.5,
+    "bpm": 373.7
    },
-   "saves": 0.81,
+   "saves": 0.86,
    "goals": 1.07,
    "focus": {
     "k": "pct_full_boost",
@@ -78123,6 +78123,122 @@
       "label": "Boost ramassé / min",
       "value": 413,
       "txt": "Bon ramassage de boost"
+     }
+    ]
+   }
+  },
+  {
+   "id": "F55A953A4426BED052E9BC894BE9663C",
+   "src": "local",
+   "lid": "F55A953A4426BED052E9BC894BE9663C",
+   "date": "2026-12-15T21:52:48Z",
+   "playlist": "2v2",
+   "map": "Deadeye Canyon (Oasis)",
+   "duration": 275,
+   "overtime": false,
+   "team_goals": 5,
+   "opp_goals": 1,
+   "result": "win",
+   "goals": 1,
+   "assists": 1,
+   "saves": 2,
+   "shots": 1,
+   "score": 448,
+   "mvp": false,
+   "boost_avg": 46.6,
+   "bpm": 353,
+   "rank": null,
+   "rank_tier": null,
+   "rank_div": null,
+   "mmr": null,
+   "rl_id": "F55A953A4426BED052E9BC894BE9663C",
+   "m": {
+    "shooting_pct": 100.0,
+    "shots_against": 3,
+    "goals_against": 1,
+    "clears": 2,
+    "centers": 10,
+    "aerial_hits": 1,
+    "bpm": 353,
+    "avg_boost": 46.6,
+    "pct_zero_boost": 18.6,
+    "pct_full_boost": 11.8,
+    "stolen": 150.0,
+    "overfill_pct": 20.2,
+    "small_pads": 30,
+    "big_pads": 15,
+    "avg_speed": 1458.0,
+    "pct_supersonic": 12.9,
+    "pct_slow": 51.3,
+    "pct_ground": 62.4,
+    "pct_high_air": 4.3,
+    "powerslides": 13,
+    "pct_def_third": 40.2,
+    "pct_off_third": 32.8,
+    "pct_behind_ball": 78.4,
+    "pct_most_back": 48.2,
+    "pct_most_forward": 51.8,
+    "pct_closest_ball": 53.6,
+    "dist_mates": 2911.0,
+    "demos": 2,
+    "demos_taken": 0
+   },
+   "name": "443Blood",
+   "bots": false,
+   "analysis": {
+    "weaknesses": [
+     {
+      "k": "pct_zero_boost",
+      "label": "Temps à 0 boost",
+      "value": 18.6,
+      "bench": [
+       null,
+       12
+      ],
+      "txt": "Tu passes trop de temps sans boost : tu es lent et vulnérable.",
+      "drill": "Après chaque action, repasse par 2-3 petites pastilles avant de revenir ; en free play, fais des tours de terrain en ramassant uniquement les petites pastilles."
+     },
+     {
+      "k": "overfill_pct",
+      "label": "Boost gaspillé (surplus)",
+      "value": 20.2,
+      "bench": [
+       null,
+       15
+      ],
+      "txt": "Tu ramasses des gros boosts alors que tu en as déjà beaucoup.",
+      "drill": "Ne prends un gros boost (100) que sous 50 de boost ; sinon laisse-le ou vole celui de l'adversaire."
+     },
+     {
+      "k": "pct_closest_ball",
+      "label": "Temps au plus près de la balle",
+      "value": 53.6,
+      "bench": [
+       null,
+       42
+      ],
+      "txt": "Tu es souvent le plus près de la balle : tendance à « ball chase ».",
+      "drill": "Compte 1-2-3 : si un coéquipier est déjà sur la balle, reste en soutien (2e homme) au lieu d'y aller aussi."
+     }
+    ],
+    "strengths": [
+     {
+      "k": "shooting_pct",
+      "label": "Précision de tir",
+      "value": 100.0,
+      "txt": "Bonne précision devant le but"
+     },
+     {
+      "k": "pct_supersonic",
+      "label": "Temps supersonique",
+      "value": 12.9,
+      "txt": "Bonne vitesse de jeu"
+     },
+     {
+      "k": "pct_behind_ball",
+      "label": "Temps derrière la balle",
+      "value": 78.4,
+      "txt": "Bon placement derrière la balle"
      }
     ]
    }
