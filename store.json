@@ -1,5 +1,5 @@
 {
- "fetched_at": "2026-12-13T08:12:37.168918+00:00",
+ "fetched_at": "2026-12-16T08:59:51.507373+00:00",
  "apps": {
   "3159330": {
    "name": "Assassin’s Creed Shadows",
@@ -123,9 +123,9 @@
    "release_date": "29 oct. 2020",
    "metacritic": null,
    "price": {
-    "text": "4,89€",
-    "initial": "48,99€",
-    "discount": 90
+    "text": "48,99€",
+    "initial": null,
+    "discount": 0
    },
    "screenshots": [
     "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1449690/ss_235eb54ee3c3fa2075e7d1424547e780cf59d48f.600x338.jpg?t=1760651835",
@@ -1658,7 +1658,7 @@
       "initial": null,
       "discount": 0
      },
-     "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5092360/98c8908b0ee072756f021fad66335967e227abed/header.jpg?t=1797012095",
+     "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5092360/98c8908b0ee072756f021fad66335967e227abed/header.jpg?t=1797362763",
      "release": "11 déc. 2026",
      "url": "https://store.steampowered.com/app/5092360/"
     },
@@ -1670,7 +1670,7 @@
       "initial": null,
       "discount": 0
      },
-     "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5092370/acbccb275d5ee50f94247ba2d03f795b67782376/header.jpg?t=1797012172",
+     "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5092370/acbccb275d5ee50f94247ba2d03f795b67782376/header.jpg?t=1797363960",
      "release": "11 déc. 2026",
      "url": "https://store.steampowered.com/app/5092370/"
     },
@@ -1682,7 +1682,7 @@
       "initial": null,
       "discount": 0
      },
-     "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5092380/5615bbe88ccdbf1c4427e1d6a955b83da563e15c/header.jpg?t=1797012246",
+     "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5092380/5615bbe88ccdbf1c4427e1d6a955b83da563e15c/header.jpg?t=1797364264",
      "release": "11 déc. 2026",
      "url": "https://store.steampowered.com/app/5092380/"
     },
@@ -1694,7 +1694,7 @@
       "initial": null,
       "discount": 0
      },
-     "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5092390/d21130964b165802d6554831c7ffb6d3dc086834/header.jpg?t=1797012314",
+     "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5092390/d21130964b165802d6554831c7ffb6d3dc086834/header.jpg?t=1797364475",
      "release": "11 déc. 2026",
      "url": "https://store.steampowered.com/app/5092390/"
     },
@@ -1706,7 +1706,7 @@
       "initial": null,
       "discount": 0
      },
-     "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5092400/94fa1027616146ff3e8c8a402e1dce1f4d2b6f8a/header.jpg?t=1797012389",
+     "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5092400/94fa1027616146ff3e8c8a402e1dce1f4d2b6f8a/header.jpg?t=1797364949",
      "release": "11 déc. 2026",
      "url": "https://store.steampowered.com/app/5092400/"
     },
@@ -1718,7 +1718,7 @@
       "initial": null,
       "discount": 0
      },
-     "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5092410/a40d2981323f967fab802967c70af74c3eb84a72/header.jpg?t=1797012484",
+     "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5092410/a40d2981323f967fab802967c70af74c3eb84a72/header.jpg?t=1797365048",
      "release": "11 déc. 2026",
      "url": "https://store.steampowered.com/app/5092410/"
     },
@@ -1730,7 +1730,7 @@
       "initial": null,
       "discount": 0
      },
-     "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5092420/053141518b4f754310cb9e2572aefe9512a21f95/header.jpg?t=1797012556",
+     "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5092420/053141518b4f754310cb9e2572aefe9512a21f95/header.jpg?t=1797365663",
      "release": "11 déc. 2026",
      "url": "https://store.steampowered.com/app/5092420/"
     },
@@ -1742,7 +1742,7 @@
       "initial": null,
       "discount": 0
      },
-     "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5092430/0c83783eb1692a95af84c5e3c24ff12c48503a34/header.jpg?t=1797012676",
+     "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5092430/0c83783eb1692a95af84c5e3c24ff12c48503a34/header.jpg?t=1797371587",
      "release": "11 déc. 2026",
      "url": "https://store.steampowered.com/app/5092430/"
     },
@@ -1754,7 +1754,7 @@
       "initial": null,
       "discount": 0
      },
-     "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5092440/f030d3ef3b1324e9ee8e962c5648586cf90f5802/header.jpg?t=1797012877",
+     "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5092440/f030d3ef3b1324e9ee8e962c5648586cf90f5802/header.jpg?t=1797371840",
      "release": "11 déc. 2026",
      "url": "https://store.steampowered.com/app/5092440/"
     },
@@ -1766,7 +1766,7 @@
       "initial": null,
       "discount": 0
      },
-     "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5092460/32425409a409a586e314e6203dbc7993d8155c36/header.jpg?t=1797012989",
+     "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5092460/32425409a409a586e314e6203dbc7993d8155c36/header.jpg?t=1797371914",
      "release": "11 déc. 2026",
      "url": "https://store.steampowered.com/app/5092460/"
     },
@@ -1778,7 +1778,7 @@
       "initial": null,
       "discount": 0
      },
-     "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5092490/9eec121abd9fa37e7e15ac204afc385dce0dc654/header.jpg?t=1797013062",
+     "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5092490/9eec121abd9fa37e7e15ac204afc385dce0dc654/header.jpg?t=1797372086",
      "release": "11 déc. 2026",
      "url": "https://store.steampowered.com/app/5092490/"
     },
@@ -1790,7 +1790,7 @@
       "initial": null,
       "discount": 0
      },
-     "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5092510/6872ced2cc0a4c2ed8a931bb4d08b82b5c7a2c33/header.jpg?t=1797013165",
+     "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5092510/6872ced2cc0a4c2ed8a931bb4d08b82b5c7a2c33/header.jpg?t=1797372229",
      "release": "11 déc. 2026",
      "url": "https://store.steampowered.com/app/5092510/"
     },
