@@ -3,19 +3,19 @@
  "fetched_at": "2026-12-16T16:26:37+01:00",
  "status": "ok",
  "replays_found": 125,
- "replays_count": 684,
+ "replays_count": 685,
  "playlists": {
   "3v3": {
-   "matches": 418,
-   "wins": 217,
-   "win_rate": 51.9,
+   "matches": 419,
+   "wins": 218,
+   "win_rate": 52.0,
    "goals": 361,
    "assists": 228,
    "saves": 226,
-   "shots": 771,
-   "score_avg": 267.3,
+   "shots": 774,
+   "score_avg": 267.0,
    "goals_avg": 0.86,
-   "shot_pct": 46.8,
+   "shot_pct": 46.6,
    "mvp": 7,
    "boost_avg": 53.7,
    "rank": null,
@@ -322,20 +322,20 @@
   {
    "week": "2026-S51",
    "start": "2026-12-14",
-   "matches": 32,
-   "wins": 21,
+   "matches": 33,
+   "wins": 22,
    "avg": {
-    "shooting_pct": 37.2,
-    "avg_boost": 51.6,
-    "pct_zero_boost": 14.7,
-    "pct_supersonic": 15.6,
-    "pct_behind_ball": 72.2,
-    "pct_def_third": 45.8,
-    "pct_most_forward": 44.7,
-    "bpm": 376.5
+    "shooting_pct": 36.1,
+    "avg_boost": 51.8,
+    "pct_zero_boost": 14.6,
+    "pct_supersonic": 15.8,
+    "pct_behind_ball": 72.0,
+    "pct_def_third": 45.7,
+    "pct_most_forward": 44.8,
+    "bpm": 379.8
    },
-   "saves": 0.78,
-   "goals": 1.03,
+   "saves": 0.76,
+   "goals": 1.0,
    "focus": {
     "k": "pct_full_boost",
     "label": "Temps à 100 boost",
@@ -78703,6 +78703,122 @@
       "label": "Boost ramassé / min",
       "value": 400,
       "txt": "Bon ramassage de boost"
+     }
+    ]
+   }
+  },
+  {
+   "id": "568916AE41B00324B328828FCE8BC8B7",
+   "src": "local",
+   "lid": "568916AE41B00324B328828FCE8BC8B7",
+   "date": "2026-12-16T16:30:44Z",
+   "playlist": "3v3",
+   "map": "DFH Stadium (Day)",
+   "duration": 317,
+   "overtime": false,
+   "team_goals": 1,
+   "opp_goals": 0,
+   "result": "win",
+   "goals": 0,
+   "assists": 0,
+   "saves": 0,
+   "shots": 3,
+   "score": 142,
+   "mvp": false,
+   "boost_avg": 57.4,
+   "bpm": 485,
+   "rank": null,
+   "rank_tier": null,
+   "rank_div": null,
+   "mmr": null,
+   "rl_id": "568916AE41B00324B328828FCE8BC8B7",
+   "m": {
+    "shooting_pct": 0.0,
+    "shots_against": 1,
+    "goals_against": 0,
+    "clears": 1,
+    "centers": 6,
+    "aerial_hits": 4,
+    "bpm": 485,
+    "avg_boost": 57.4,
+    "pct_zero_boost": 11.3,
+    "pct_full_boost": 21.0,
+    "stolen": 941.0,
+    "overfill_pct": 16.4,
+    "small_pads": 52,
+    "big_pads": 22,
+    "avg_speed": 1616.0,
+    "pct_supersonic": 22.7,
+    "pct_slow": 36.9,
+    "pct_ground": 57.3,
+    "pct_high_air": 1.4,
+    "powerslides": 31,
+    "pct_def_third": 41.9,
+    "pct_off_third": 31.6,
+    "pct_behind_ball": 66.7,
+    "pct_most_back": 21.3,
+    "pct_most_forward": 47.0,
+    "pct_closest_ball": 35.8,
+    "dist_mates": 3721.0,
+    "demos": 2,
+    "demos_taken": 1
+   },
+   "name": "443Blood",
+   "bots": false,
+   "analysis": {
+    "weaknesses": [
+     {
+      "k": "shooting_pct",
+      "label": "Précision de tir",
+      "value": 0.0,
+      "bench": [
+       30,
+       null
+      ],
+      "txt": "Tes tirs manquent souvent le cadre.",
+      "drill": "Training packs de tir débutant/intermédiaire (menu Entraînement › Packs de la communauté, recherche « shooting ») et 10 min de free play à frapper la balle au sol vers le but en visant les coins."
+     },
+     {
+      "k": "pct_full_boost",
+      "label": "Temps à 100 boost",
+      "value": 21.0,
+      "bench": [
+       null,
+       14
+      ],
+      "txt": "Tu gardes ton boost plein trop longtemps (boost « dormant »).",
+      "drill": "Utilise ton boost dès 100 pour gagner en vitesse ou mettre la pression ; vise à arriver à la balle avec 30-60 de boost."
+     },
+     {
+      "k": "avg_boost",
+      "label": "Boost moyen",
+      "value": 57.4,
+      "bench": [
+       28,
+       45
+      ],
+      "txt": "Gestion du boost à revoir.",
+      "drill": "Joue « Boost minimum » : ramasse surtout les petites pastilles sur ton trajet et ne roule pas en boostant à fond sans raison."
+     }
+    ],
+    "strengths": [
+     {
+      "k": "pct_supersonic",
+      "label": "Temps supersonique",
+      "value": 22.7,
+      "txt": "Bonne vitesse de jeu"
+     },
+     {
+      "k": "bpm",
+      "label": "Boost ramassé / min",
+      "value": 485,
+      "txt": "Bon ramassage de boost"
+     },
+     {
+      "k": "pct_slow",
+      "label": "Temps à vitesse lente",
+      "value": 36.9,
+      "txt": "Rarement à l'arrêt"
      }
     ]
    }
