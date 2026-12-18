@@ -3,19 +3,19 @@
  "fetched_at": "2026-12-18T22:07:28+01:00",
  "status": "ok",
  "replays_found": 125,
- "replays_count": 711,
+ "replays_count": 712,
  "playlists": {
   "3v3": {
-   "matches": 438,
+   "matches": 439,
    "wins": 226,
-   "win_rate": 51.6,
+   "win_rate": 51.5,
    "goals": 374,
-   "assists": 242,
+   "assists": 244,
    "saves": 234,
-   "shots": 811,
+   "shots": 813,
    "score_avg": 266.1,
    "goals_avg": 0.85,
-   "shot_pct": 46.1,
+   "shot_pct": 46.0,
    "mvp": 7,
    "boost_avg": 53.6,
    "rank": null,
@@ -322,20 +322,20 @@
   {
    "week": "2026-S51",
    "start": "2026-12-14",
-   "matches": 59,
+   "matches": 60,
    "wins": 32,
    "avg": {
-    "shooting_pct": 37.3,
-    "avg_boost": 51.1,
-    "pct_zero_boost": 14.8,
-    "pct_supersonic": 16.3,
+    "shooting_pct": 36.6,
+    "avg_boost": 50.9,
+    "pct_zero_boost": 15.0,
+    "pct_supersonic": 16.2,
     "pct_behind_ball": 71.3,
-    "pct_def_third": 46.7,
-    "pct_most_forward": 43.4,
-    "bpm": 389.8
+    "pct_def_third": 46.8,
+    "pct_most_forward": 43.3,
+    "bpm": 388.3
    },
-   "saves": 0.66,
-   "goals": 0.93,
+   "saves": 0.65,
+   "goals": 0.92,
    "focus": {
     "k": "pct_full_boost",
     "label": "Temps à 100 boost",
@@ -81802,6 +81802,111 @@
       "label": "Boost ramassé / min",
       "value": 368,
       "txt": "Bon ramassage de boost"
+     }
+    ]
+   }
+  },
+  {
+   "id": "E765B17F427BFDC422EDC985C09A2506",
+   "src": "local",
+   "lid": "E765B17F427BFDC422EDC985C09A2506",
+   "date": "2026-12-18T22:28:18Z",
+   "playlist": "3v3",
+   "map": "Neo Tokyo (Standard)",
+   "duration": 375,
+   "overtime": false,
+   "team_goals": 3,
+   "opp_goals": 5,
+   "result": "loss",
+   "goals": 0,
+   "assists": 2,
+   "saves": 0,
+   "shots": 2,
+   "score": 254,
+   "mvp": false,
+   "boost_avg": 36.1,
+   "bpm": 300,
+   "rank": null,
+   "rank_tier": null,
+   "rank_div": null,
+   "mmr": null,
+   "rl_id": "E765B17F427BFDC422EDC985C09A2506",
+   "m": {
+    "shooting_pct": 0.0,
+    "shots_against": 6,
+    "goals_against": 5,
+    "clears": 3,
+    "centers": 4,
+    "aerial_hits": 1,
+    "bpm": 300,
+    "avg_boost": 36.1,
+    "pct_zero_boost": 26.4,
+    "pct_full_boost": 13.9,
+    "stolen": 429.0,
+    "overfill_pct": 4.7,
+    "small_pads": 52,
+    "big_pads": 13,
+    "avg_speed": 1445.0,
+    "pct_supersonic": 11.5,
+    "pct_slow": 48.3,
+    "pct_ground": 56.7,
+    "pct_high_air": 2.4,
+    "powerslides": 20,
+    "pct_def_third": 53.3,
+    "pct_off_third": 19.2,
+    "pct_behind_ball": 67.2,
+    "pct_most_back": 30.8,
+    "pct_most_forward": 39.7,
+    "pct_closest_ball": 37.0,
+    "dist_mates": 3283.0,
+    "demos": 0,
+    "demos_taken": 1
+   },
+   "name": "443Blood",
+   "bots": false,
+   "analysis": {
+    "weaknesses": [
+     {
+      "k": "pct_zero_boost",
+      "label": "Temps à 0 boost",
+      "value": 26.4,
+      "bench": [
+       null,
+       12
+      ],
+      "txt": "Tu passes trop de temps sans boost : tu es lent et vulnérable.",
+      "drill": "Après chaque action, repasse par 2-3 petites pastilles avant de revenir ; en free play, fais des tours de terrain en ramassant uniquement les petites pastilles."
+     },
+     {
+      "k": "shooting_pct",
+      "label": "Précision de tir",
+      "value": 0.0,
+      "bench": [
+       30,
+       null
+      ],
+      "txt": "Tes tirs manquent souvent le cadre.",
+      "drill": "Training packs de tir débutant/intermédiaire (menu Entraînement › Packs de la communauté, recherche « shooting ») et 10 min de free play à frapper la balle au sol vers le but en visant les coins."
+     }
+    ],
+    "strengths": [
+     {
+      "k": "overfill_pct",
+      "label": "Boost gaspillé (surplus)",
+      "value": 4.7,
+      "txt": "Peu de boost gaspillé"
+     },
+     {
+      "k": "avg_boost",
+      "label": "Boost moyen",
+      "value": 36.1,
+      "txt": "Bonne gestion du boost"
+     },
+     {
+      "k": "pct_supersonic",
+      "label": "Temps supersonique",
+      "value": 11.5,
+      "txt": "Bonne vitesse de jeu"
      }
     ]
    }
