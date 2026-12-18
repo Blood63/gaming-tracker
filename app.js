@@ -112,8 +112,8 @@ const codBtn=(cls='')=>`<a class="btn ${cls}" href="#/cod/ajouter">📸 Ajouter 
 /* Chargement : home.json (résumé compact généré par les robots) suffit pour l'accueil ; les fichiers détaillés sont chargés
    à la demande, page par page (NEED). Sans home.json (ancienne version des données), tout est chargé comme avant. */
 const SRC={steamH:['history/steam.jsonl',1],store:['store.json'],val:['history/valorant.jsonl',1],rl:['history/rocket_league.jsonl',1],cod:['cod_mobile.json'],codp:['cod_profile.json'],codr:['cod_ranks.json'],setup:['setup.json'],vh:['valorant.json'],gj:['goals.json'],rlm:['rocket_league.json'],bc:['ballchasing_app.json'],bca:['ballchasing_analysis.json'],rll:['rl_local/summary.json'],rlld:['rl_local/deep.json'],sach:['steam_achievements.json']};
-const CHART_R=['rl','valorant','profil','cod','steam'];
-const NEED={steam:['steamH','store','sach'],valorant:['vh'],rl:['bc','rll'],setup:['setup'],bilan:['vh','bc','bca','steamH'],comparer:['vh','bc','steamH'],activite:['vh','bc','steamH','val','rl'],profil:['vh','steamH','store']};
+const CHART_R=['rl','valorant','profil','cod','steam','wrapped','comparer'];
+const NEED={steam:['steamH','store','sach'],valorant:['vh'],rl:['bc','rll'],setup:['setup'],bilan:['vh','bc','bca','steamH'],comparer:['vh','bc','steamH'],activite:['vh','bc','steamH','val','rl'],profil:['vh','steamH','store'],wrapped:['vh','bc','steamH','sach']};
 /* rll = index LÉGER (rl_local/summary.json, sans les blocs d_*, format « tableau » décodé par untabFile), rlld = détails (deep.json) chargés après l'affichage ;
    bc = ballchasing_app.json (= ballchasing_latest.json sans les conseils par replay, format tableau), bca = ces conseils (chargés à la demande : bcA()).
    ALT = repli sur le fichier d'origine complet si le dérivé n'existe pas (encore). */
@@ -408,6 +408,7 @@ function valPage(){
   <p class="mut" style="font-size:.78rem">Calculé à partir des ${fnum(all.length)} parties récupérées depuis ${fdate(all[0]?.date)} (historique conservé et complété à chaque relevé).</p>
   ${valWeekHTML(V)}${valTipsHTML(V,M)}
   <h2>Évolution du rang</h2><div class="glass chart"><canvas id="v1"></canvas></div>
+  ${valTrendHTML()}
   <h2>Saisons</h2><div class="glass tbl"><table><tr><th>Acte</th><th>Parties</th><th>Victoires</th><th>Rang final</th></tr>${M.seasons.slice().reverse().map(s=>`<tr><td>${esc((s.season||'').toUpperCase())}</td><td>${fnum(s.games)}</td><td>${fnum(s.wins)} (${s.games?fnum(100*s.wins/s.games,0):'—'} %)</td><td>${vIcon(s.end_tier_id,20)} ${esc(vTier(s.end_tier))}${s.end_rr!=null?' · '+s.end_rr+' RR':''}</td></tr>`).join('')}</table></div>
   <div class="glass chart"><canvas id="v2"></canvas></div>`;
   const grp=k=>{const o={};m.forEach(x=>(o[x[k]||'?']??=[]).push(x));return Object.entries(o).map(([n,a])=>[n,vAgg(a)]).sort((a,b)=>b[1].n-a[1].n)};
@@ -423,7 +424,15 @@ function valPage(){
   $$('tr[data-v]').forEach(r=>r.onclick=()=>go('#/valorant/'+r.dataset.v));
   app.insertAdjacentHTML('beforeend',`<details class="glass pad" style="margin-top:.7rem"><summary><b>Comment ces chiffres sont calculés</b></summary><p class="mut" style="font-size:.85rem">K/D, HS %, ADR et ACS sont calculés depuis le détail de tes parties HenrikDev (balles tête/corps/jambes, dégâts et rounds). Les RR viennent de l'historique MMR. Touche un point d'un graphique pour voir la date et la valeur exacte.</p></details>`);chart($('#v1'),{type:'line',data:{labels:H.map(x=>fshort(x.date)),datasets:[lineDS('Points de rang (elo)',H.map(x=>x.elo),COL.val)]},options:{plugins:{legend:{display:false},title:{display:true,text:'Elo (100 = 1 palier) — dernières parties classées'},tooltip:{callbacks:{label:c=>`${vTier(H[c.dataIndex].tier)} · ${H[c.dataIndex].rr} RR (${H[c.dataIndex].change>0?'+':''}${H[c.dataIndex].change})`}}}}});
   chart($('#v2'),{type:'bar',data:{labels:M.seasons.map(s=>(s.season||'').toUpperCase()),datasets:[{label:'Victoires %',data:M.seasons.map(s=>s.games?100*s.wins/s.games:null),backgroundColor:COL.val+'99',borderRadius:6}]},options:{scales:{y:{min:0,max:100}},plugins:{legend:{display:false},title:{display:true,text:'Taux de victoire par acte (%)'}}}});
+  valTrendBind();
 }
+function valTrendHTML(){const n=valRanked(D.vh&&D.vh.matches).length;if(n<2)return `<h2>Progression glissante</h2><div class="glass empty">Les courbes (victoires, KDA, tirs à la tête, ACS) apparaîtront à partir de 2 parties classées.</div>`;
+  const cur=['wr','kda','hs','acs'].includes(sessionStorage.getItem('valK'))?sessionStorage.getItem('valK'):'wr';
+  return `<h2>Progression glissante</h2><p class="mut" style="font-size:.8rem">Chaque point est une partie classée. La courbe est la moyenne des 10 dernières (les parties sans la stat sont ignorées).</p><div class="seg" id="seg-vtr">${[['wr','Victoires'],['kda','KDA'],['hs','Tirs à la tête'],['acs','ACS']].map(([k,l])=>`<button type="button" data-k="${k}" class="${k==cur?'on':''}" aria-pressed="${k==cur}">${l}</button>`).join('')}</div><div class="glass chart"><canvas id="vtr"></canvas></div>`}
+function valTrendBind(){const el=$('#vtr');if(!el)return;const list=valRanked(D.vh.matches),specs={wr:{l:'Victoires (100 = victoire)',fn:winMatch},kda:{l:'KDA de la partie',fn:kdaMatch},hs:{l:'Tirs à la tête %',fn:hsMatch},acs:{l:'ACS',fn:acsMatch}};
+  const draw=k=>{if(!specs[k])k='wr';sessionStorage.setItem('valK',k);$$('#seg-vtr button').forEach(b=>{const on=b.dataset.k==k;b.classList.toggle('on',on);b.setAttribute('aria-pressed',String(on))});if(window.Chart)Chart.getChart(el)?.destroy();
+    const ser=trendOf(list,specs[k].fn,10);chart(el,{type:'line',data:{labels:ser.map(p=>fshort(p.date)),datasets:[lineDS(specs[k].l,ser.map(p=>p.v),COL.val,{fill:false,showLine:false,pointRadius:3}),lineDS('Moyenne glissante (10)',ser.map(p=>p.roll),COL.cy)]},options:{plugins:{title:{display:true,text:specs[k].l}}}})};
+  $$('#seg-vtr button').forEach(b=>b.onclick=()=>draw(b.dataset.k));draw(sessionStorage.getItem('valK')||'wr')}
 function valMatch(id){
   const x=D.vh.matches.find(m=>m.id==id);if(!x){go('#/valorant');return}
   const r=x.rounds,sh=(x.head||0)+(x.body||0)+(x.leg||0);
@@ -451,12 +460,16 @@ function bcWeekly(){const W=(D.bc?.weekly||[]).at(-1);if(!W)return '';const f=W.
   return `<h2>Bilan de la semaine</h2><div class="glass pad"><div class="stats">${stat('Parties',W.matches,'semaine du '+fdate(W.start))}${stat('Victoires',fnum(100*W.wins/W.matches,0)+' %',W.wins+' / '+W.matches)}${stat('Précision',bcv('shooting_pct',W.avg.shooting_pct))}${stat('Boost moyen',bcv('avg_boost',W.avg.avg_boost))}${stat('Supersonique',bcv('pct_supersonic',W.avg.pct_supersonic))}${stat('Derrière la balle',bcv('pct_behind_ball',W.avg.pct_behind_ball))}</div>
    ${f?`<div class="glass pad" style="margin-top:.6rem;border-color:var(--cy)"><b>🎯 Focus de la semaine : ${esc(f.label)}</b><p style="margin:.3rem 0">${esc(f.txt)}</p><p class="mut" style="margin:0">🏋️ ${esc(f.drill)}</p></div>`:''}</div>`}
 function bcProgress(){const R=bcReps();if(R.length<2)return R.length?`<h2>Progression</h2><p class="mut" style="font-size:.85rem">Les courbes de progression apparaîtront à partir de 2 replays analysés.</p>`:'';
-  const ks=['shooting_pct','avg_boost','pct_zero_boost','pct_supersonic','pct_behind_ball','pct_def_third','pct_most_forward','bpm'],cur=sessionStorage.getItem('bcK')||'shooting_pct';
-  return `<h2>Progression</h2><div class="seg" id="bck">${ks.map(k=>`<button class="${k==cur?'on':''}" data-k="${k}">${esc(BCM[k][0])}</button>`).join('')}<button class="${cur=='wr'?'on':''}" data-k="wr">Victoires</button></div><div class="glass chart"><canvas id="bc1"></canvas></div>
+  const ks=['shooting_pct','avg_boost','pct_zero_boost','pct_supersonic','pct_behind_ball','pct_def_third','pct_most_forward','bpm','goals','saves','shots','demos'],cur=sessionStorage.getItem('bcK')||'shooting_pct';
+  const lab=k=>k=='wr'?'Victoires':(BCM[k]||BC_EXTRA[k]||[''])[0];
+  return `<h2>Progression</h2><div class="seg" id="bck">${ks.map(k=>`<button class="${k==cur?'on':''}" data-k="${k}">${esc(lab(k))}</button>`).join('')}<button class="${cur=='wr'?'on':''}" data-k="wr">Victoires</button></div><div class="glass chart"><canvas id="bc1"></canvas></div>
   ${(D.bc.weekly||[]).length>1?`<div class="glass tbl"><table><tr><th>Semaine</th><th>Parties</th><th>Vict.</th><th>Précision</th><th>Boost</th><th>Supersonique</th><th>Derrière balle</th><th>Arrêts/m</th></tr>${D.bc.weekly.slice().reverse().map(w=>`<tr><td>${esc(w.week)}</td><td>${w.matches}</td><td>${fnum(100*w.wins/w.matches,0)} %</td><td>${bcv('shooting_pct',w.avg.shooting_pct)}</td><td>${bcv('avg_boost',w.avg.avg_boost)}</td><td>${bcv('pct_supersonic',w.avg.pct_supersonic)}</td><td>${bcv('pct_behind_ball',w.avg.pct_behind_ball)}</td><td>${fnum(w.saves,1)}</td></tr>`).join('')}</table></div>`:''}`}
+const BC_EXTRA={goals:['Buts',''],saves:['Arrêts',''],shots:['Tirs',''],demos:['Démolitions','']};
+function bcPoint(r,k){if(k=='wr')return r.result=='win'?100:r.result?0:null;if(k=='goals')return num(r.goals);if(k=='saves')return num(r.saves);if(k=='shots')return num(r.shots);if(k=='demos')return num(r.m&&r.m.demos);return num(r.m&&r.m[k])}
 function bcProgressChart(){const c=$("#bc1");if(!c)return;if(window.Chart)Chart.getChart(c)?.destroy();const R=bcReps(),k=sessionStorage.getItem('bcK')||'shooting_pct';
-  const v=k=='wr'?R.map(r=>r.result=='win'?100:0):R.map(r=>r.m[k]),roll=v.map((_,i)=>{const a=v.slice(Math.max(0,i-4),i+1).filter(x=>x!=null);return a.length?a.reduce((s,x)=>s+x,0)/a.length:null});
-  chart(c,{type:'line',data:{labels:R.map(r=>fshort(r.date)),datasets:[lineDS(k=='wr'?'Résultat (100 = victoire)':BCM[k][0],v,COL.rlA,{fill:false,showLine:false,pointRadius:5}),lineDS('Moyenne glissante (5)',roll,COL.cy)]},options:{plugins:{title:{display:true,text:(k=='wr'?'Taux de victoire':BCM[k][0])+' par replay'}}}});
+  const v=R.map(r=>bcPoint(r,k)),roll=v.map((_,i)=>{const a=v.slice(Math.max(0,i-4),i+1).filter(x=>x!=null);return a.length?a.reduce((s,x)=>s+x,0)/a.length:null});
+  const title=k=='wr'?'Taux de victoire':(BCM[k]||BC_EXTRA[k]||['Progression'])[0];
+  chart(c,{type:'line',data:{labels:R.map(r=>fshort(r.date)),datasets:[lineDS(k=='wr'?'Résultat (100 = victoire)':title,v,COL.rlA,{fill:false,showLine:false,pointRadius:5}),lineDS('Moyenne glissante (5)',roll,COL.cy)]},options:{plugins:{title:{display:true,text:title+' par replay'}}}});
   $$('#bck button').forEach(b=>b.onclick=()=>{sessionStorage.setItem('bcK',b.dataset.k);$$('#bck button').forEach(x=>x.classList.toggle('on',x==b));bcProgressChart()})}
 function rlReplay(id){const x=(D.bc?.replays||[]).find(r=>r.id==id);if(!x){go('#/rl');return}const m=x.m||{},A=bcA(x)||{weaknesses:[],strengths:[]};
   const grp=(t,ks)=>`<h2>${t}</h2><div class="stats">${ks.filter(k=>m[k]!=null).map(k=>stat(BCM[k][0],bcv(k,m[k]))).join('')}</div>`;
@@ -848,7 +861,7 @@ function home(){
   const near=D.games.filter(g=>g.ach_total&&g.pct>=40&&g.pct<100).sort((a,b)=>b.pct-a.pct).slice(0,3);
   const GS=LS.get(GSK,{})||{},gall=goals().map(x=>({x,...goalProg(x)})),hit=gall.filter(o=>{const s=GS[o.x.id];return s&&s.done&&s.t&&Date.now()-s.t<7*864e5}).slice(0,2),gl=[...hit,...gall.filter(x=>x.p<100&&!hit.includes(x))].slice(0,Math.max(2,hit.length+1));
   setTimeout(bindNews,0);const recNew=recordsHTML(true);
-  app.innerHTML=`${newsHTML()}${levelCard()}
+  app.innerHTML=`${newsHTML()}${wrappedBanner()}${levelCard()}
   <h2>Mes jeux</h2><div class="hero">${compCards()}</div>${agesHTML()}
   <div style="margin-top:.8rem">${codBtn('full')}</div>
   <h2>Cette semaine <a class="more" href="#/comparer">Comparer ›</a></h2>${recapCard()}
@@ -1240,7 +1253,7 @@ function profil(){
   ${syncSettingsHTML()}
   ${exportHTML()}
   ${storageHTML()}
-  <h2>Plus</h2><div class="list"><a class="glass tile" style="--c:var(--vi)" href="#/bilan"><span class="ic">📊</span><span class="n"><b>Bilan de la semaine</b><small class="mut">Comparaisons et coaching</small></span><span class="chev">›</span></a><a class="glass tile" style="--c:var(--cy)" href="#/comparer"><span class="ic">⚖️</span><span class="n"><b>Comparer deux périodes</b><small class="mut">Deux semaines ou deux mois, côte à côte</small></span><span class="chev">›</span></a><a class="glass tile" style="--c:var(--cy)" href="#/activite"><span class="ic">🕒</span><span class="n"><b>Activité</b><small class="mut">Chronologie de tes sessions et progrès</small></span><span class="chev">›</span></a>
+  <h2>Plus</h2><div class="list"><a class="glass tile" style="--c:var(--pk)" href="#/wrapped"><span class="ic">✨</span><span class="n"><b>Bilan 2026</b><small class="mut">L’année en un coup d’œil</small></span><span class="chev">›</span></a><a class="glass tile" style="--c:var(--vi)" href="#/bilan"><span class="ic">📊</span><span class="n"><b>Bilan de la semaine</b><small class="mut">Comparaisons et coaching</small></span><span class="chev">›</span></a><a class="glass tile" style="--c:var(--cy)" href="#/comparer"><span class="ic">⚖️</span><span class="n"><b>Comparer deux périodes</b><small class="mut">Deux semaines ou deux mois, côte à côte</small></span><span class="chev">›</span></a><a class="glass tile" style="--c:var(--cy)" href="#/activite"><span class="ic">🕒</span><span class="n"><b>Activité</b><small class="mut">Chronologie de tes sessions et progrès</small></span><span class="chev">›</span></a>
   <a class="glass tile" style="--c:var(--vi)" href="#/objectifs"><span class="ic">🎯</span><span class="n"><b>Objectifs</b><small class="mut">${goals().length} en cours</small></span><span class="chev">›</span></a>
   <a class="glass tile" style="--c:var(--gr)" href="https://github.com/Blood63/gaming-tracker" target="_blank" rel="noopener"><span class="ic">⚙️</span><span class="n"><b>Données & automatisation</b><small class="mut">Dépôt GitHub · relevés automatiques</small></span><span class="chev">›</span></a></div>`;
   chart($('#c1'),{type:'doughnut',data:{labels:top.map(g=>g[0]),datasets:[{data:top.map(g=>+g[1].toFixed(1)),backgroundColor:PAL,borderColor:'#0a0920',borderWidth:3,hoverOffset:8}]},options:{cutout:'62%',plugins:{title:{display:true,text:'Genres (heures)'},tooltip:{callbacks:{label:c=>` ${c.label} : ${fnum(c.raw,1)} h (${fnum(100*c.raw/tot,0)} %)`}}}}});
@@ -1289,7 +1302,7 @@ function objectifs(){
 }
 function activite(){
   const ev=timeline();
-  app.innerHTML=`<h2>Activité</h2><p class="mut" style="font-size:.85rem">Chronologie inter-jeux (calculée depuis tes données : parties, replays, rangs, objectifs, temps de jeu Steam).</p><div class="seg" id="aseg">${[['all','Tout'],['steam','🕹️ Steam'],['valorant','🎯 Valorant'],['rl','🚗 Rocket League'],['cod','🔫 COD'],['objectifs','🎯 Objectifs']].map(([k,n])=>`<button data-f="${k}" class="${k=='all'?'on':''}">${n} (${k=='all'?ev.length:ev.filter(e=>e.link.startsWith('#/'+k)).length})</button>`).join('')}</div><div id="tlv"></div>`;
+  app.innerHTML=`<h2>Activité <a class="more" href="#/wrapped">Bilan 2026 ›</a></h2><p class="mut" style="font-size:.85rem">Chronologie inter-jeux (calculée depuis tes données : parties, replays, rangs, objectifs, temps de jeu Steam).</p><div class="seg" id="aseg">${[['all','Tout'],['steam','🕹️ Steam'],['valorant','🎯 Valorant'],['rl','🚗 Rocket League'],['cod','🔫 COD'],['objectifs','🎯 Objectifs']].map(([k,n])=>`<button data-f="${k}" class="${k=='all'?'on':''}">${n} (${k=='all'?ev.length:ev.filter(e=>e.link.startsWith('#/'+k)).length})</button>`).join('')}</div><div id="tlv"></div>`;
   // regroupé par jour, 40 évènements à la fois (« Afficher plus »)
   const PAGE=40,day=t=>new Date(t).toLocaleDateString('fr-FR',{...TZ,weekday:'long',day:'numeric',month:'long',year:'numeric'}),hm=t=>new Date(t).toLocaleTimeString('fr-FR',{...TZ,hour:'2-digit',minute:'2-digit'});
   let cur='all',shown=PAGE;
@@ -1324,8 +1337,12 @@ function weekHistoryHTML(){const S=srcAll(),now=Date.now(),first=Math.min(...[..
     <div>${chip('val','🎯 RR','rr',0,'')}${chip('val','🎯 K/D','kd',2,'')}${chip('cod','🔫 K/D','kd',2,'')}${chip('rl','🚗','wr',0,' % vict.')}${n||A.steam.min?'':'<span class="mut" style="font-size:.8rem">Semaine sans partie</span>'}</div></a>`}).join('');
   return `<h2>📅 Semaines passées <a class="more" href="#/comparer">Comparer ›</a></h2><p class="mut" style="font-size:.8rem">Semaines du lundi au dimanche (heure de Paris), comparées à la précédente. Touche une semaine pour le détail.</p><div class="list">${rows}</div>`}
 /* Comparaison de deux périodes : #/comparer[/A/B] */
-function comparer(ka,kb){const S=srcAll(),now=Date.now(),first=Math.min(...[...(S.vh?.matches||[]),...S.cod,...S.rl,...(S.steamH||[])].map(tOf).filter(x=>x!=null));
-  let kind=(ka||'')[0]=='M'?'M':(ka||'')[0]=='S'?'S':sessionStorage.getItem('cmpK')||'S';const L=periodList(kind,isFinite(first)?first:now,now,kind=='M'?24:52);
+function cmpKindSeg(kind){return `<div class="seg" id="ckind">${[['S','Semaines'],['M','Mois'],['D','Sessions']].map(([k,n])=>`<button type="button" data-k="${k}" class="${k==kind?'on':''}" aria-pressed="${k==kind}">${n}</button>`).join('')}</div>`}
+function bindCmpKind(kind){$$('#ckind button').forEach(b=>b.onclick=()=>{sessionStorage.setItem('cmpK',b.dataset.k);if(b.dataset.k!=kind){history.replaceState(null,'','#/comparer');rerender()}})}
+function comparer(ka,kb){let kind=(ka||'')[0]=='M'?'M':(ka||'')[0]=='S'?'S':(ka||'')[0]=='D'?'D':sessionStorage.getItem('cmpK')||'S';
+  if(kind=='D'){comparerDays(ka,kb);return}
+  const S=srcAll(),now=Date.now(),first=Math.min(...[...(S.vh?.matches||[]),...S.cod,...S.rl,...(S.steamH||[])].map(tOf).filter(x=>x!=null));
+  const L=periodList(kind,isFinite(first)?first:now,now,kind=='M'?24:52);
   let A=periodFromKey(ka),B=periodFromKey(kb);if(!A||A.kind!=kind||!L.some(p=>p.key==A.key))A=L[1]||L[0];if(!B||B.kind!=kind||!L.some(p=>p.key==B.key))B=L[L.indexOf(L.find(p=>p.key==A?.key))+1]||L.at(-1);
   const gf=sessionStorage.getItem('cmpG')||'all';
   if(!A){app.innerHTML='<div class="glass empty">Pas encore assez de données pour comparer.</div>';return}
@@ -1333,16 +1350,36 @@ function comparer(ka,kb){const S=srcAll(),now=Date.now(),first=Math.min(...[...(
   const opt=sel=>L.map(p=>`<option value="${p.key}"${p.key==sel.key?' selected':''}>${esc(pname(p))}${p.to>now?' (en cours)':''}</option>`).join('');
   const groups=[...new Set(R.map(r=>r.g))];
   app.innerHTML=`<h2>⚖️ Comparer deux périodes</h2><p class="mut" style="font-size:.85rem">Calculé depuis tes parties, replays et relevés Steam (heure de Paris).</p>
-  <div class="seg" id="ckind">${[['S','Semaines'],['M','Mois']].map(([k,n])=>`<button data-k="${k}" class="${k==kind?'on':''}" aria-pressed="${k==kind}">${n}</button>`).join('')}</div>
+  ${cmpKindSeg(kind)}
   <div class="glass pad cmpsel"><label><small class="mut">Période A</small><select id="ca">${opt(A)}</select></label><button type="button" class="btn ghost sm" id="cswap" aria-label="Inverser A et B">⇄</button><label><small class="mut">Période B</small><select id="cb">${opt(B)}</select></label></div>
   <div class="seg" id="cgame">${[['all','Tous'],['val','🎯 Valorant'],['cod','🔫 COD'],['rl','🚗 RL'],['steam','🕹️ Steam']].map(([k,n])=>`<button data-g="${k}" class="${k==gf?'on':''}" aria-pressed="${k==gf}">${n}</button>`).join('')}</div>
   ${R.length?groups.map(g=>`<h2>${esc(R.find(r=>r.g==g).gl)}</h2><div class="glass tbl cmp"><table><tr><th></th><th>A</th><th>B</th><th>Écart</th></tr>${R.filter(r=>r.g==g).map(r=>`<tr><td>${esc(r.l)}</td><td><b>${r.a==null?'—':fnum(r.a,r.dec)+r.u}</b></td><td>${r.b==null?'—':fnum(r.b,r.dec)+r.u}</td><td>${r.d==null?'<span class="mut">—</span>':`<span class="${r.kind=='vol'?'':r.dir>0?'up':r.dir<0?'down':''}">${r.dir>0?'▲':r.dir<0?'▼':'='} ${fnumS(r.d,r.dec)}${r.u}</span>`}</td></tr>`).join('')}</table></div>`).join(''):'<div class="glass empty">Aucune partie sur ces deux périodes pour ce jeu.</div>'}
   <p class="mut" style="font-size:.78rem">A = ${esc(pname(A))} · B = ${esc(pname(B))}. ▲ = A meilleur que B. Valorant : parties classées uniquement ; Steam : écart des relevés (le premier relevé date du ${fshort(S.steamH?.[0]?.fetched_at)}).</p>`;
   const nav=(a,b)=>{history.replaceState(null,'',`#/comparer/${a}/${b}`);rerender()};
   $('#ca').onchange=()=>nav($('#ca').value,$('#cb').value);$('#cb').onchange=()=>nav($('#ca').value,$('#cb').value);$('#cswap').onclick=()=>nav($('#cb').value,$('#ca').value);
-  $$('#ckind button').forEach(b=>b.onclick=()=>{sessionStorage.setItem('cmpK',b.dataset.k);if(b.dataset.k!=kind){history.replaceState(null,'','#/comparer');rerender()}});
+  bindCmpKind(kind);
   $$('#cgame button').forEach(b=>b.onclick=()=>{sessionStorage.setItem('cmpG',b.dataset.g);rerender()});
 }
+function comparerDays(ka,kb){const src=wrapInput(),days=activeDays(src).slice(0,90);
+  const seg=cmpKindSeg('D');
+  if(days.length<1){app.innerHTML=`<h2>⚖️ Comparer deux sessions</h2><p class="mut" style="font-size:.85rem">Une session, ici, est une journée (heure de Paris) avec au moins une partie suivie.</p>${seg}<div class="glass empty">Pas encore de journée avec une partie suivie.</div>`;bindCmpKind('D');return}
+  const A=days.find(d=>d.key==ka)||days[0],B=days.find(d=>d.key==kb&&d.key!=A.key)||days.find(d=>d.key!=A.key)||A;
+  const sa=sessionStats(src,A.key),sb=sessionStats(src,B.key),rows=sessionCompare(sa,sb);
+  const opt=sel=>days.map(d=>`<option value="${d.key}"${d.key==sel.key?' selected':''}>${esc(dayFr(d.key.slice(1)))} · ${d.n} partie${d.n>1?'s':''}</option>`).join('');
+  const groups=[...new Set(rows.map(r=>r.g))];
+  const pct=rows.filter(r=>String(r.u).trim()=='%'&&r.a!=null&&r.b!=null),sums=rows.filter(r=>r.kind=='sum'&&r.a!=null&&r.b!=null);
+  app.innerHTML=`<h2>⚖️ Comparer deux sessions</h2><p class="mut" style="font-size:.85rem">Une session est une journée de jeu (heure de Paris). A et B se comparent à partir des parties enregistrées ce jour-là. Les pourcentages et les totaux ne sont pas mélangés sur le même graphique.</p>
+  ${seg}
+  <div class="glass pad cmpsel"><label><small class="mut">Journée A</small><select id="ca">${opt(A)}</select></label><button type="button" class="btn ghost sm" id="cswap" aria-label="Inverser A et B">⇄</button><label><small class="mut">Journée B</small><select id="cb">${opt(B)}</select></label></div>
+  ${rows.length?groups.map(g=>`<h2>${esc(rows.find(r=>r.g==g).gl)}</h2><div class="glass tbl cmp"><table><tr><th></th><th>A</th><th>B</th><th>Écart</th></tr>${rows.filter(r=>r.g==g).map(r=>`<tr><td>${esc(r.l)}</td><td><b>${r.a==null?'—':fnum(r.a,r.dec)+esc(r.u)}</b></td><td>${r.b==null?'—':fnum(r.b,r.dec)+esc(r.u)}</td><td>${r.d==null?'<span class="mut">—</span>':`<span class="${r.kind=='vol'?'':r.dir>0?'up':r.dir<0?'down':''}">${r.dir>0?'▲':r.dir<0?'▼':'='} ${fnumS(r.d,r.dec)}${esc(r.u.trim()=='%'?' pt':r.u)}</span>`}</td></tr>`).join('')}</table></div>`).join(''):'<div class="glass empty">Aucune statistique comparable sur ces deux journées.</div>'}
+  ${pct.length?`<h2>Pourcentages</h2><div class="glass chart"><canvas id="cc1"></canvas></div>`:''}
+  ${sums.length?`<h2>Totaux du jour</h2><div class="glass chart"><canvas id="cc2"></canvas></div>`:''}
+  <p class="mut" style="font-size:.78rem">A = ${esc(dayFr(A.key.slice(1)))} · B = ${esc(dayFr(B.key.slice(1)))}. Valorant : parties classées uniquement. ▲ = A au-dessus de B.</p>`;
+  const nav=(a,b)=>{if(a==b){const o=days.find(d=>d.key!=a);if(o)b=o.key}history.replaceState(null,'',`#/comparer/${a}/${b}`);rerender()};
+  $('#ca').onchange=()=>nav($('#ca').value,$('#cb').value);$('#cb').onchange=()=>nav($('#ca').value,$('#cb').value);$('#cswap').onclick=()=>nav($('#cb').value,$('#ca').value);
+  bindCmpKind('D');
+  const bars=(id,list,title)=>{const el=$('#'+id);if(!el||!list.length)return;chart(el,{type:'bar',data:{labels:list.map(r=>r.l),datasets:[{label:'A',data:list.map(r=>r.a),backgroundColor:COL.cy+'cc',borderRadius:6},{label:'B',data:list.map(r=>r.b),backgroundColor:COL.vi+'cc',borderRadius:6}]},options:{plugins:{title:{display:true,text:title}}}})};
+  bars('cc1',pct,'Victoires et pourcentages');bars('cc2',sums,'Buts, arrêts, tirs, éliminations')}
 /* Records & séries */
 const REK='gt-records',GSK='gt-goal-state2',SNK='gt-snap',NTK='gt-notif';
 const GICO={valorant:'🎯',cod:'🔫',rl:'🚗'};
@@ -1398,8 +1435,92 @@ async function doExport(){const b=$('#expb'),st=$('#expst');if(!b||b.disabled)re
 function rlLastHTML(){if(!D.bc)return '';const r=lastReplay(),t=r&&Date.parse(r.date),old=t&&Date.now()-t>7*864e5;
   return `<div class="glass rllast${old?' old':''}"><span class="ic">🎬</span><span class="n"><b>Dernier replay reçu</b><small>${r?`${esc(new Date(t).toLocaleDateString('fr-FR',{...TZ,weekday:'short',day:'numeric',month:'short'}))} à ${esc(new Date(t).toLocaleTimeString('fr-FR',{...TZ,hour:'2-digit',minute:'2-digit'}))} (${agoH(t)})`:'aucun pour l’instant'} · vérifié ${agoH(D.bc.fetched_at)||'—'}</small>${old?'<small class="warn">Plus de 7 jours : si tu as joué depuis, vérifie que l’envoi automatique tourne sur le PC.</small>':''}</span></div>`}
 
+/* bilan 2026 */
+const WRAP_Y=2026;
+function wrapInput(){return{vh:D.vh?{matches:D.vh.matches||[],mmr_history:D.vh.mmr_history||[]}:null,cod:D.cod||[],codRanks:D.ranks||{MP:[],BR:[]},
+  rl:(D.bc&&D.bc.replays)||[],rlRanks:(D.rlm&&D.rlm.rank_log)||[],rlPlaylists:(D.rlm&&D.rlm.playlists)||[],
+  steamH:(D.steamH||[]).map(s=>({fetched_at:s.fetched_at,level:s.level,games:(s.games||[]).map(g=>({appid:g.appid,name:g.name,playtime_forever:g.playtime_forever,hours:g.hours,ach_unlocked:g.ach_unlocked}))})),
+  ach:D.sach&&D.sach.games?{games:D.sach.games}:null}}
+function dayFr(day){if(!day)return '—';const[y,m,d]=String(day).split('-').map(Number);if(!y||!m||!d)return String(day);
+  return new Date(Date.UTC(y,m-1,d,12)).toLocaleDateString('fr-FR',{...TZ,day:'numeric',month:'short',year:'numeric'})}
+function wrappedBanner(){return `<a class="glass wrap-ban" href="#/wrapped"><span class="ic" aria-hidden="true">✨</span><span class="n"><b>Bilan 2026</b><small>Ton année de jeu, calculée à partir des parties enregistrées.</small></span><span class="chev" aria-hidden="true">›</span></a>`}
+function safeRef(id){return typeof id=='string'&&/^[A-Za-z0-9_-]{1,80}$/.test(id)?id:''}
+function evoTable(title,evo,specs,unitNote){if(!evo||!evo.ok)return `<h2>${title}</h2><div class="glass empty">Pas assez de parties pour comparer le début et la fin de la période suivie${evo&&evo.min?` (il en faut au moins ${evo.min})`:''}.</div>`;
+  const rows=specs.map(([k,l,d,u,pct])=>{const a=evo.early[k],b=evo.late[k],diff=a!=null&&b!=null?b-a:null,cls=diff==null?'':diff>0?'up':diff<0?'down':'';
+    return `<tr><td>${esc(l)}</td><td>${a==null?'—':fnum(a,d)+u}</td><td><b>${b==null?'—':fnum(b,d)+u}</b></td><td>${diff==null?'<span class="mut">—</span>':`<span class="${cls}">${fnumS(diff,d)}${pct?' pt':u}</span>`}</td></tr>`}).join('');
+  return `<h2>${title}</h2><p class="mut" style="font-size:.8rem">${evo.k} premières parties suivies (${esc(dayFr(valDay(evo.from)))}) et ${evo.k} dernières (${esc(dayFr(valDay(evo.to)))}). ${unitNote||''}</p><div class="glass tbl"><table><tr><th></th><th>Début</th><th>Fin</th><th>Écart</th></tr>${rows}</table></div>`}
+function heatHTML(w){const DOW=[['L','lundi'],['M','mardi'],['M','mercredi'],['J','jeudi'],['V','vendredi'],['S','samedi'],['D','dimanche']];
+  let html='';for(let m=1;m<=12;m++){const cells=w.heat.cells.filter(c=>+c.d.slice(5,7)==m);if(!cells.length)continue;const pad=cells[0].dow;
+    html+=`<div class="glass heat-m"><b>${esc(w.months[m-1].label)}</b><div class="heat-dow">${DOW.map(([a,l])=>`<span title="${l}">${a}</span>`).join('')}</div><div class="heat-g">${'<i></i>'.repeat(pad)}${cells.map(c=>{const p=w.heat.max?c.n/w.heat.max:0;
+      const lab=`${dayFr(c.d)} : ${c.n?c.n+' partie'+(c.n>1?'s':''):'aucune partie'}`;
+      return `<button type="button" data-d="${c.d}" data-n="${c.n}" data-v="${c.val}" data-r="${c.rl}" data-c="${c.cod}" class="${c.n?'on':''}" style="--p:${p.toFixed(3)}" aria-label="${esc(lab)}"></button>`}).join('')}</div></div>`}
+  return `<div class="heats" id="heats">${html}</div><p class="heat-read" id="heatread">Touche un jour pour le détail.</p>`}
+function gameEmpty(title,c,txt){return `<article class="glass wrap-game" style="--c:${c}"><h3>${title}</h3><p class="mut" style="margin:0">${txt}</p></article>`}
+function bestLine(label,b,href){if(!b)return '';const ref=safeRef(b.id);const inner=`<b>${esc(label)}</b> ${fnum(b.v,Number.isInteger(b.v)?0:1)}${b.map?' · '+esc(b.map):''}${b.agent?' · '+esc(b.agent):''}${b.date?' · '+esc(fdate(b.date)):''}`;
+  return ref&&href?`<a class="pill" href="${href+ref}">${inner}</a>`:`<span class="pill">${inner}</span>`}
+function wrapped(){
+  const w=wrap2026(wrapInput(),WRAP_Y),open=Date.now()<w.to,h=w.overview.hours;
+  const cov=(lab,x,unit)=>!x||!x.n?`<span class="pill">${lab} · rien de suivi</span>`:`<span class="pill">${lab} · ${fnum(x.n)} ${unit}${x.from?` · ${esc(dayFr(x.from))} → ${esc(dayFr(x.to))}`:''}</span>`;
+  const shares=w.overview.byGame.filter(g=>g.n>0);const maxN=Math.max(1,...shares.map(g=>g.n));
+  const shareHTML=shares.length?`<div class="wrap-shares">${shares.map(g=>{const meta={val:['Valorant','var(--val)'],rl:['Rocket League','var(--rl)'],cod:['COD Mobile','var(--cod)']}[g.id];
+    return `<div class="sh"><span>${meta[0]}</span><span class="bar"><i data-w="${100*g.n/maxN}" style="background:${meta[1]}"></i></span><b>${fnum(g.n)} · ${fnum(g.share,0)} %</b></div>`}).join('')}</div>`:'<div class="glass empty">Aucune partie suivie en 2026.</div>';
+  const hoursBits=[];if(h.val!=null)hoursBits.push(`Valorant ${fnum(h.val,1)} h sur ${fnum(h.valN)} parties datées${h.valMiss?` (${fnum(h.valMiss)} sans durée)`:''}`);
+  if(h.rl!=null)hoursBits.push(`Rocket League ${fnum(h.rl,1)} h`);if(h.steam!=null)hoursBits.push(`Steam ${fnum(h.steam,1)} h entre les relevés${w.steam.from?` (${esc(dayFr(w.steam.from))} → ${esc(dayFr(w.steam.to))})`:''}`);
+  const valCard=w.val.n?`<article class="glass wrap-game" style="--c:var(--val)"><h3>Valorant</h3><div class="stats">${stat('Parties',fnum(w.val.n),fnum(w.val.comp)+' classées')}${stat('Victoires',w.val.wr!=null?fnum(w.val.wr,0)+' %':'—','classé')}${stat('K/D',fnum(w.val.kd,2),w.val.kda!=null?'KDA '+fnum(w.val.kda,2):'')}${stat('Tirs à la tête',w.val.hs!=null?fnum(w.val.hs,1)+' %':'—')}${stat('ACS',fnum(w.val.acs,0))}${w.val.streak.best?stat('Série',fnum(w.val.streak.best),'victoires classées'):''}</div>
+    ${w.val.agent?`<p class="mut">Agent phare : <b style="color:var(--txt)">${esc(w.val.agent.agent)}</b> · ${fnum(w.val.agent.n)} parties classées · ${w.val.agent.wr!=null?fnum(w.val.agent.wr,0)+' % · ':''}K/D ${fnum(w.val.agent.kd,2)}</p>`:''}
+    ${w.val.rank.start!=null||w.val.rank.end!=null?`<p>Rang suivi : ${w.val.rank.startName?vTier(w.val.rank.startName):'—'}${w.val.rank.delta!=null?` <span class="${w.val.rank.delta>0?'up':w.val.rank.delta<0?'down':''}">${fnumS(w.val.rank.delta,0)} palier${Math.abs(w.val.rank.delta)>1?'s':''}</span> → `:''} ${w.val.rank.endName?vTier(w.val.rank.endName):''}${w.val.rank.elo?` · pic d’elo ${fnum(w.val.rank.elo.v)}${w.val.rank.elo.tier?' ('+vTier(w.val.rank.elo.tier)+')':''}`:''}</p>`:'<p class="mut">Pas d’historique de rang sur la période suivie.</p>'}
+    <p class="wrap-best">${bestLine('Record d’éliminations',w.val.best.kills,'#/valorant/')}${bestLine('Meilleur ACS',w.val.best.acs,'#/valorant/')}${bestLine('Meilleur % tête',w.val.best.hs,'#/valorant/')}</p></article>`:gameEmpty('Valorant','var(--val)','Aucune partie Valorant suivie en 2026.');
+  const rlCard=w.rl.n?`<article class="glass wrap-game" style="--c:var(--rl)"><h3>Rocket League</h3><div class="stats">${stat('Replays',fnum(w.rl.n),w.rl.wr!=null?fnum(w.rl.wr,0)+' % de victoires':'')}${stat('Buts',fnum(w.rl.goalsT,0),w.rl.goals!=null?fnum(w.rl.goals,2)+' / replay':'')}${stat('Passes',fnum(w.rl.assistsT,0))}${stat('Arrêts',fnum(w.rl.savesT,0))}${stat('Tirs',fnum(w.rl.shotsT,0),w.rl.shotPct!=null?fnum(w.rl.shotPct,0)+' % de buts':'')}${stat('Démolitions',fnum(w.rl.demosT,0))}${stat('MVP',fnum(w.rl.mvp,0))}${w.rl.streak.best?stat('Série',fnum(w.rl.streak.best),'victoires'):''}</div>
+    ${w.rl.ranks.length?`<p>${w.rl.ranks.map(r=>{const lab=RL_PL[r.id]||r.id;const one=!r.first||!r.last||(r.first.tier==r.last.tier&&r.first.div==r.last.div&&r.first.mmr==r.last.mmr);
+      const bit=pt=>pt&&pt.tier!=null&&pt.tier>=0&&pt.tier<RL_T.length?esc(rlLbl(pt.tier,pt.div))+(pt.mmr!=null?' · '+fnum(pt.mmr)+' MMR':''):'—';
+      return `<span class="pill">${esc(lab)} · ${one?bit(r.last||r.first):bit(r.first)+' → '+bit(r.last)}</span>`}).join(' ')}</p>`:'<p class="mut">Pas de relevé de rang daté en 2026.</p>'}
+    <p class="wrap-best">${bestLine('Plus de buts',w.rl.best.goals,'#/rl/')}${bestLine('Plus d’arrêts',w.rl.best.saves,'#/rl/')}${bestLine('Plus de démolitions',w.rl.best.demos,'#/rl/')}</p></article>`:gameEmpty('Rocket League','var(--rl)','Aucun replay suivi en 2026.');
+  const codCard=w.cod.n?`<article class="glass wrap-game" style="--c:var(--cod)"><h3>COD Mobile</h3><p class="mut">Échantillon saisi à la main : ${fnum(w.cod.n)} partie${w.cod.n>1?'s':''}. Ce n’est pas toute la carrière.</p><div class="stats">${stat('Parties',fnum(w.cod.n))}${stat('Victoires',w.cod.wr!=null?fnum(w.cod.wr,0)+' %':'—')}${stat('K/D',fnum(w.cod.kd,2))}${stat('Éliminations',fnum(w.cod.kills,0))}${stat('MVP',fnum(w.cod.mvp,0))}</div>
+    ${w.cod.modes.length?`<div class="glass tbl"><table><tr><th>Mode</th><th>Parties</th><th>Victoires</th><th>K/D</th></tr>${w.cod.modes.map(m=>`<tr><td>${esc(m.mode)}</td><td>${fnum(m.n)}</td><td>${m.wr!=null?fnum(m.wr,0)+' %':'—'}</td><td>${fnum(m.kd,2)}</td></tr>`).join('')}</table></div>`:''}
+    ${w.cod.ranks.MP?`<p class="pill">Multijoueur · ${esc(w.cod.ranks.MP.first.label||w.cod.ranks.MP.first.tier||'—')}${w.cod.ranks.MP.last&&w.cod.ranks.MP.last.label!=w.cod.ranks.MP.first.label?' → '+esc(w.cod.ranks.MP.last.label||w.cod.ranks.MP.last.tier):''}</p>`:''}
+    <p class="wrap-best">${bestLine('Plus d’éliminations',w.cod.best.kills,'#/cod/')}</p></article>`:gameEmpty('COD Mobile','var(--cod)','Aucune partie COD saisie en 2026.');
+  const steamCard=w.steam.snaps?`<article class="glass wrap-game" style="--c:var(--steam)"><h3>Steam</h3><div class="stats">${stat('Heures mesurées',w.steam.hours!=null?fnum(w.steam.hours,1)+' h':'—',w.steam.single?'un seul relevé : pas d’écart':w.steam.from?esc(dayFr(w.steam.from))+' → '+esc(dayFr(w.steam.to)):'')}${stat('Succès',fnum(w.steam.achN,0),w.steam.achSrc=='dates'?'datés en 2026':w.steam.achSrc=='releves'?'écart entre les relevés':'')}${w.steam.level0!=null||w.steam.level1!=null?stat('Niveau',w.steam.level0!=null&&w.steam.level1!=null&&w.steam.level0!=w.steam.level1?fnum(w.steam.level0)+' → '+fnum(w.steam.level1):fnum(w.steam.level1??w.steam.level0)) :''}</div>
+    ${w.steam.play.length?`<div class="glass tbl"><table><tr><th>Jeu</th><th>Heures</th><th>Succès</th></tr>${w.steam.play.slice(0,8).map(g=>`<tr><td>${esc(g.title||'Jeu')}</td><td>${g.hours?fnum(g.hours,1)+' h':'—'}</td><td>${g.ach?('+'+fnum(g.ach,0)):'—'}</td></tr>`).join('')}</table></div><p class="mut" style="font-size:.78rem">Heures = écart de temps de jeu entre le premier et le dernier relevé de chaque jeu en 2026. Le stock déjà présent au premier relevé n’est pas compté comme du temps de 2026.</p>`:'<p class="mut">Aucun écart de temps de jeu entre les relevés.</p>'}
+    ${w.steam.achSrc=='dates'&&w.steam.achGames.length?`<p>${w.steam.achGames.slice(0,6).map(g=>`<span class="pill">${esc(g.title)} · ${fnum(g.n)} succès</span>`).join(' ')}</p>`:''}</article>`:gameEmpty('Steam','var(--steam)','Pas encore de relevé Steam en 2026.');
+  const valList=D.vh?valRanked(D.vh.matches).filter(m=>inWin(Date.parse(m.date),yearWindow(WRAP_Y))):[];
+  const rlList=byT((D.bc&&D.bc.replays)||[]).filter(r=>r&&!r.bots&&inWin(Date.parse(r.date),yearWindow(WRAP_Y)));
+  app.innerHTML=`<section class="wrap-hero glass"><p class="wrap-kicker">Bilan annuel</p><p class="wrap-year">2026</p><p class="wrap-lead">${open?'L’année n’est pas terminée. Ce bilan ne compte que les parties déjà enregistrées.':'Récapitulatif des parties enregistrées en 2026.'} ${w.coverage.partial?'La période suivie ne va pas du 1<sup>er</sup> janvier au 31 décembre.':''}</p><div class="wrap-cov">${cov('Valorant',w.coverage.val,'parties')}${cov('Rocket League',w.coverage.rl,'replays')}${cov('COD Mobile',w.coverage.cod,'parties')}${w.coverage.steam.snaps?`<span class="pill">Steam · ${fnum(w.coverage.steam.snaps)} relevés${w.coverage.steam.from?' · '+esc(dayFr(w.coverage.steam.from))+' → '+esc(dayFr(w.coverage.steam.to)):''}</span>`:'<span class="pill">Steam · aucun relevé</span>'}</div></section>
+  <h2>Vue d’ensemble</h2><div class="stats">${stat('Parties',fnum(w.overview.matches),'Valorant, Rocket League et COD')}${stat('Heures suivies',h.total!=null?fnum(h.total,1)+' h':'—','durées enregistrées seulement')}${stat('Sessions',fnum(w.overview.sessions),'suites de parties à moins de 3 h')}${stat('Jours actifs',fnum(w.overview.days))}</div>
+  <div class="stats">${stat('Plus longue série',w.overview.streak.best?fnum(w.overview.streak.best)+' j':'—',w.overview.streak.best?esc(dayFr(w.overview.streak.from))+' → '+esc(dayFr(w.overview.streak.to)):'')}${stat('Mois le plus actif',w.overview.busiest?esc(w.overview.busiest.label):'—',w.overview.busiest?fnum(w.overview.busiest.n)+' parties':'')}${stat('Jour favori',w.overview.favDow?esc(w.overview.favDow.label):'—',w.overview.favDow?fnum(w.overview.favDow.n)+' / '+fnum(w.overview.favDow.total):'au moins 8 parties')}${stat('Heure favorite',w.overview.favHour!=null?String(w.overview.favHour.hour).padStart(2,'0')+' h':'—',w.overview.favHour?fnum(w.overview.favHour.n)+' parties':'au moins 8 parties')}</div>
+  <p class="mut" style="font-size:.8rem">${esc(hoursBits.join(' · ')||'Aucune durée enregistrée.')} La durée des parties COD n’est pas enregistrée, elle n’entre donc pas dans le total.</p>
+  <h2>Répartition des parties</h2>${shareHTML}
+  <h2>Calendrier</h2><p class="mut" style="font-size:.8rem">Chaque case est un jour. Plus elle est claire, plus tu as joué (parties Valorant, replays Rocket League, parties COD).</p>${w.overview.matches?heatHTML(w):'<div class="glass empty">Le calendrier se remplira avec les premières parties de 2026.</div>'}
+  <h2>Rythme de l’année</h2>${w.overview.matches?`<div class="glass chart"><canvas id="wmo"></canvas></div>`:'<div class="glass empty">Pas de partie à répartir par mois.</div>'}
+  ${w.weeks.length>1?`<div class="glass chart"><canvas id="wwk"></canvas></div>`:''}
+  <h2>Temps forts</h2><div class="wrap-games">${valCard}${rlCard}${codCard}${steamCard}</div>
+  <h2>Évolution 2026</h2>
+  ${evoTable('Valorant classé',w.val.evo,[['wr','Victoires',0,' %',1],['kd','K/D',2,'',0],['kda','KDA',2,'',0],['hs','Tirs à la tête',1,' %',1],['acs','ACS',0,'',0],['adr','ADR',0,'',0]],'Moyennes des parties de chaque fenêtre, pas un total.')}
+  ${evoTable('Rocket League',w.rl.evo,[['wr','Victoires',0,' %',1],['goals','Buts / replay',2,'',0],['saves','Arrêts / replay',2,'',0],['shots','Tirs / replay',2,'',0],['demos','Démolitions / replay',2,'',0]],'')}
+  ${evoTable('COD Mobile',w.cod.evo,[['wr','Victoires',0,' %',1],['kd','K/D',2,'',0],['kills','Éliminations / partie',1,'',0]],'')}
+  ${valList.length>=2?`<h2>Courbe Valorant</h2><p class="mut" style="font-size:.8rem">Parties classées de 2026. Moyenne glissante de 10 parties.</p><div class="seg" id="seg-wval">${[['wr','Victoires'],['kda','KDA'],['hs','Tirs à la tête'],['acs','ACS']].map(([k,l],i)=>`<button type="button" data-k="${k}" class="${i?'':'on'}" aria-pressed="${i?'false':'true'}">${l}</button>`).join('')}</div><div class="glass chart"><canvas id="wval"></canvas></div>`:''}
+  ${rlList.length>=2?`<h2>Courbe Rocket League</h2><p class="mut" style="font-size:.8rem">Replays de 2026. Moyenne glissante de 10 replays.</p><div class="seg" id="seg-wrl">${[['goals','Buts'],['saves','Arrêts'],['shots','Tirs'],['demos','Démolitions'],['wr','Victoires']].map(([k,l],i)=>`<button type="button" data-k="${k}" class="${i?'':'on'}" aria-pressed="${i?'false':'true'}">${l}</button>`).join('')}</div><div class="glass chart"><canvas id="wrl"></canvas></div>`:''}
+  <h2>Profil et badges</h2><div class="glass wrap-style"><p class="wrap-kicker">Style de l’année</p><b>${esc(w.style.title)}</b><p>${esc(w.style.text)}</p></div>
+  <div class="badges">${w.badges.map(b=>`<div class="glass bdg ${b.ok?'':'lock'}"><div class="e">${b.e}</div><b>${esc(b.n)}</b><small class="mut">${esc(b.d)}</small>${b.ok?'<small class="up">Débloqué</small>':bar(b.p)}</div>`).join('')}</div>
+  <p class="mut" style="font-size:.78rem">${fnum(w.badges.filter(b=>b.ok).length)} badge${w.badges.filter(b=>b.ok).length>1?'s':''} débloqué${w.badges.filter(b=>b.ok).length>1?'s':''} sur ${fnum(w.badges.length)}, à partir des chiffres de 2026. Aucun pseudo d’un autre joueur n’est affiché.</p>
+  <a class="btn" id="wcmp" href="#/comparer">Comparer deux sessions</a>`;
+  animBars();
+  const hr=$('#heatread');if(hr){$$('#heats button').forEach(b=>b.onclick=()=>{$$('#heats button').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');
+    const n=+b.dataset.n;hr.textContent=n?`${dayFr(b.dataset.d)} · ${n} partie${n>1?'s':''} · Valorant ${b.dataset.v}, Rocket League ${b.dataset.r}, COD ${b.dataset.c}`:`${dayFr(b.dataset.d)} · aucune partie suivie`})}
+  const cmp=$('#wcmp');if(cmp)cmp.addEventListener('click',()=>sessionStorage.setItem('cmpK','D'));
+  if(w.overview.matches){const short=['jan','fév','mar','avr','mai','jun','jul','aoû','sep','oct','nov','déc'];
+    chart($('#wmo'),{type:'bar',data:{labels:short,datasets:[{label:'Valorant',data:w.months.map(m=>m.val),backgroundColor:'#ff4655cc',borderRadius:4},{label:'Rocket League',data:w.months.map(m=>m.rl),backgroundColor:'#3b82f6cc',borderRadius:4},{label:'COD Mobile',data:w.months.map(m=>m.cod),backgroundColor:'#f59e0bcc',borderRadius:4}].filter(d=>d.data.some(v=>v>0))},options:{scales:{x:{stacked:true,ticks:{maxTicksLimit:12,maxRotation:0,font:{size:10}}},y:{stacked:true,beginAtZero:true}},plugins:{title:{display:true,text:'Parties suivies par mois'}}}})}
+  if(w.weeks.length>1)chart($('#wwk'),{type:'line',data:{labels:w.weeks.map(x=>fshort(x.from)),datasets:[lineDS('Parties',w.weeks.map(x=>x.n),COL.cy)]},options:{plugins:{legend:{display:false},title:{display:true,text:'Parties par semaine'}}}});
+  const specsV={wr:{l:'Victoires (100 = victoire)',fn:winMatch},kda:{l:'KDA',fn:kdaMatch},hs:{l:'Tirs à la tête %',fn:hsMatch},acs:{l:'ACS',fn:acsMatch}};
+  const specsR={goals:{l:'Buts',fn:r=>num(r.goals)},saves:{l:'Arrêts',fn:r=>num(r.saves)},shots:{l:'Tirs',fn:r=>num(r.shots)},demos:{l:'Démolitions',fn:r=>num(r.m&&r.m.demos)},wr:{l:'Victoires (100 = victoire)',fn:winMatch}};
+  const bindT=(id,list,specs)=>{const el=$('#'+id);if(!el)return;const draw=k=>{if(!specs[k])k=Object.keys(specs)[0];$$('#seg-'+id+' button').forEach(b=>{const on=b.dataset.k==k;b.classList.toggle('on',on);b.setAttribute('aria-pressed',String(on))});if(window.Chart)Chart.getChart(el)?.destroy();
+    const ser=trendOf(list,specs[k].fn,10);chart(el,{type:'line',data:{labels:ser.map(p=>fshort(p.date)),datasets:[lineDS(specs[k].l,ser.map(p=>p.v),COL.vi,{fill:false,showLine:false,pointRadius:2}),lineDS('Moyenne glissante (10)',ser.map(p=>p.roll),COL.cy)]},options:{plugins:{title:{display:true,text:specs[k].l}}}})};
+    $$('#seg-'+id+' button').forEach(b=>b.onclick=()=>draw(b.dataset.k));draw(Object.keys(specs)[0])};
+  bindT('wval',valList,specsV);bindT('wrl',rlList,specsR);
+}
+/* fin bilan 2026 */
+
 /* ========== routeur ========== */
-const TITLES={bilan:'Bilan hebdo','':'GameTrack',setup:'Mon setup',steam:'Bibliothèque',compet:'Compétitif',valorant:'Valorant',rl:'Rocket League',cod:'COD Mobile',profil:'Profil',objectifs:'Objectifs',activite:'Activité',comparer:'Comparer'};
+const TITLES={bilan:'Bilan hebdo','':'GameTrack',setup:'Mon setup',steam:'Bibliothèque',compet:'Compétitif',valorant:'Valorant',rl:'Rocket League',cod:'COD Mobile',profil:'Profil',objectifs:'Objectifs',activite:'Activité',comparer:'Comparer',wrapped:'Bilan 2026'};
 let lbBack=null;
 function lb(u){const b=$('#lb');lbBack=document.activeElement;$('#lb img').src=u;b.style.display='flex';b.focus({preventScroll:true})}
 /* Captures cliquables (jeu Steam, partie COD, carte COD) : agrandissement au toucher, à la souris ET au clavier (Entrée / Espace). */
@@ -1415,11 +1536,11 @@ function render(){
   const p=location.hash.replace(/^#\/?/,'').split('/').filter(Boolean),r=p[0]||'';
   const top=['','steam','compet','setup','objectifs','profil'].includes(r)&&!p[1];
   document.body.classList.toggle('sub',!top);document.body.classList.toggle('cod-amb',r=='cod');setTheme(r=='rl'?'rl':r=='cod'?'cod':r=='valorant'?valAgent():'');document.body.dataset.skin=r=='steam'?'px':'';
-  $$('#tabs a').forEach(a=>a.classList.toggle('on',a.dataset.r==r||(a.dataset.r=='compet'&&['valorant','rl','cod'].includes(r))||(a.dataset.r=='profil'&&r=='activite')));
+  $$('#tabs a').forEach(a=>a.classList.toggle('on',a.dataset.r==r||(a.dataset.r=='compet'&&['valorant','rl','cod'].includes(r))||(a.dataset.r=='profil'&&r=='activite')||(a.dataset.r==''&&r=='wrapped')));
   $('#ttl').textContent=r=='setup'&&p[1]?(p[1]=='reglages'?'Réglages':'Conseils'):r=='valorant'&&p[1]?'Partie Valorant':r=='rl'&&p[1]=='rang'?'Mes rangs RL':r=='rl'&&p[1]?'Analyse du replay':r=='cod'&&p[1]=='modes'?'Stats par mode':r=='cod'&&p[1]=='ajouter'?'Ajouter une partie':r=='cod'&&p[1]=='rang'?'Changement de rang':r=='cod'&&p[1]=='profil'?'Carte de joueur':r=='cod'&&p[1]?'Partie COD':r=='steam'&&p[1]?(D.games.find(g=>g.appid==p[1])?.name||'Jeu'):(TITLES[r]??'GameTrack');
   const need=[...(NEED[r]||[]),...(r=='rl'&&p[1]&&p[1]!='rang'?['bca']:[])].filter(k=>!FULL.has(k)&&!FAILED.has(k));
   if(need.length){const h0=location.hash;app.innerHTML='<div class="glass wait"><div class="ico">⚡</div>Chargement…</div>';fetchKeys(need).then(()=>{need.forEach(k=>{if(!FULL.has(k))FAILED.add(k)});build();if(location.hash==h0)render()});return}
-  try{({bilan, '':home,steam:()=>p[1]?steamGame(+p[1]):library(),compet,valorant:()=>D.vh?(p[1]?valMatch(p[1]):valPage()):tracker('valorant'),rl:()=>p[1]=='rang'&&D.rlm?rlRankForm():p[1]&&D.bc?rlReplay(p[1]):D.rlm&&!D.rOk.length?rlManual():tracker('rl'),setup:()=>p[1]=='conseils'?advice():p[1]=='reglages'?reglages():setupPage(),cod:()=>p[1]=='profil'?codCardForm():p[1]=='rang'?codRankForm():p[1]=='ajouter'?codAdd():p[1]=='modes'?codModes():p[1]!=null?codMatch(decodeURIComponent(p[1])):cod(),profil,objectifs,activite,comparer:()=>comparer(p[1],p[2])}[r]||home)()}
+  try{({bilan, '':home,steam:()=>p[1]?steamGame(+p[1]):library(),compet,valorant:()=>D.vh?(p[1]?valMatch(p[1]):valPage()):tracker('valorant'),rl:()=>p[1]=='rang'&&D.rlm?rlRankForm():p[1]&&D.bc?rlReplay(p[1]):D.rlm&&!D.rOk.length?rlManual():tracker('rl'),setup:()=>p[1]=='conseils'?advice():p[1]=='reglages'?reglages():setupPage(),cod:()=>p[1]=='profil'?codCardForm():p[1]=='rang'?codRankForm():p[1]=='ajouter'?codAdd():p[1]=='modes'?codModes():p[1]!=null?codMatch(decodeURIComponent(p[1])):cod(),profil,objectifs,activite,comparer:()=>comparer(p[1],p[2]),wrapped}[r]||home)()}
   catch(e){console.error(e);app.innerHTML=`<div class="glass wait"><div class="ico">⚠️</div><h3>Erreur d'affichage</h3><p class="mut">${esc(e.message)}</p><a class="btn" href="#/">Accueil</a></div>`}
   window.scrollTo({top:0});
   // après un changement de page, le focus ne reste pas sur un élément disparu : il revient sur le titre (lecteurs d'écran, clavier)
