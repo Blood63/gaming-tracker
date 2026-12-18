@@ -127,7 +127,9 @@ const addDays=(t,n)=>{const[y,m,d]=parisYMD(t+12*36e5),u=new Date(Date.UTC(y,m-1
 const addMonths=(t,n)=>{const[y,m]=parisYMD(t+12*36e5),u=new Date(Date.UTC(y,m-1+n,1));return parisMidnight(u.getUTCFullYear(),u.getUTCMonth()+1,1)};
 /* clé lisible d'une période : 'S2026-10-19' (semaine) ou 'M2026-10' (mois) */
 function periodOf(kind,t){const s=kind=='M'?monthStart(t):weekStart(t),e=kind=='M'?addMonths(s,1):addDays(s,7),[y,m,d]=parisYMD(s+12*36e5);return{kind,from:s,to:e,key:kind=='M'?`M${y}-${pad2(m)}`:`S${y}-${pad2(m)}-${pad2(d)}`}}
-function periodFromKey(key){const r=/^([SM])(\d{4})-(\d{2})(?:-(\d{2}))?$/.exec(key||'');if(!r)return null;return periodOf(r[1],parisMidnight(+r[2],+r[3],+(r[4]||1))+12*36e5)}
+function periodFromKey(key){const r=/^([SMD])(\d{4})-(\d{2})(?:-(\d{2}))?$/.exec(key||'');if(!r)return null;
+  if(r[1]=='D'){if(!r[4])return null;const from=parisMidnight(+r[2],+r[3],+r[4]);return{kind:'D',from,to:addDays(from,1),key:`D${r[2]}-${r[3]}-${r[4]}`}}
+  return periodOf(r[1],parisMidnight(+r[2],+r[3],+(r[4]||1))+12*36e5)}
 /* liste des périodes (plus récente d'abord) de la première donnée jusqu'à now */
 function periodList(kind,first,now,max=60){if(first==null||isNaN(first))return[];const out=[];let p=periodOf(kind,now);while(out.length<max&&p.to>first){out.push(p);p=periodOf(kind,p.from-1)}return out}
 const tOf=x=>{const t=Date.parse(x&&(x.date||x.fetched_at));return isNaN(t)?null:t};
@@ -398,3 +400,200 @@ function snapOverdue(kind,fetchedMs,nowMs){
   if(prev!=null&&fetchedMs<prev)return{slot:prev,late:nowMs-prev};     // le créneau précédent n'a jamais été relevé
   if(nowMs>=cur+SNAP_GRACE[kind])return{slot:cur,late:nowMs-cur};
   return null}
+
+/* ========== Bilan annuel (Wrapped) + sessions + courbes glissantes ==========
+   Fonctions pures. Elles ne lisent que des dates, des modes, des cartes, des agents, des playlists et des chiffres.
+   Aucun pseudo, identifiant, e-mail ou lieu n'est recopié dans le résultat. */
+const MON_FR=['janvier','février','mars','avril','mai','juin','juillet','août','septembre','octobre','novembre','décembre'];
+const DOW_FR=['lundi','mardi','mercredi','jeudi','vendredi','samedi','dimanche'];
+function yearWindow(y){y=+y||2026;return{year:y,from:parisMidnight(y,1,1),to:parisMidnight(y+1,1,1)}}
+const inWin=(t,w)=>t!=null&&!isNaN(t)&&t>=w.from&&t<w.to;
+function hourParis(t){if(t==null||isNaN(+t))return null;if(!PFMT)return new Date(t).getUTCHours();
+  const p={};PFMT.formatToParts(new Date(t)).forEach(x=>{p[x.type]=x.value});const h=+p.hour;return isNaN(h)?null:h%24}
+function dowOfKey(day){const[y,m,d]=String(day).split('-').map(Number);if(!y||!m||!d)return 0;return(new Date(Date.UTC(y,m-1,d)).getUTCDay()+6)%7}
+function dayKeyOf(t){const d=valDay(typeof t=='number'?t:t);return d?`D${d}`:null}
+function modeNum(vals){const c={};let total=0;vals.forEach(v=>{if(v==null||isNaN(+v))return;total++;c[v]=(c[v]||0)+1});
+  let best=null;for(const k in c){const n=c[k],id=+k;if(!best||n>best.n||(n==best.n&&id<best.id))best={id,n}}return best?{id:best.id,n:best.n,total}:null}
+function sumNum(a,f){let s=0,n=0;(a||[]).forEach(x=>{const v=num(f(x));if(v==null)return;s+=v;n++});return{sum:n?s:null,n,avg:n?s/n:null}}
+function sumKnown(vals){const v=(vals||[]).filter(x=>num(x)!=null);return v.length?v.reduce((s,x)=>s+x,0):null}
+function kdaMatch(m){const k=num(m&&m.kills),d=num(m&&m.deaths);if(k==null||d==null)return null;return(k+(num(m.assists)||0))/Math.max(1,d)}
+function hsMatch(m){const h=num(m&&m.head)||0,b=num(m&&m.body)||0,l=num(m&&m.leg)||0,sh=h+b+l;return sh?100*(num(m.head)||0)/sh:null}
+function acsMatch(m){const r=num(m&&m.rounds);if(!r)return null;const s=num(m.score);return s==null?null:s/r}
+function winMatch(m){if(!m||!m.result)return null;return m.result=='win'?100:0}
+/* Une session = une suite de parties du même jeu séparées de 3 h au plus. */
+function sessionCount(list){const t=byT(list).map(tOf).filter(x=>x!=null);if(!t.length)return 0;let n=1;for(let i=1;i<t.length;i++)if(t[i]-t[i-1]>3*36e5)n++;return n}
+function longestStreak(days){const u=[...new Set(days)].filter(Boolean).sort();if(!u.length)return{best:0,from:null,to:null,cur:0,curFrom:null,curTo:null,days:0};
+  let best=1,bF=u[0],bT=u[0],cur=1,cF=u[0];
+  for(let i=1;i<u.length;i++){if(u[i]===valAddDays(u[i-1],1)){cur++;if(cur>best){best=cur;bF=cF;bT=u[i]}}else{cur=1;cF=u[i]}}
+  return{best,from:bF,to:bT,cur,curFrom:cF,curTo:u.at(-1),days:u.length}}
+function trendOf(list,fn,win=10){win=Math.max(1,win|0);const rows=byT(list).map(x=>{let v=null;try{v=fn(x)}catch(e){v=null}return{date:x.date||x.fetched_at||null,v:num(v)}});
+  const roll=rllRoll(rows.map(r=>r.v),win);return rows.map((r,i)=>({date:r.date,v:r.v,roll:num(roll[i])}))}
+function earlyLate(list,pack,min){const a=byT(list);if(a.length<min)return{ok:false,n:a.length,min,k:0,early:null,late:null,from:null,to:null};
+  const k=Math.min(30,Math.max(5,Math.floor(a.length/5)));if(a.length<k*2)return{ok:false,n:a.length,min,k,early:null,late:null,from:null,to:null};
+  return{ok:true,k,n:a.length,early:pack(a.slice(0,k)),late:pack(a.slice(-k)),from:a[0].date||a[0].fetched_at||null,to:a.at(-1).date||a.at(-1).fetched_at||null}}
+function tierIdOf(v){if(v==null||v==='')return null;if(typeof v=='number'&&isFinite(v))return v>=3&&v<=27?v:null;const s=String(v).trim();
+  const hit=VAL_T.find(t=>t.n.toLowerCase()==s.toLowerCase());return hit?hit.id:null}
+function tierName(id){const t=VAL_T.find(x=>x.id==id);return t?t.n:null}
+/* Ne retient que les tableaux utiles. Les champs identifiants du fichier d'origine sont ignorés. */
+function normWrap(src){src=src&&typeof src=='object'?src:{};const vh=src.vh&&typeof src.vh=='object'?src.vh:{};
+  return{val:Array.isArray(src.valMatches)?src.valMatches:Array.isArray(vh.matches)?vh.matches:[],
+    hist:Array.isArray(src.valHistory)?src.valHistory:Array.isArray(vh.mmr_history)?vh.mmr_history:[],
+    cod:Array.isArray(src.cod)?src.cod:[],codRanks:src.codRanks&&typeof src.codRanks=='object'?src.codRanks:{MP:[],BR:[]},
+    rl:Array.isArray(src.rl)?src.rl:[],rlRanks:Array.isArray(src.rlRanks)?src.rlRanks:[],rlPlaylists:Array.isArray(src.rlPlaylists)?src.rlPlaylists:[],
+    steamH:Array.isArray(src.steamH)?src.steamH:[],ach:src.ach&&typeof src.ach=='object'?src.ach:null}}
+function yearList(list,w,pred){return byT(list).filter(x=>inWin(tOf(x),w)&&(!pred||pred(x)))}
+function rlPack(a){a=a||[];const res=a.filter(x=>x.result),g=sumNum(a,x=>x.goals),sv=sumNum(a,x=>x.saves),sh=sumNum(a,x=>x.shots),dm=sumNum(a,x=>x.m&&x.m.demos),as=sumNum(a,x=>x.assists);
+  return{n:a.length,wr:res.length?100*res.filter(x=>x.result=='win').length/res.length:null,goals:g.avg,saves:sv.avg,shots:sh.avg,demos:dm.avg,assists:as.avg,
+    goalsT:g.sum,savesT:sv.sum,shotsT:sh.sum,demosT:dm.sum,assistsT:as.sum,mvp:a.filter(x=>x.mvp).length,
+    shotPct:sh.sum&&g.sum!=null?100*g.sum/sh.sum:null}}
+function spanOf(list){const t=list.map(tOf).filter(x=>x!=null);if(!t.length)return{from:null,to:null};const a=Math.min(...t),b=Math.max(...t);return{from:valDay(a),to:valDay(b)}}
+function steamYear(snaps,w){const S=byT(snaps).filter(s=>inWin(tOf(s),w)&&(s.games||[]).length);
+  if(!S.length)return{hours:null,from:null,to:null,snaps:0,single:false,level0:null,level1:null,games:[],achDelta:0};
+  const meta={};
+  for(const s of S)for(const g of s.games||[]){if(g==null||g.appid==null)continue;const id=String(g.appid);
+    const min=g.playtime_forever!=null?num(g.playtime_forever):num(g.hours)!=null?Math.round(g.hours*60):null;if(min==null)continue;
+    const title=typeof g.name=='string'?g.name:'';const ach=num(g.ach_unlocked)||0;
+    if(!meta[id])meta[id]={title,first:min,last:min,ach0:ach,ach1:ach};else{meta[id].last=min;meta[id].ach1=ach;if(title)meta[id].title=title}}
+  const games=Object.values(meta).map(g=>({title:g.title,hours:Math.max(0,g.last-g.first)/60,ach:Math.max(0,(g.ach1||0)-(g.ach0||0))})).filter(g=>g.hours>0||g.ach>0).sort((a,b)=>b.hours-a.hours);
+  const hours=games.reduce((s,g)=>s+g.hours,0);
+  return{hours,from:valDay(tOf(S[0])),to:valDay(tOf(S.at(-1))),snaps:S.length,single:S.length<2,level0:num(S[0].level),level1:num(S.at(-1).level),games,achDelta:games.reduce((s,g)=>s+g.ach,0)}}
+function achYear(ach,w){const games=ach&&ach.games||{};const by={};let n=0;
+  for(const id in games){const G=games[id]||{},title=typeof G.name=='string'?G.name:'';
+    for(const a of G.list||[]){const t=num(a&&a.t);if(t==null||!a.u)continue;const ms=t<1e12?t*1000:t;if(!inWin(ms,w))continue;n++;if(!title)continue;(by[title]??={title,n:0}).n++}}
+  return{n,games:Object.values(by).sort((a,b)=>b.n-a.n)}}
+function valPeak(comp,hist,w){let peak=null,start=null,end=null;
+  comp.forEach(m=>{const a=tierIdOf(m.tier_id),b=tierIdOf(m.tier_after);if(start==null&&a!=null)start=a;[a,b].forEach(id=>{if(id!=null&&(peak==null||id>peak))peak=id});if(b!=null)end=b;else if(a!=null)end=a});
+  let elo=null;yearList(hist,w).forEach(h=>{const v=num(h.elo);if(v==null)return;if(!elo||v>elo.v)elo={v,date:h.date||null,tier:typeof h.tier=='string'?h.tier:null}});
+  return{start,end,startName:tierName(start),endName:tierName(end),delta:start!=null&&end!=null?end-start:null,peak,peakName:tierName(peak),elo}}
+function bestOf(list,fn,ok){let b=null;(list||[]).forEach(x=>{if(ok&&!ok(x))return;const v=num(fn(x));if(v==null)return;if(!b||v>b.v)b={v,date:x.date||null,map:typeof x.map=='string'?x.map:null,agent:typeof x.agent=='string'?x.agent:null,mode:typeof x.mode=='string'?x.mode:(typeof x.playlist=='string'?x.playlist:null),id:x.id!=null?String(x.id):null}});return b}
+function rlRankSpan(log,playlists,w){const rows={};
+  byT(log).forEach(x=>{const t=tOf(x);if(!inWin(t,w)||!x.playlist)return;const id=String(x.playlist),o=rows[id]??={id,first:null,last:null};
+    const pt={date:x.date||null,tier:num(x.tier),div:num(x.div),mmr:num(x.mmr)};if(!o.first)o.first=pt;o.last=pt;rows[id]=o});
+  (playlists||[]).forEach(p=>{const t=Date.parse(p&&p.rank_at||'');if(!inWin(t,w)||!p.id)return;const id=String(p.id),o=rows[id]??={id,first:null,last:null};
+    if(!o.last)o.last={date:p.rank_at,tier:num(p.tier),div:num(p.div),mmr:num(p.mmr)};rows[id]=o});
+  return Object.values(rows)}
+function codRankSpan(ranks,w){const out={};for(const mode of ['MP','BR']){const L=byT(ranks&&ranks[mode]).filter(x=>inWin(tOf(x),w)&&x.tier);
+  if(!L.length)continue;const pt=x=>({date:x.date||null,tier:typeof x.tier=='string'?x.tier:null,sub:x.sub||null,label:typeof x.label=='string'?x.label:null,points:num(x.points)});
+  out[mode]={first:pt(L[0]),last:pt(L.at(-1))}}return out}
+function heatYear(ev,w){const map={};ev.forEach(e=>{const day=valDay(e.t);if(!day)return;const o=map[day]??={n:0,val:0,rl:0,cod:0};o.n++;if(o[e.g]!=null)o[e.g]++;map[day]=o});
+  let d=`${w.year}-01-01`,end=`${w.year+1}-01-01`,max=0;const cells=[];
+  while(d<end){const o=map[d]||{n:0,val:0,rl:0,cod:0};if(o.n>max)max=o.n;cells.push({d,n:o.n,val:o.val,rl:o.rl,cod:o.cod,dow:dowOfKey(d)});d=valAddDays(d,1)}
+  return{max,cells}}
+function weekBars(ev){if(!ev.length)return[];const t0=Math.min(...ev.map(e=>e.t)),t1=Math.max(...ev.map(e=>e.t));
+  const out=[];let p=periodOf('S',t0),last=periodOf('S',t1);
+  while(p.from<=last.from&&out.length<54){const items=ev.filter(e=>e.t>=p.from&&e.t<p.to);
+    out.push({key:p.key,from:p.from,n:items.length,val:items.filter(e=>e.g=='val').length,rl:items.filter(e=>e.g=='rl').length,cod:items.filter(e=>e.g=='cod').length});
+    const n=periodOf('S',p.to);if(n.from<=p.from)break;p=n}
+  return out}
+function wrapBadge(id,e,n,d,cur,target,ok){const c=num(cur)||0,t=num(target);const p=t?Math.max(0,Math.min(100,100*c/t)):(ok?100:0);return{id,e,n,d,ok:!!ok,p:num(p)||0}}
+function wrapBadges(o){const ev=o._ev||0,night=o._night||0,streak=Math.max(o.val.streak.best||0,o.rl.streak.best||0,o.cod.streak.best||0);
+  const hours=o.overview.hours.total,days=o.overview.days,mvp=(o.val.mvp||0)+(o.rl.mvp||0)+(o.cod.mvp||0);
+  const B=[wrapBadge('centurion','💯','Centurion','100 parties suivies dans l’année',o.overview.matches,100,o.overview.matches>=100),
+    wrapBadge('marathon','⏱️','Marathon','40 h de jeu dont la durée est enregistrée',hours,40,hours!=null&&hours>=40),
+    wrapBadge('regulier','📅','Régulier','7 jours actifs d’affilée',o.overview.streak.best,7,o.overview.streak.best>=7),
+    wrapBadge('fidele','🎮','Fidèle','30 jours actifs dans l’année',days,30,days>=30),
+    wrapBadge('serie','🔥','Série de feu','5 victoires d’affilée',streak,5,streak>=5),
+    wrapBadge('tete','🎯','Tête chercheuse','Au moins 20 % de tirs à la tête sur 30 parties classées',o.val.comp>=30?o.val.hs:0,20,o.val.comp>=30&&o.val.hs!=null&&o.val.hs>=20),
+    wrapBadge('buteur','⚽','Buteur','80 buts sur les replays',o.rl.goalsT,80,o.rl.goalsT!=null&&o.rl.goalsT>=80),
+    wrapBadge('mur','🧤','Mur','60 arrêts sur les replays',o.rl.savesT,60,o.rl.savesT!=null&&o.rl.savesT>=60),
+    wrapBadge('demo','💥','Démolisseur','80 démolitions sur les replays',o.rl.demosT,80,o.rl.demosT!=null&&o.rl.demosT>=80),
+    wrapBadge('etoile','🏅','Étoile','8 MVP dans l’année',mvp,8,mvp>=8),
+    wrapBadge('ascension','📈','Ascension','3 paliers de rang Valorant gagnés',o.val.rank.delta!=null&&o.val.rank.delta>0?o.val.rank.delta:0,3,o.val.rank.delta!=null&&o.val.rank.delta>=3),
+    wrapBadge('collectionneur','🏆','Collectionneur','10 succès Steam datés dans l’année',o.steam.achN,10,o.steam.achN>=10),
+    wrapBadge('trois','🕹️','Trois fronts','Au moins une partie suivie sur Valorant, Rocket League et COD', (o.val.n?1:0)+(o.rl.n?1:0)+(o.cod.n?1:0),3,o.val.n>0&&o.rl.n>0&&o.cod.n>0)];
+  if(ev>=20)B.push(wrapBadge('nocturne','🌙','Nocturne','Au moins 30 % des parties entre 21 h et 6 h',night,ev*0.3,night/ev>=0.3));
+  return B}
+function wrapStyle(o){const parts=[{id:'val',n:o.val.n},{id:'rl',n:o.rl.n},{id:'cod',n:o.cod.n}].sort((a,b)=>b.n-a.n),top=parts[0],y=o.year;
+  if(!top||top.n<5){if(parts.filter(p=>p.n>0).length>=2)return{id:'curieux',title:'Curieux',text:'Tu as touché à plusieurs jeux, mais pas encore assez de parties sur un seul pour dégager un style.'};
+    return{id:'attente',title:'Saison en attente',text:`Pas encore assez de parties suivies en ${y} pour décrire un style de jeu.`}}
+  if(top.id=='val'){if(o.val.hs!=null&&o.val.hs>=22)return{id:'precision',title:'Tireur précis',text:`Sur tes parties classées, ${fnum(o.val.hs,0)} % de tes tirs touchent la tête.`};
+    if(o.val.kd!=null&&o.val.kd>=1.1)return{id:'duelliste',title:'Duelliste',text:`Ton K/D classé est de ${fnum(o.val.kd,2)} sur l’année suivie.`};
+    return{id:'tactique',title:'Joueur tactique',text:'Tu joues surtout en classé : la constance compte plus qu’un seul chiffre.'}}
+  if(top.id=='rl'){const g=o.rl.goalsT,sv=o.rl.savesT;
+    if(g!=null&&sv!=null&&g>sv*1.25)return{id:'buteur',title:'Buteur',text:`${fnum(g,0)} buts pour ${fnum(sv,0)} arrêts sur tes replays suivis.`};
+    if(g!=null&&sv!=null&&sv>g)return{id:'gardien',title:'Gardien',text:`${fnum(sv,0)} arrêts pour ${fnum(g,0)} buts sur tes replays suivis.`};
+    return{id:'polyvalent',title:'Polyvalent',text:'Buts, passes et arrêts se répartissent sur tes replays suivis.'}}
+  if(o.cod.n<8)return{id:'cod-apercu',title:'Aperçu COD',text:`${o.cod.n} partie${o.cod.n>1?'s':''} saisie${o.cod.n>1?'s':''} : trop peu pour un style. Les chiffres restent ceux de cet échantillon.`};
+  if(o.cod.kd!=null&&o.cod.kd>=1.2)return{id:'agressif',title:'Agressif',text:`K/D ${fnum(o.cod.kd,2)} sur les parties COD saisies.`};
+  return{id:'cod',title:'COD en construction',text:'Les parties saisies commencent à dessiner ton rythme sur COD Mobile.'}}
+function wrap2026(src,year=2026){
+  const S=normWrap(src),w=yearWindow(year);
+  const valAll=yearList(S.val,w),comp=valAll.filter(m=>m.mode=='Competitive'),rl=yearList(S.rl,w,r=>r&&!r.bots),cod=yearList(S.cod,w),hist=yearList(S.hist,w);
+  const ev=[];valAll.forEach(x=>{const t=tOf(x);if(t!=null)ev.push({t,g:'val'})});rl.forEach(x=>{const t=tOf(x);if(t!=null)ev.push({t,g:'rl'})});cod.forEach(x=>{const t=tOf(x);if(t!=null)ev.push({t,g:'cod'})});
+  const days=[...new Set(ev.map(e=>valDay(e.t)).filter(Boolean))].sort(),streak=longestStreak(days);
+  const hoursVal=sumNum(valAll,m=>{const s=num(m.length_s);return s!=null&&s>0&&s<=4*3600?s:null}),hoursRl=sumNum(rl,r=>{const s=num(r.duration);return s!=null&&s>0&&s<=2*3600?s:null});
+  const steam=steamYear(S.steamH,w),ach=achYear(S.ach,w);
+  const hVal=hoursVal.sum!=null?hoursVal.sum/3600:null,hRl=hoursRl.sum!=null?hoursRl.sum/3600:null,hSteam=steam.hours;
+  const gVal=comp.length?vAgg(comp):vAgg([]),rp=rlPack(rl),cp={n:cod.length,wr:wr(cod),kd:kdOf(cod),kills:sumNum(cod,m=>m.kills).sum,mvp:cod.filter(m=>m.mvp).length};
+  const modes={};cod.forEach(m=>{const k=typeof m.mode=='string'&&m.mode?m.mode:'Non renseigné';(modes[k]??={mode:k,m:[]}).m.push(m)});
+  const codModes=Object.values(modes).map(x=>({mode:x.mode,n:x.m.length,wr:wr(x.m),kd:kdOf(x.m)})).sort((a,b)=>b.n-a.n);
+  const rank=valPeak(comp,hist,w),vs=streaks(comp,m=>m.result=='win',m=>!!m.result),rs=streaks(rl,x=>x.result=='win',x=>!!x.result),cs=streaks(cod.filter(m=>(m.type||'MP')=='MP'),isWin,m=>!!m.result||(m.type=='BR'&&m.placement!=null));
+  const agents={};comp.forEach(m=>{const a=typeof m.agent=='string'&&m.agent?m.agent:'?';(agents[a]??={agent:a,m:[]}).m.push(m)});
+  const ag=Object.values(agents).sort((a,b)=>b.m.length-a.m.length)[0],agS=ag?vAgg(ag.m):null;
+  const favH=ev.length>=8?modeNum(ev.map(e=>hourParis(e.t))):null,favD=ev.length>=8?modeNum(ev.map(e=>dowOfKey(valDay(e.t)))):null;
+  const months=[];for(let m=1;m<=12;m++){const slice=ev.filter(e=>+(valDay(e.t)||'').slice(5,7)==m);
+    months.push({m,label:MON_FR[m-1],n:slice.length,val:slice.filter(e=>e.g=='val').length,rl:slice.filter(e=>e.g=='rl').length,cod:slice.filter(e=>e.g=='cod').length})}
+  const busiest=months.reduce((b,m)=>m.n>0&&(!b||m.n>b.n)?m:b,null);
+  const span=spanOf([...valAll,...rl,...cod]);
+  const matches=valAll.length+rl.length+cod.length;
+  const byGame=[['val',valAll.length],['rl',rl.length],['cod',cod.length]].map(([id,n])=>({id,n,share:matches?100*n/matches:null}));
+  const sessions=sessionCount(valAll)+sessionCount(rl)+sessionCount(cod);
+  const achN=ach.n?ach.n:steam.achDelta,achSrc=ach.n?'dates':steam.achDelta?'releves':null;
+  const o={year:w.year,from:w.from,to:w.to,
+    coverage:{partial:!span.from||span.from>`${w.year}-01-01`||span.to<`${w.year}-12-31`,from:span.from,to:span.to,
+      val:{n:valAll.length,comp:comp.length,from:spanOf(valAll).from,to:spanOf(valAll).to},
+      rl:{n:rl.length,from:spanOf(rl).from,to:spanOf(rl).to},
+      cod:{n:cod.length,from:spanOf(cod).from,to:spanOf(cod).to},
+      steam:{snaps:steam.snaps,from:steam.from,to:steam.to,single:steam.single}},
+    overview:{matches,sessions,days:days.length,hours:{val:hVal,rl:hRl,steam:hSteam,total:sumKnown([hVal,hRl,hSteam]),valN:hoursVal.n,valMiss:valAll.length-hoursVal.n,rlN:hoursRl.n},
+      streak,busiest:busiest?{m:busiest.m,label:busiest.label,n:busiest.n}:null,
+      favDow:favD?{dow:favD.id,label:DOW_FR[favD.id]||null,n:favD.n,total:favD.total}:null,
+      favHour:favH?{hour:favH.id,n:favH.n,total:favH.total}:null,byGame},
+    val:{n:valAll.length,comp:comp.length,wr:gVal.wr,kd:gVal.kd,kda:gVal.kda,hs:gVal.hs,acs:gVal.acs,adr:gVal.adr,mvp:comp.filter(m=>m.mvp).length,
+      streak:{best:vs.best,cur:vs.cur,at:vs.bestAt||null},rank,agent:ag&&agS?{agent:ag.agent,n:ag.m.length,wr:agS.wr,kd:agS.kd,hs:agS.hs,acs:agS.acs}:null,
+      best:{acs:bestOf(comp,acsMatch,m=>num(m.rounds)>=13),hs:bestOf(comp,hsMatch,m=>{const sh=(num(m.head)||0)+(num(m.body)||0)+(num(m.leg)||0);return sh>=20}),kills:bestOf(comp,m=>m.kills)},
+      evo:earlyLate(comp,a=>vAgg(a),10)},
+    rl:{...rp,streak:{best:rs.best,cur:rs.cur,at:rs.bestAt||null},
+      best:{goals:bestOf(rl,r=>r.goals),saves:bestOf(rl,r=>r.saves),demos:bestOf(rl,r=>r.m&&r.m.demos)},
+      evo:earlyLate(rl,rlPack,10),ranks:rlRankSpan(S.rlRanks,S.rlPlaylists,w)},
+    cod:{...cp,streak:{best:cs.best,cur:cs.cur,at:cs.bestAt||null},modes:codModes,best:{kills:bestOf(cod,m=>m.kills)},
+      evo:earlyLate(cod,a=>({n:a.length,wr:wr(a),kd:kdOf(a),kills:avg(a,'kills')}),6),ranks:codRankSpan(S.codRanks,w)},
+    steam:{hours:steam.hours,from:steam.from,to:steam.to,snaps:steam.snaps,single:steam.single,level0:steam.level0,level1:steam.level1,
+      play:steam.games,achGames:ach.games,achN,achSrc},
+    months,weeks:weekBars(ev),heat:heatYear(ev,w)};
+  o._ev=ev.length;o._night=ev.filter(e=>{const h=hourParis(e.t);return h!=null&&(h>=21||h<6)}).length;
+  o.badges=wrapBadges(o);o.style=wrapStyle(o);delete o._ev;delete o._night;
+  return o}
+function activeDays(src,year){const S=normWrap(src),w=year?yearWindow(year):null,days={};
+  const add=(list,g,pred)=>{for(const x of list||[]){if(pred&&!pred(x))continue;const t=tOf(x);if(t==null||(w&&!inWin(t,w)))continue;const key=dayKeyOf(t);if(!key)continue;
+    const o=days[key]??={key,n:0,val:0,rl:0,cod:0};o.n++;o[g]++;days[key]=o}};
+  add(S.val,'val');add(S.rl,'rl',r=>r&&!r.bots);add(S.cod,'cod');
+  return Object.values(days).sort((a,b)=>a.key<b.key?1:-1)}
+function sessionStats(src,key){const P=periodFromKey(key);if(!P)return null;const w={from:P.from,to:P.to},S=normWrap(src);
+  const allV=yearList(S.val,w),comp=allV.filter(m=>m.mode=='Competitive'),g=vAgg(comp),rl=yearList(S.rl,w,r=>r&&!r.bots),cod=yearList(S.cod,w),rp=rlPack(rl);
+  return{key:P.key,from:P.from,to:P.to,n:allV.length+rl.length+cod.length,
+    val:{n:comp.length,all:allV.length,wr:g.wr,kd:g.kd,kda:g.kda,hs:g.hs,acs:g.acs},
+    rl:{n:rp.n,wr:rp.wr,goals:rp.goalsT,saves:rp.savesT,shots:rp.shotsT,demos:rp.demosT,mvp:rp.mvp},
+    cod:{n:cod.length,wr:wr(cod),kd:kdOf(cod),kills:sumNum(cod,m=>m.kills).sum}}}
+function sessionCompare(A,B){const rows=[],add=(g,gl,k,l,a,b,dec,u,kind)=>{
+  if(kind=='vol'||kind=='sum'){if(!a&&!b)return;a=a||0;b=b||0}else if(a==null&&b==null)return;
+  const d=a!=null&&b!=null?a-b:null,eps=dec?Math.pow(10,-dec)/2:.05;
+  rows.push({g,gl,k,l,a,b,d,dec,u,kind,dir:d==null||Math.abs(d)<eps?0:d>0?1:-1})};
+  const v=(S,g,k)=>S&&S[g]?S[g][k]:null;
+  add('val','🎯 Valorant','n','Parties classées',v(A,'val','n'),v(B,'val','n'),0,'','vol');
+  add('val','🎯 Valorant','wr','Victoires',v(A,'val','wr'),v(B,'val','wr'),0,' %','rate');
+  add('val','🎯 Valorant','kd','K/D',v(A,'val','kd'),v(B,'val','kd'),2,'','rate');
+  add('val','🎯 Valorant','kda','KDA',v(A,'val','kda'),v(B,'val','kda'),2,'','rate');
+  add('val','🎯 Valorant','hs','Tirs à la tête',v(A,'val','hs'),v(B,'val','hs'),1,' %','rate');
+  add('val','🎯 Valorant','acs','ACS',v(A,'val','acs'),v(B,'val','acs'),0,'','rate');
+  add('rl','🚗 Rocket League','n','Replays',v(A,'rl','n'),v(B,'rl','n'),0,'','vol');
+  add('rl','🚗 Rocket League','wr','Victoires',v(A,'rl','wr'),v(B,'rl','wr'),0,' %','rate');
+  add('rl','🚗 Rocket League','goals','Buts',v(A,'rl','goals'),v(B,'rl','goals'),0,'','sum');
+  add('rl','🚗 Rocket League','saves','Arrêts',v(A,'rl','saves'),v(B,'rl','saves'),0,'','sum');
+  add('rl','🚗 Rocket League','shots','Tirs',v(A,'rl','shots'),v(B,'rl','shots'),0,'','sum');
+  add('rl','🚗 Rocket League','demos','Démolitions',v(A,'rl','demos'),v(B,'rl','demos'),0,'','sum');
+  add('cod','🔫 COD Mobile','n','Parties',v(A,'cod','n'),v(B,'cod','n'),0,'','vol');
+  add('cod','🔫 COD Mobile','wr','Victoires',v(A,'cod','wr'),v(B,'cod','wr'),0,' %','rate');
+  add('cod','🔫 COD Mobile','kd','K/D',v(A,'cod','kd'),v(B,'cod','kd'),2,'','rate');
+  add('cod','🔫 COD Mobile','kills','Éliminations',v(A,'cod','kills'),v(B,'cod','kills'),0,'','sum');
+  return rows}
