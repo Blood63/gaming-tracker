@@ -3,17 +3,17 @@
  "fetched_at": "2026-12-17T22:11:25+01:00",
  "status": "ok",
  "replays_found": 125,
- "replays_count": 702,
+ "replays_count": 703,
  "playlists": {
   "3v3": {
-   "matches": 430,
-   "wins": 221,
-   "win_rate": 51.4,
-   "goals": 367,
+   "matches": 431,
+   "wins": 222,
+   "win_rate": 51.5,
+   "goals": 368,
    "assists": 235,
    "saves": 229,
-   "shots": 795,
-   "score_avg": 265.7,
+   "shots": 796,
+   "score_avg": 265.6,
    "goals_avg": 0.85,
    "shot_pct": 46.2,
    "mvp": 7,
@@ -322,19 +322,19 @@
   {
    "week": "2026-S51",
    "start": "2026-12-14",
-   "matches": 50,
-   "wins": 27,
+   "matches": 51,
+   "wins": 28,
    "avg": {
-    "shooting_pct": 34.3,
-    "avg_boost": 51.5,
-    "pct_zero_boost": 14.6,
-    "pct_supersonic": 15.9,
-    "pct_behind_ball": 71.1,
+    "shooting_pct": 35.6,
+    "avg_boost": 51.6,
+    "pct_zero_boost": 14.5,
+    "pct_supersonic": 16.0,
+    "pct_behind_ball": 71.2,
     "pct_def_third": 46.9,
-    "pct_most_forward": 44.0,
-    "bpm": 384.9
+    "pct_most_forward": 43.7,
+    "bpm": 386.1
    },
-   "saves": 0.64,
+   "saves": 0.63,
    "goals": 0.9,
    "focus": {
     "k": "pct_full_boost",
@@ -80780,6 +80780,111 @@
       "label": "Boost moyen",
       "value": 39.8,
       "txt": "Bonne gestion du boost"
+     }
+    ]
+   }
+  },
+  {
+   "id": "3ED2BA8A49A9C054BB5E2EA81FC6A17D",
+   "src": "local",
+   "lid": "3ED2BA8A49A9C054BB5E2EA81FC6A17D",
+   "date": "2026-12-18T15:40:12Z",
+   "playlist": "3v3",
+   "map": "Wasteland (Pitched)",
+   "duration": 283,
+   "overtime": false,
+   "team_goals": 2,
+   "opp_goals": 0,
+   "result": "win",
+   "goals": 1,
+   "assists": 0,
+   "saves": 0,
+   "shots": 1,
+   "score": 208,
+   "mvp": false,
+   "boost_avg": 58.6,
+   "bpm": 450,
+   "rank": null,
+   "rank_tier": null,
+   "rank_div": null,
+   "mmr": null,
+   "rl_id": "3ED2BA8A49A9C054BB5E2EA81FC6A17D",
+   "m": {
+    "shooting_pct": 100.0,
+    "shots_against": 0,
+    "goals_against": 0,
+    "clears": 2,
+    "centers": 3,
+    "aerial_hits": 0,
+    "bpm": 450,
+    "avg_boost": 58.6,
+    "pct_zero_boost": 9.9,
+    "pct_full_boost": 19.2,
+    "stolen": 345.0,
+    "overfill_pct": 9.8,
+    "small_pads": 40,
+    "big_pads": 18,
+    "avg_speed": 1546.0,
+    "pct_supersonic": 18.9,
+    "pct_slow": 43.0,
+    "pct_ground": 59.8,
+    "pct_high_air": 1.6,
+    "powerslides": 16,
+    "pct_def_third": 47.2,
+    "pct_off_third": 22.4,
+    "pct_behind_ball": 77.6,
+    "pct_most_back": 39.8,
+    "pct_most_forward": 27.0,
+    "pct_closest_ball": 32.3,
+    "dist_mates": 3276.0,
+    "demos": 1,
+    "demos_taken": 0
+   },
+   "name": "443Blood",
+   "bots": false,
+   "analysis": {
+    "weaknesses": [
+     {
+      "k": "pct_full_boost",
+      "label": "Temps à 100 boost",
+      "value": 19.2,
+      "bench": [
+       null,
+       14
+      ],
+      "txt": "Tu gardes ton boost plein trop longtemps (boost « dormant »).",
+      "drill": "Utilise ton boost dès 100 pour gagner en vitesse ou mettre la pression ; vise à arriver à la balle avec 30-60 de boost."
+     },
+     {
+      "k": "avg_boost",
+      "label": "Boost moyen",
+      "value": 58.6,
+      "bench": [
+       28,
+       45
+      ],
+      "txt": "Gestion du boost à revoir.",
+      "drill": "Joue « Boost minimum » : ramasse surtout les petites pastilles sur ton trajet et ne roule pas en boostant à fond sans raison."
+     }
+    ],
+    "strengths": [
+     {
+      "k": "shooting_pct",
+      "label": "Précision de tir",
+      "value": 100.0,
+      "txt": "Bonne précision devant le but"
+     },
+     {
+      "k": "pct_supersonic",
+      "label": "Temps supersonique",
+      "value": 18.9,
+      "txt": "Bonne vitesse de jeu"
+     },
+     {
+      "k": "bpm",
+      "label": "Boost ramassé / min",
+      "value": 450,
+      "txt": "Bon ramassage de boost"
      }
     ]
    }
