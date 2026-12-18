@@ -401,6 +401,49 @@ function snapOverdue(kind,fetchedMs,nowMs){
   if(nowMs>=cur+SNAP_GRACE[kind])return{slot:cur,late:nowMs-cur};
   return null}
 
+/* ========== durées moyennes et guide Steam ========== */
+/* Données pré-calculées (steam_guides.json). Aucune durée n'est inventée : sans secondes ET sans relevés, on affiche « — ». */
+function guideEntry(doc,appid){const g=doc&&doc.games;return g?g[String(appid)]||null:null}
+function guideHour(entry,key){const h=entry&&entry.hltb;if(!h)return null;const s=num(h[key+'_s']),n=num(h[key+'_n']);return s>0&&n>0?s/3600:null}
+function guideHourText(h){if(h==null)return '—';if(h<0.05)return 'moins de 0,1 h';return fnum(h,1)+' h'}
+function guideCue(played,targetH){if(!(played>0)||!(targetH>0))return null;const pct=Math.max(0,Math.min(100,100*played/targetH));
+  return {pct,text:played+1e-9>=targetH?'Moyenne atteinte':fnum(pct,0)+' % de la moyenne'}}
+function guideLinks(appid,name,entry){const q=encodeURIComponent(name||''),h=entry&&entry.hltb&&entry.hltb.url,p=entry&&entry.pcgw&&entry.pcgw.url;
+  return [{label:'Guides Steam',url:`https://steamcommunity.com/app/${encodeURIComponent(appid)}/guides/?l=french`},
+    {label:'HowLongToBeat',url:h||`https://howlongtobeat.com/?q=${q}`},
+    {label:'PCGamingWiki',url:p||`https://www.pcgamingwiki.com/w/index.php?search=${q}`}]}
+const guideExt=(url,label)=>`<a href="${esc(url)}" target="_blank" rel="noopener">${esc(label)}</a>`;
+const guideBar=p=>`<div class="bar gr"><i data-w="${Math.max(0,Math.min(100,Math.round(p)))}"></i></div>`;
+const guideCard=(k,v,d)=>`<div class="glass stat"><div class="k">${esc(k)}</div><div class="v">${esc(v)}</div>${d?`<div class="d">${d}</div>`:''}</div>`;
+function guideTopHTML(entry,appid,name,played){
+  const links=guideLinks(appid,name,entry);
+  const card=(label,key)=>{const h=guideHour(entry,key);if(h==null)return guideCard(label,'—',guideExt(links[1].url,'HowLongToBeat ›'));
+    const c=guideCue(played,h),src=guideExt(entry.hltb.url,'HowLongToBeat');
+    return guideCard(label,guideHourText(h),(c?esc(c.text)+guideBar(c.pct)+'<br>':'')+src)};
+  return card('Quêtes principales','main')+card('100 %','complete')}
+function guideActionsHTML(steamUrl,showGoal,hasGoal){
+  return `<div class="tool steam-actions${showGoal?' three':''}"><a class="px px-bl btnw" href="${esc(steamUrl)}" target="_blank" rel="noopener">🛒 Page Steam</a><button type="button" class="px px-gd btnw" id="gGuide" aria-haspopup="dialog" aria-controls="guide">📖 Guide</button>${showGoal?`<button class="px px-vi btnw" id="gA" ${hasGoal?'disabled':''}>🎯 ${hasGoal?'Objectif en cours':'Objectif 100 % succès'}</button>`:''}</div>`}
+function guidePanelHTML(entry,appid,name,played){
+  const links=guideLinks(appid,name,entry);
+  const rows=[['main','Histoire principale'],['extra','Histoire + extras'],['complete','100 %']];
+  const times=rows.map(([k,lab])=>{const h=guideHour(entry,k),n=h!=null?num(entry.hltb[k+'_n']):null;
+    return `<div class="glass gt"><div class="k">${esc(lab)}</div><div class="v">${esc(guideHourText(h))}</div>${n?`<div class="d">${fnum(n,0)} relevé${n>1?'s':''}</div>`:''}</div>`}).join('');
+  const has=rows.some(([k])=>guideHour(entry,k)!=null),url=entry&&entry.hltb&&entry.hltb.url;
+  const src=url?`<p class="mut guide-src">${has?'Source : ':'Aucune durée publiée sur '}${guideExt(url,'HowLongToBeat')}${entry.hltb.name?' · '+esc(entry.hltb.name):''}.</p>`
+    :`<p class="mut guide-src">Pas de durée HowLongToBeat pour ce jeu.</p>`;
+  const tips=((entry&&entry.pcgw&&entry.pcgw.tips)||[]).filter(t=>t&&t.text&&t.url);
+  const tipHTML=tips.length?`<ul class="guide-tip">${tips.map(t=>`<li><span>${esc(t.text)}</span><br>${guideExt(t.url,t.source||'PCGamingWiki')}</li>`).join('')}</ul>`
+    :`<p class="mut">Aucun réglage vérifié n'est relevé pour ce jeu.</p>`;
+  const gs=((entry&&entry.guides)||[]).filter(g=>g&&g.title&&g.url);
+  const gHTML=gs.length?`<ul class="guide-tip">${gs.map(g=>`<li>${guideExt(g.url,g.title)}<br><small class="mut">Guide de la communauté Steam (peut contenir des spoilers)</small></li>`).join('')}</ul>`
+    :`<p class="mut">Aucun guide Steam n'est relevé pour l'instant.</p>`;
+  const cls=['px-bl','px-gd','px-gh'];
+  return `<div id="guide" class="guide-back" role="presentation" aria-hidden="true"><div class="guide-panel" role="dialog" aria-modal="true" aria-labelledby="guideT"><div class="guide-h"><h3 id="guideT">Guide · ${esc(name||'Jeu')}</h3><button type="button" class="px px-gh" id="guideX">Fermer</button></div>
+  ${played>0?`<p class="mut">Ton temps de jeu : <b>${fnum(played,1)} h</b></p>`:''}
+  <h2>Durées détaillées</h2><div class="guide-times">${times}</div>${src}
+  <h2>Réglages PC</h2>${tipHTML}
+  <h2>Guides de la communauté</h2>${gHTML}
+  <h2>Liens directs</h2><div class="guide-links">${links.map((l,i)=>`<a class="px ${cls[i]}" href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)}</a>`).join('')}</div></div></div>`}
 /* ========== Bilan annuel (Wrapped) + sessions + courbes glissantes ==========
    Fonctions pures. Elles ne lisent que des dates, des modes, des cartes, des agents, des playlists et des chiffres.
    Aucun pseudo, identifiant, e-mail ou lieu n'est recopié dans le résultat. */

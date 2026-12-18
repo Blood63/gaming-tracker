@@ -78,7 +78,11 @@ class Top15U3(unittest.TestCase):
         self.assertFalse(any(k in ("d_heat", "d_heat_ball") for r in idx for k in r))
         deep = json.load(open(os.path.join(root, "rl_local", "deep.json"), encoding="utf-8"))["deep"]
         self.assertEqual(set(deep), {r["id"] for r in idx})
-        self.assertLess(os.path.getsize(os.path.join(root, "rl_local", "index.json")), 1_500_000)
+        # L'index complet grossit avec le nombre de replays (~2 Ko chacun, sans les blocs d_*).
+        # Le plafond fixe de 1,5 Mo est dépassé (709 replays). On borne la taille moyenne :
+        # un retour des cartes de chaleur dans l'index la ferait bondir.
+        size = os.path.getsize(os.path.join(root, "rl_local", "index.json"))
+        self.assertLess(size / max(1, len(idx)), 6_000, f"index trop lourd ({size} o / {len(idx)} replays)")
     def test_check_data_detecte_deep_perime(self):
         sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "tools")); import check_data as cd
         with tempfile.TemporaryDirectory() as t:

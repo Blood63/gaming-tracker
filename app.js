@@ -111,9 +111,9 @@ const codBtn=(cls='')=>`<a class="btn ${cls}" href="#/cod/ajouter">📸 Ajouter 
 /* ========== données ========== */
 /* Chargement : home.json (résumé compact généré par les robots) suffit pour l'accueil ; les fichiers détaillés sont chargés
    à la demande, page par page (NEED). Sans home.json (ancienne version des données), tout est chargé comme avant. */
-const SRC={steamH:['history/steam.jsonl',1],store:['store.json'],val:['history/valorant.jsonl',1],rl:['history/rocket_league.jsonl',1],cod:['cod_mobile.json'],codp:['cod_profile.json'],codr:['cod_ranks.json'],setup:['setup.json'],vh:['valorant.json'],gj:['goals.json'],rlm:['rocket_league.json'],bc:['ballchasing_app.json'],bca:['ballchasing_analysis.json'],rll:['rl_local/summary.json'],rlld:['rl_local/deep.json'],sach:['steam_achievements.json']};
+const SRC={steamH:['history/steam.jsonl',1],store:['store.json'],val:['history/valorant.jsonl',1],rl:['history/rocket_league.jsonl',1],cod:['cod_mobile.json'],codp:['cod_profile.json'],codr:['cod_ranks.json'],setup:['setup.json'],vh:['valorant.json'],gj:['goals.json'],rlm:['rocket_league.json'],bc:['ballchasing_app.json'],bca:['ballchasing_analysis.json'],rll:['rl_local/summary.json'],rlld:['rl_local/deep.json'],sach:['steam_achievements.json'],guides:['steam_guides.json']};
 const CHART_R=['rl','valorant','profil','cod','steam','wrapped','comparer'];
-const NEED={steam:['steamH','store','sach'],valorant:['vh'],rl:['bc','rll'],setup:['setup'],bilan:['vh','bc','bca','steamH'],comparer:['vh','bc','steamH'],activite:['vh','bc','steamH','val','rl'],profil:['vh','steamH','store'],wrapped:['vh','bc','steamH','sach']};
+const NEED={steam:['steamH','store','sach','guides'],valorant:['vh'],rl:['bc','rll'],setup:['setup'],bilan:['vh','bc','bca','steamH'],comparer:['vh','bc','steamH'],activite:['vh','bc','steamH','val','rl'],profil:['vh','steamH','store'],wrapped:['vh','bc','steamH','sach']};
 /* rll = index LÉGER (rl_local/summary.json, sans les blocs d_*, format « tableau » décodé par untabFile), rlld = détails (deep.json) chargés après l'affichage ;
    bc = ballchasing_app.json (= ballchasing_latest.json sans les conseils par replay, format tableau), bca = ces conseils (chargés à la demande : bcA()).
    ALT = repli sur le fichier d'origine complet si le dérivé n'existe pas (encore). */
@@ -132,14 +132,14 @@ async function load(){
   build();
 }
 function build(){
-  const {steamH,store,val,rl,cod,codp,codr,setup,vh,gj,rlm,bc,sach,rll}=RAW;
+  const {steamH,store,val,rl,cod,codp,codr,setup,vh,gj,rlm,bc,sach,rll,guides}=RAW;
   D.steamH=(steamH||[]).filter(x=>x.games&&x.games.length);D.steam=D.steamH.at(-1)||null;D.store=(store&&store.apps)||{};D.storeAt=store&&store.fetched_at;
   D.val=val||[];D.rl=rl||[];D.codRepo=((cod&&cod.matches)||[]);D.cod=[];
   D.games=(D.steam?.games||[]).map(g=>{const s=D.store[g.appid]||{};return{...g,st:s,pct:g.ach_total?Math.round(100*(g.ach_unlocked||0)/g.ach_total):null,
     img:s.header_image||`https://cdn.cloudflare.steamstatic.com/steam/apps/${g.appid}/header.jpg`,genres:s.genres||[],last:g.rtime_last_played?g.rtime_last_played*1000:null}});
   D.codCard=(codp&&codp.player_card)||null;{const p=LS.get('gt-cod-card',null);if(p&&D.codCard&&p.level==D.codCard.level&&p.clan==D.codCard.clan&&p.likes==D.codCard.likes)localStorage.removeItem('gt-cod-card')}D.codP=((codp&&codp.history)||[]).sort((a,b)=>a.date<b.date?-1:1);D.cp=D.codP.at(-1)||null;
   D.ranksRepo={MP:(codr?.MP||[]).slice().sort((a,b)=>a.date<b.date?-1:1),BR:(codr?.BR||[]).slice().sort((a,b)=>a.date<b.date?-1:1)};D.ranks={MP:[],BR:[]};for(const m of['MP','BR'])D.ranksRepo[m]=D.ranksRepo[m].map(codRankNorm);codRankRefresh();
-  D.setup=setup;D.vh=vh&&vh.mmr?vh:null;D.goals=(gj&&gj.goals)||[];codRefresh();D.rlm=rlOverlay(rlm&&rlm.playlists?rlm:null);D.bc=bc||null;D.rll=rllClean(rll&&rll.replays,RLL_MIN,[...RLL_EXCL,...((bc&&bc.excluded)||[])]);D.sach=sach&&sach.games?sach:null;rllMerge();
+  D.setup=setup;D.vh=vh&&vh.mmr?vh:null;D.goals=(gj&&gj.goals)||[];codRefresh();D.rlm=rlOverlay(rlm&&rlm.playlists?rlm:null);D.bc=bc||null;D.rll=rllClean(rll&&rll.replays,RLL_MIN,[...RLL_EXCL,...((bc&&bc.excluded)||[])]);D.sach=sach&&sach.games?sach:null;D.guides=guides&&guides.games?guides:null;rllMerge();
   D.totalH=D.games.reduce((a,x)=>a+(x.hours||0),0);
   D.ach=D.games.reduce((a,x)=>a+(x.ach_unlocked||0),0);D.achT=D.games.reduce((a,x)=>a+(x.ach_total||0),0);
   D.vOk=trnOk(D.val);D.rOk=trnOk(D.rl);
@@ -919,14 +919,15 @@ function steamGame(id){
   if(!g){app.innerHTML=`<div class="glass wait"><div class="ico">❓</div><h3>Jeu introuvable</h3><a class="px px-bl" href="#/steam">Retour à la bibliothèque</a></div>`;return}
   const s=g.st,mc=s.metacritic,price=s.price?(s.price.discount?`<s style="color:var(--mut);font-size:.9rem">${esc(s.price.initial)}</s> `:'')+esc(s.price.text):'—';
   const hist=D.steamH.map(x=>({t:x.fetched_at,g:x.games.find(y=>y.appid==id)})).filter(x=>x.g).filter((x,i,a)=>!i||x.t.slice(0,10)!=a[i-1].t.slice(0,10));
-  const hasGoal=goals().some(x=>x.appid==id);
-  app.innerHTML=`<div class="cover"><img src="${esc(g.img)}" alt=""><div class="ttl"><h3>${esc(s.name||g.name)}</h3>${(s.genres||[]).map(x=>`<span class="pill">${esc(x)}</span>`).join('')}</div></div>
-  <div class="stats">${stat('Temps de jeu',fnum(g.hours,1)+' h',g.last?'Dernière session : '+fdate(g.last):'Jamais lancé')}
+  const hasGoal=goals().some(x=>x.appid==id),ge=guideEntry(D.guides,id),gn=s.name||g.name;
+  app.innerHTML=`<div class="cover"><img src="${esc(g.img)}" alt=""><div class="ttl"><h3>${esc(gn)}</h3>${(s.genres||[]).map(x=>`<span class="pill">${esc(x)}</span>`).join('')}</div></div>
+  <div class="stats gdetail">${guideTopHTML(ge,id,gn,g.hours)}
+  ${stat('Temps de jeu',fnum(g.hours,1)+' h',g.last?'Dernière session : '+fdate(g.last):'Jamais lancé')}
   ${stat('Succès',g.ach_total?`${g.ach_unlocked||0}/${g.ach_total}`:'—',g.pct!=null?g.pct+' % '+bar(g.pct):'Pas de succès')}
   ${stat('Metacritic',mc?`<span style="color:${mc.score>=75?'var(--gr)':mc.score>=50?'var(--warn)':'var(--bad)'}">${mc.score}</span>`:'—',mc?.url?`<a href="${esc(mc.url)}" target="_blank" rel="noopener">voir la critique ›</a>`:'Pas de note')}
   ${stat('Prix actuel',price,s.price?.discount?`<span class="up">-${s.price.discount} % en promo</span>`:'Boutique Steam FR')}</div>
-  <div class="tool" style="margin-top:.8rem"><a class="px px-bl btnw" href="${esc(s.url||`https://store.steampowered.com/app/${id}/`)}" target="_blank" rel="noopener">🛒 Page Steam</a>
-  ${g.ach_total&&g.pct<100?`<button class="px px-vi btnw" id="gA" ${hasGoal?'disabled':''}>🎯 ${hasGoal?'Objectif en cours':'Objectif 100 % succès'}</button>`:''}</div>
+  ${guideActionsHTML(s.url||`https://store.steampowered.com/app/${id}/`,!!(g.ach_total&&g.pct<100),hasGoal)}
+  ${guidePanelHTML(ge,id,gn,g.hours)}
   ${achBlock(id)}
   ${s.short_description?`<h2>Description</h2><div class="glass desc">${esc(s.short_description)}</div>`:''}
   <h2>Infos</h2><div class="glass kv"><span>Développeur</span><span>${esc((s.developers||[]).join(', ')||'—')}</span><span>Éditeur</span><span>${esc((s.publishers||[]).join(', ')||'—')}</span><span>Sortie</span><span>${esc(s.release_date||'—')}</span><span>Catégories</span><span>${(s.categories||[]).map(x=>`<span class="pill">${esc(x)}</span>`).join('')||'—'}</span></div>
@@ -935,9 +936,26 @@ function steamGame(id){
   <h2>DLC (${s.dlc_count??0})</h2>${(s.dlc||[]).length?`<div class="list">${s.dlc.map(d=>`<a class="glass row" href="${esc(d.url)}" target="_blank" rel="noopener"><img loading="lazy" src="${esc(d.image||g.img)}" alt=""><span class="n">${esc(d.name||'DLC '+d.appid)}${d.release?`<br><small>${esc(d.release)}</small>`:''}</span><span class="p">${d.price?(d.price.discount?`<s>${esc(d.price.initial)}</s>`:'')+esc(d.price.text):'<small class="mut">—</small>'}</span></a>`).join('')}</div>${s.dlc_count>s.dlc.length?`<p class="pill">+${s.dlc_count-s.dlc.length} autres sur la boutique</p>`:''}`:`<div class="glass empty">${s.name?'Aucun DLC pour ce jeu.':'Données boutique indisponibles.'}</div>`}`;
   shotsBind();
   achBind(id);
+  bindGuide();
   const b=$('#gA');if(b)b.onclick=()=>{addGoal({type:'game_ach',appid:id,target:100});b.disabled=true;b.textContent='🎯 Objectif en cours'};
   if(hist.length>1)chart($('#c1'),{data:{labels:hist.map(x=>fshort(x.t)),datasets:[{type:'line',...lineDS('Heures',hist.map(x=>x.g.hours),COL.cy)},{type:'line',...lineDS('Succès',hist.map(x=>x.g.ach_unlocked??null),COL.vi,{fill:false,yAxisID:'y2'})}]},options:{scales:{y2:{position:'right',grid:{display:false}}}}});
   animBars();
+}
+function bindGuide(){
+  const p=$('#guide'),b=$('#gGuide');if(!p||!b)return;
+  const close=()=>{p.classList.remove('on');p.setAttribute('aria-hidden','true');if('inert' in p)p.inert=true;document.body.classList.remove('guide-open');if(b.isConnected)b.focus()};
+  const open=()=>{p.classList.add('on');p.setAttribute('aria-hidden','false');if('inert' in p)p.inert=false;document.body.classList.add('guide-open');const x=$('#guideX');if(x)x.focus()};
+  b.onclick=open;p.onclick=e=>{if(e.target===p)close()};
+  const x=$('#guideX');if(x)x.onclick=close;
+  p.onkeydown=e=>{
+    if(e.key==='Escape'){e.preventDefault();e.stopPropagation();close();return}
+    if(e.key!=='Tab')return;
+    const f=[...p.querySelectorAll('a[href],button:not([disabled])')];if(!f.length)return;
+    const i=f.indexOf(document.activeElement);
+    if(e.shiftKey&&i<=0){e.preventDefault();f.at(-1).focus()}
+    else if(!e.shiftKey&&(i<0||i===f.length-1)){e.preventDefault();f[0].focus()}
+  };
+  p.setAttribute('aria-hidden','true');if('inert' in p)p.inert=true;
 }
 /* ---- Succès Steam détaillés ---- */
 /* Icônes de succès : le CDN « shared » sert tous les fichiers (l'ancien « cdn.akamai » répond 404 pour les jeux récents). Repli : ancien CDN, puis pastille 🏆. */

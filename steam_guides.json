@@ -1,0 +1,1128 @@
+{
+ "v": 1,
+ "fetched_at": "2026-12-18T15:16:14+00:00",
+ "sources": [
+  "HowLongToBeat",
+  "PCGamingWiki",
+  "Steam Community Guides"
+ ],
+ "games": {
+  "730": {
+   "appid": 730,
+   "name": "Counter-Strike 2",
+   "hltb": {
+    "id": 1957,
+    "name": "Counter-Strike 2",
+    "url": "https://howlongtobeat.com/game/1957",
+    "release": "2012",
+    "main_s": 508036,
+    "main_n": 101,
+    "extra_s": 1439416,
+    "extra_n": 78,
+    "complete_s": 2555175,
+    "complete_n": 151
+   },
+   "pcgw": {
+    "title": "Counter-Strike 2",
+    "url": "https://www.pcgamingwiki.com/wiki/Counter-Strike_2",
+    "tips": [
+     {
+      "text": "Les sauvegardes sont synchronisées avec Steam Cloud.",
+      "source": "PCGamingWiki",
+      "url": "https://www.pcgamingwiki.com/wiki/Counter-Strike_2"
+     },
+     {
+      "text": "Les commandes clavier sont remappables.",
+      "source": "PCGamingWiki",
+      "url": "https://www.pcgamingwiki.com/wiki/Counter-Strike_2"
+     }
+    ]
+   },
+   "guides": [
+    {
+     "id": "3854730403",
+     "title": "Кастомное интро в CS2 за 30 секунд [RU]",
+     "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=3854730403"
+    },
+    {
+     "id": "3853646782",
+     "title": "[2027] ✅How to get Green Trust Factor✅",
+     "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=3853646782"
+    },
+    {
+     "id": "3854292930",
+     "title": "How to get Happy in CS2",
+     "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=3854292930"
+    },
+    {
+     "id": "3855507142",
+     "title": "Counter-Strike 2’de Güven Faktörümü Nasıl Yükseltirim?",
+     "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=3855507142"
+    },
+    {
+     "id": "3853503615",
+     "title": "КАК ПОЛУЧИТЬ ЗЕЛЁНЫЙ ФАКТОР?",
+     "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=3853503615"
+    }
+   ]
+  },
+  "312840": {
+   "appid": 312840,
+   "name": "Fahrenheit: Indigo Prophecy Remastered",
+   "pcgw": {
+    "title": "Fahrenheit: Indigo Prophecy Remastered",
+    "url": "https://www.pcgamingwiki.com/wiki/Fahrenheit%3A_Indigo_Prophecy_Remastered",
+    "tips": [
+     {
+      "text": "Les commandes clavier sont remappables.",
+      "source": "PCGamingWiki",
+      "url": "https://www.pcgamingwiki.com/wiki/Fahrenheit%3A_Indigo_Prophecy_Remastered"
+     }
+    ]
+   },
+   "guides": [
+    {
+     "id": "2165491334",
+     "title": "Fahrenheit Tam Çözüm ve Tüm İpuçları",
+     "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=2165491334"
+    },
+    {
+     "id": "673951023",
+     "title": "Сбор бонусов в игре Fahrenheit: Indigo Prophecy Remastered",
+     "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=673951023"
+    },
+    {
+     "id": "917623986",
+     "title": "[RU] Полная русификация Fahrenheit: Indigo Prophecy Remastered",
+     "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=917623986"
+    },
+    {
+     "id": "662012441",
+     "title": "Гайд по получению 100 % достижений [RUS]",
+     "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=662012441"
+    },
+    {
+     "id": "686660463",
+     "title": "100% Achievement Guide with screenshots",
+     "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=686660463"
+    }
+   ]
+  },
+  "431960": {
+   "appid": 431960,
+   "name": "Wallpaper Engine",
+   "guides": [
+    {
+     "id": "3853149666",
+     "title": "LIL PEEP - U SAID",
+     "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=3853149666"
+    },
+    {
+     "id": "3855589613",
+     "title": "風色Letter —水瀬いのり",
+     "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=3855589613"
+    },
+    {
+     "id": "3855676788",
+     "title": "Rainbow of Smileys / Радуга из смайликов",
+     "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=3855676788"
+    },
+    {
+     "id": "3746155002",
+     "title": "Pierce The Veil",
+     "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=3746155002"
+    },
+    {
+     "id": "3737917405",
+     "title": "I always run away from the things that I love.",
+     "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=3737917405"
+    }
+   ]
+  },
+  "532210": {
+   "appid": 532210,
+   "name": "Life is Strange 2",
+   "hltb": {
+    "id": 57795,
+    "name": "Life Is Strange 2",
+    "url": "https://howlongtobeat.com/game/57795",
+    "release": "2018-09-27",
+    "main_s": 57790,
+    "main_n": 554,
+    "extra_s": 65132,
+    "extra_n": 472,
+    "complete_s": 71751,
+    "complete_n": 462
+   },
+   "pcgw": {
+    "title": "Life Is Strange 2",
+    "url": "https://www.pcgamingwiki.com/wiki/Life_Is_Strange_2",
+    "tips": [
+     {
+      "text": "Les sauvegardes sont synchronisées avec Steam Cloud.",
+      "source": "PCGamingWiki",
+      "url": "https://www.pcgamingwiki.com/wiki/Life_Is_Strange_2"
+     },
+     {
+      "text": "Les commandes clavier sont remappables.",
+      "source": "PCGamingWiki",
+      "url": "https://www.pcgamingwiki.com/wiki/Life_Is_Strange_2"
+     }
+    ]
+   },
+   "guides": [
+    {
+     "id": "3812765094",
+     "title": "100% Conquistas | Life is Strange 2 | PT-BR",
+     "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=3812765094"
+    },
+    {
+     "id": "3845171370",
+     "title": "𝓢𝓮𝓪𝓷 𝓓𝓲𝓪𝔃",
+     "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=3845171370"
+    },
+    {
+     "id": "3303308547",
+     "title": "Как разозлить Дэниела — Эпизод 1",
+     "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=3303308547"
+    },
+    {
+     "id": "1743593993",
+     "title": "Достижения Life is Strange 2 (46/46) + сувениры/рисунки",
+     "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=1743593993"
+    },
+    {
+     "id": "1645813763",
+     "title": "100% Achievements // All Souvenirs Locations",
+     "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=1645813763"
+    }
+   ]
+  },
+  "845070": {
+   "appid": 845070,
+   "name": "The Awesome Adventures of Captain Spirit",
+   "hltb": {
+    "id": 57443,
+    "name": "The Awesome Adventures of Captain Spirit",
+    "url": "https://howlongtobeat.com/game/57443",
+    "release": "2018-06-25",
+    "main_s": 5821,
+    "main_n": 656,
+    "extra_s": 7122,
+    "extra_n": 383,
+    "complete_s": 7741,
+    "complete_n": 545
+   },
+   "pcgw": {
+    "title": "The Awesome Adventures of Captain Spirit",
+    "url": "https://www.pcgamingwiki.com/wiki/The_Awesome_Adventures_of_Captain_Spirit",
+    "tips": [
+     {
+      "text": "Les sauvegardes sont synchronisées avec Steam Cloud.",
+      "source": "PCGamingWiki",
+      "url": "https://www.pcgamingwiki.com/wiki/The_Awesome_Adventures_of_Captain_Spirit"
+     },
+     {
+      "text": "Les commandes clavier sont remappables.",
+      "source": "PCGamingWiki",
+      "url": "https://www.pcgamingwiki.com/wiki/The_Awesome_Adventures_of_Captain_Spirit"
+     }
+    ]
+   },
+   "guides": [
+    {
+     "id": "1422477747",
+     "title": "Codes for the locker and pin code to Dad's phone",
+     "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=1422477747"
+    },
+    {
+     "id": "1423303293",
+     "title": "FULL Guide/Walkthrough - Puzzles, codes and tasks included!",
+     "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=1423303293"
+    },
+    {
+     "id": "1422476258",
+     "title": "PIN for Dad's Phone",
+     "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=1422476258"
+    },
+    {
+     "id": "1422625845",
+     "title": "Выполняем все супергеройские задания Капитана Призрака!",
+     "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=1422625845"
+    },
+    {
+     "id": "1423170459",
+     "title": "All superhero missions of Captain Spirit",
+     "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=1423170459"
+    }
+   ]
+  },
+  "936790": {
+   "appid": 936790,
+   "name": "Life is Strange: True Colors",
+   "hltb": {
+    "id": 89877,
+    "name": "Life Is Strange: True Colors",
+    "url": "https://howlongtobeat.com/game/89877",
+    "release": "2021-09-10",
+    "main_s": 36543,
+    "main_n": 562,
+    "extra_s": 43691,
+    "extra_n": 599,
+    "complete_s": 47133,
+    "complete_n": 626
+   },
+   "pcgw": {
+    "title": "Life Is Strange: True Colors",
+    "url": "https://www.pcgamingwiki.com/wiki/Life_Is_Strange%3A_True_Colors",
+    "tips": [
+     {
+      "text": "Les sauvegardes sont synchronisées avec Steam Cloud.",
+      "source": "PCGamingWiki",
+      "url": "https://www.pcgamingwiki.com/wiki/Life_Is_Strange%3A_True_Colors"
+     },
+     {
+      "text": "Le HDR est disponible.",
+      "source": "PCGamingWiki",
+      "url": "https://www.pcgamingwiki.com/wiki/Life_Is_Strange%3A_True_Colors"
+     },
+     {
+      "text": "Les commandes clavier sont remappables.",
+      "source": "PCGamingWiki",
+      "url": "https://www.pcgamingwiki.com/wiki/Life_Is_Strange%3A_True_Colors"
+     }
+    ]
+   },
+   "guides": [
+    {
+     "id": "2601649372",
+     "title": "All Choices and Consequences",
+     "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=2601649372"
+    },
+    {
+     "id": "2597658111",
+     "title": "Life is Strange: True Colors 100% Achievement Guide (Non-Spoiler)",
+     "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=2597658111"
+    },
+    {
+     "id": "2597978972",
+     "title": "All Achievements - Life Is Strange: True Colors",
+     "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=2597978972"
+    },
+    {
+     "id": "2597426158",
+     "title": "Гайд по достижениям (Life is Strange: True Colors)",
+     "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=2597426158"
+    },
+    {
+     "id": "2846785946",
+     "title": "How to not get emotional damage while playing any of the Life is Strange games.",
+     "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=2846785946"
+    }
+   ]
+  },
+  "945360": {
+   "appid": 945360,
+   "name": "Among Us",
+   "hltb": {
+    "id": 74207,
+    "name": "Among Us",
+    "url": "https://howlongtobeat.com/game/74207",
+    "release": "2018-11-16",
+    "main_s": 32683,
+    "main_n": 123,
+    "extra_s": 64273,
+    "extra_n": 42,
+    "complete_s": 107335,
+    "complete_n": 65
+   },
+   "pcgw": {
+    "title": "Among Us",
+    "url": "https://www.pcgamingwiki.com/wiki/Among_Us",
+    "tips": [
+     {
+      "text": "Un mode 120 images/seconde est disponible.",
+      "source": "PCGamingWiki",
+      "url": "https://www.pcgamingwiki.com/wiki/Among_Us"
+     },
+     {
+      "text": "Les commandes clavier sont remappables.",
+      "source": "PCGamingWiki",
+      "url": "https://www.pcgamingwiki.com/wiki/Among_Us"
+     }
+    ]
+   },
+   "guides": [
+    {
+     "id": "2853842469",
+     "title": "How To Have A Colored Host/Lobby Name!",
+     "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=2853842469"
+    },
+    {
+     "id": "2947720640",
+     "title": "Crewmate Rehberi",
+     "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=2947720640"
+    },
+    {
+     "id": "3531980092",
+     "title": "Когда появится Анти-чит?",
+     "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=3531980092"
+    },
+    {
+     "id": "2932036442",
+     "title": "AMONGUS LORE",
+     "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=2932036442"
+    },
+    {
+     "id": "2234091045",
+     "title": "How to Run",
+     "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=2234091045"
+    }
+   ]
+  },
+  "960910": {
+   "appid": 960910,
+   "name": "Heavy Rain",
+   "hltb": {
+    "id": 4377,
+    "name": "Heavy Rain",
+    "url": "https://howlongtobeat.com/game/4377",
+    "release": "2010-02-18",
+    "main_s": 35980,
+    "main_n": 1588,
+    "extra_s": 43394,
+    "extra_n": 553,
+    "complete_s": 79887,
+    "complete_n": 268
+   },
+   "pcgw": {
+    "title": "Heavy Rain",
+    "url": "https://www.pcgamingwiki.com/wiki/Heavy_Rain",
+    "tips": [
+     {
+      "text": "Le jeu se joue entièrement à la manette.",
+      "source": "PCGamingWiki",
+      "url": "https://www.pcgamingwiki.com/wiki/Heavy_Rain"
+     }
+    ]
+   },
+   "guides": [
+    {
+     "id": "3835448381",
+     "title": "Как сделать оригами из игры Heavy Rain",
+     "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=3835448381"
+    },
+    {
+     "id": "2332257439",
+     "title": "Fix for freezing screen ( game is still working, sound in background etc )",
+     "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=2332257439"
+    },
+    {
+     "id": "3734222508",
+     "title": "Руководство по достижениям | Heavy Rain",
+     "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=3734222508"
+    },
+    {
+     "id": "3650088323",
+     "title": "Guía de logros Heavy Rain",
+     "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=3650088323"
+    },
+    {
+     "id": "2776289151",
+     "title": "FULL SAVE for achievements, endings and unlocks",
+     "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=2776289151"
+    }
+   ]
+  },
+  "960990": {
+   "appid": 960990,
+   "name": "Beyond: Two Souls",
+   "hltb": {
+    "id": 1023,
+    "name": "Beyond: Two Souls",
+    "url": "https://howlongtobeat.com/game/1023",
+    "release": "2013-10-08",
+    "main_s": 38349,
+    "main_n": 1330,
+    "extra_s": 44651,
+    "extra_n": 549,
+    "complete_s": 102283,
+    "complete_n": 121
+   },
+   "pcgw": {
+    "title": "Beyond: Two Souls",
+    "url": "https://www.pcgamingwiki.com/wiki/Beyond%3A_Two_Souls",
+    "tips": [
+     {
+      "text": "L'ultra-large (21:9 et plus) est pris en charge.",
+      "source": "PCGamingWiki",
+      "url": "https://www.pcgamingwiki.com/wiki/Beyond%3A_Two_Souls"
+     },
+     {
+      "text": "Le jeu se joue entièrement à la manette.",
+      "source": "PCGamingWiki",
+      "url": "https://www.pcgamingwiki.com/wiki/Beyond%3A_Two_Souls"
+     }
+    ]
+   },
+   "guides": [
+    {
+     "id": "3809952895",
+     "title": "Beyond: Two Souls - %100 Başarım Rehberi",
+     "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=3809952895"
+    },
+    {
+     "id": "2134117209",
+     "title": "Достижения Beyond: Two Souls",
+     "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=2134117209"
+    },
+    {
+     "id": "2706071500",
+     "title": "FPS Unlock",
+     "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=2706071500"
+    },
+    {
+     "id": "2134092103",
+     "title": "All Collectible | Все коллекционные предметы",
+     "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=2134092103"
+    },
+    {
+     "id": "2145368415",
+     "title": "Beyond: Two Souls 100% Achievements Guide",
+     "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=2145368415"
+    }
+   ]
+  },
+  "1180660": {
+   "appid": 1180660,
+   "name": "Tell Me Why",
+   "hltb": {
+    "id": 71968,
+    "name": "Tell Me Why",
+    "url": "https://howlongtobeat.com/game/71968",
+    "release": "2020-08-27",
+    "main_s": 34744,
+    "main_n": 385,
+    "extra_s": 40223,
+    "extra_n": 473,
+    "complete_s": 49521,
+    "complete_n": 207
+   },
+   "pcgw": {
+    "title": "Tell Me Why",
+    "url": "https://www.pcgamingwiki.com/wiki/Tell_Me_Why",
+    "tips": [
+     {
+      "text": "Les sauvegardes sont synchronisées avec Steam Cloud.",
+      "source": "PCGamingWiki",
+      "url": "https://www.pcgamingwiki.com/wiki/Tell_Me_Why"
+     },
+     {
+      "text": "Les commandes clavier sont remappables.",
+      "source": "PCGamingWiki",
+      "url": "https://www.pcgamingwiki.com/wiki/Tell_Me_Why"
+     }
+    ]
+   },
+   "guides": [
+    {
+     "id": "2218871626",
+     "title": "Tell Me Why | Achievements (30/30) + Collectibles [Ep1-3]",
+     "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=2218871626"
+    },
+    {
+     "id": "2211092262",
+     "title": "Tell Me Why - 100% Achievements",
+     "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=2211092262"
+    },
+    {
+     "id": "2211176986",
+     "title": "Русификатор текста от Tolma4 Team | Достижения (30/30) [Ep1-3]",
+     "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=2211176986"
+    },
+    {
+     "id": "3522981013",
+     "title": "💙💛Досягнення на 100% Tell Me Why [UA]",
+     "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=3522981013"
+    },
+    {
+     "id": "2518097013",
+     "title": "Tell Me Why Achivements 100% PT - BR",
+     "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=2518097013"
+    }
+   ]
+  },
+  "1222140": {
+   "appid": 1222140,
+   "name": "Detroit: Become Human",
+   "hltb": {
+    "id": 31388,
+    "name": "Detroit: Become Human",
+    "url": "https://howlongtobeat.com/game/31388",
+    "release": "2018-05-25",
+    "main_s": 43499,
+    "main_n": 2803,
+    "extra_s": 56749,
+    "extra_n": 1298,
+    "complete_s": 116105,
+    "complete_n": 425
+   },
+   "pcgw": {
+    "title": "Detroit: Become Human",
+    "url": "https://www.pcgamingwiki.com/wiki/Detroit%3A_Become_Human",
+    "tips": [
+     {
+      "text": "Le HDR est disponible.",
+      "source": "PCGamingWiki",
+      "url": "https://www.pcgamingwiki.com/wiki/Detroit%3A_Become_Human"
+     }
+    ]
+   },
+   "guides": [
+    {
+     "id": "3855785910",
+     "title": "DETROİT BECOME HUMAN %100 BAŞARIM REHBERİ TÜRKÇE",
+     "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=3855785910"
+    },
+    {
+     "id": "3809847616",
+     "title": "100% Блок-схем и нюансы получения",
+     "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=3809847616"
+    },
+    {
+     "id": "3857785451",
+     "title": "DETROIT: BECOME HUMAN — краткое руководство: как сохранить в живых всех троих",
+     "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=3857785451"
+    },
+    {
+     "id": "3377481177",
+     "title": "How to say \"I Like Dogs\" As Conner",
+     "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=3377481177"
+    },
+    {
+     "id": "3616054057",
+     "title": "Как оставить эту женщину в главном меню",
+     "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=3616054057"
+    }
+   ]
+  },
+  "1238880": {
+   "appid": 1238880,
+   "name": "Battlefield™ Hardline",
+   "hltb": {
+    "id": 21620,
+    "name": "Battlefield Hardline",
+    "url": "https://howlongtobeat.com/game/21620",
+    "release": "2015",
+    "main_s": 26328,
+    "main_n": 469,
+    "extra_s": 39076,
+    "extra_n": 244,
+    "complete_s": 90423,
+    "complete_n": 38
+   },
+   "guides": [
+    {
+     "id": "3580155706",
+     "title": "Руководство по достижению 100%",
+     "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=3580155706"
+    },
+    {
+     "id": "3156380468",
+     "title": "解决设置繁中后进入音频设置闪退以及无语音",
+     "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=3156380468"
+    },
+    {
+     "id": "3519530161",
+     "title": "Fix Punkbuster Anti Cheat stalled install",
+     "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=3519530161"
+    },
+    {
+     "id": "3474005539",
+     "title": "Не запускается игра??? Запустим)",
+     "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=3474005539"
+    },
+    {
+     "id": "3315216303",
+     "title": "error punkbuster anti cheat ( ошибка)",
+     "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=3315216303"
+    }
+   ]
+  },
+  "1449690": {
+   "appid": 1449690,
+   "name": "The Walking Dead: The Telltale Definitive Series",
+   "hltb": {
+    "id": 69341,
+    "name": "The Walking Dead: The Telltale Definitive Series",
+    "url": "https://howlongtobeat.com/game/69341",
+    "release": "2019-09-10",
+    "main_s": 151956,
+    "main_n": 130,
+    "extra_s": 170474,
+    "extra_n": 92,
+    "complete_s": 174262,
+    "complete_n": 166
+   },
+   "pcgw": {
+    "title": "The Walking Dead: The Telltale Definitive Series",
+    "url": "https://www.pcgamingwiki.com/wiki/The_Walking_Dead%3A_The_Telltale_Definitive_Series",
+    "tips": []
+   },
+   "guides": [
+    {
+     "id": "3857427790",
+     "title": "⸸",
+     "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=3857427790"
+    },
+    {
+     "id": "3799845481",
+     "title": "How to fix the autosave/lost progress bug in Season 2",
+     "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=3799845481"
+    },
+    {
+     "id": "3797736386",
+     "title": "ᴄʟᴇᴍᴇɴᴛɪɴᴇ",
+     "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=3797736386"
+    },
+    {
+     "id": "2784516713",
+     "title": "TWD DEFİNİTİVE SERİES TÜRKÇE YAMA",
+     "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=2784516713"
+    },
+    {
+     "id": "3811286821",
+     "title": "Русификатор текста и/или звука для The Walking Dead: The Telltale Definitive Series",
+     "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=3811286821"
+    }
+   ]
+  },
+  "1577120": {
+   "appid": 1577120,
+   "name": "The Quarry",
+   "hltb": {
+    "id": 105741,
+    "name": "The Quarry",
+    "url": "https://howlongtobeat.com/game/105741",
+    "release": "2022-06-10",
+    "main_s": 32967,
+    "main_n": 1015,
+    "extra_s": 39606,
+    "extra_n": 490,
+    "complete_s": 122489,
+    "complete_n": 56
+   },
+   "pcgw": {
+    "title": "The Quarry",
+    "url": "https://www.pcgamingwiki.com/wiki/The_Quarry",
+    "tips": [
+     {
+      "text": "Les commandes clavier sont remappables.",
+      "source": "PCGamingWiki",
+      "url": "https://www.pcgamingwiki.com/wiki/The_Quarry"
+     }
+    ]
+   },
+   "guides": [
+    {
+     "id": "2822128371",
+     "title": "The Quarry - 100% Achievement Guide",
+     "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=2822128371"
+    },
+    {
+     "id": "3363408806",
+     "title": "All Tarot Cards - The Quarry",
+     "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=3363408806"
+    },
+    {
+     "id": "3414654702",
+     "title": "The Quarry -- Collectibles & Achievements Guide",
+     "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=3414654702"
+    },
+    {
+     "id": "3392706426",
+     "title": "HOW TO OPEN GAME",
+     "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=3392706426"
+    },
+    {
+     "id": "2832735514",
+     "title": "How to save everyone",
+     "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=2832735514"
+    }
+   ]
+  },
+  "1672500": {
+   "appid": 1672500,
+   "name": "GUNDAM BREAKER 4",
+   "hltb": {
+    "id": 145875,
+    "name": "Gundam Breaker 4",
+    "url": "https://howlongtobeat.com/game/145875",
+    "release": "2024-08-29",
+    "main_s": 66734,
+    "main_n": 8,
+    "extra_s": 128402,
+    "extra_n": 9,
+    "complete_s": 230765,
+    "complete_n": 1
+   },
+   "pcgw": {
+    "title": "Gundam Breaker 4",
+    "url": "https://www.pcgamingwiki.com/wiki/Gundam_Breaker_4",
+    "tips": [
+     {
+      "text": "Les sauvegardes sont synchronisées avec Steam Cloud.",
+      "source": "PCGamingWiki",
+      "url": "https://www.pcgamingwiki.com/wiki/Gundam_Breaker_4"
+     },
+     {
+      "text": "Le mode fenêtré sans bordure est disponible.",
+      "source": "PCGamingWiki",
+      "url": "https://www.pcgamingwiki.com/wiki/Gundam_Breaker_4"
+     },
+     {
+      "text": "Les commandes clavier sont remappables.",
+      "source": "PCGamingWiki",
+      "url": "https://www.pcgamingwiki.com/wiki/Gundam_Breaker_4"
+     }
+    ]
+   },
+   "guides": [
+    {
+     "id": "3324678341",
+     "title": "Explaining ALL EX and Option Categories!",
+     "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=3324678341"
+    },
+    {
+     "id": "3320271037",
+     "title": "Melee Movesets and You!",
+     "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=3320271037"
+    },
+    {
+     "id": "3322590041",
+     "title": "Full Open Attack",
+     "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=3322590041"
+    },
+    {
+     "id": "3325346811",
+     "title": "How to get the 2 new Mobile Suits from the final Chapter [Spoilers]",
+     "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=3325346811"
+    },
+    {
+     "id": "3327325375",
+     "title": "100% Achievement Guide",
+     "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=3327325375"
+    }
+   ]
+  },
+  "1888930": {
+   "appid": 1888930,
+   "name": "The Last of Us™ Part I",
+   "hltb": {
+    "id": 109104,
+    "name": "The Last of Us Part I",
+    "url": "https://howlongtobeat.com/game/109104",
+    "release": "2022",
+    "main_s": 51462,
+    "main_n": 1317,
+    "extra_s": 64690,
+    "extra_n": 1400,
+    "complete_s": 88215,
+    "complete_n": 622
+   },
+   "guides": [
+    {
+     "id": "3845779050",
+     "title": "Как пережить бой с заражёнными вместе с Дэвидом",
+     "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=3845779050"
+    },
+    {
+     "id": "3780407937",
+     "title": "The Last of Us Part I 100% Achievement Guide",
+     "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=3780407937"
+    },
+    {
+     "id": "2954478340",
+     "title": "[RU] Оптимизация и улучшение производительности The Last of Us Part I",
+     "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=2954478340"
+    },
+    {
+     "id": "2954224106",
+     "title": "-Joel Miller Backstory-",
+     "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=2954224106"
+    },
+    {
+     "id": "2959252665",
+     "title": "[FULL Game] Прохождение The Last of Us (PC) + ВСЕ предметы с таймингами (Видео)",
+     "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=2959252665"
+    }
+   ]
+  },
+  "1938090": {
+   "appid": 1938090,
+   "name": "Call of Duty®",
+   "guides": [
+    {
+     "id": "3286098868",
+     "title": "How to cheat in Call of Duty®",
+     "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=3286098868"
+    },
+    {
+     "id": "3844066715",
+     "title": "MW4 DMZ Keys: Every Key Door on Hajin, With a Map and the Door for Each Key",
+     "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=3844066715"
+    },
+    {
+     "id": "2906598289",
+     "title": "Карта точек возрождения в DMZ | DMZ spawn map",
+     "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=2906598289"
+    },
+    {
+     "id": "3596760440",
+     "title": "WARZONE Игра лагает ты или во все не загружает в матч",
+     "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=3596760440"
+    },
+    {
+     "id": "3846170660",
+     "title": "The 10 Official Excuses After a Defeat",
+     "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=3846170660"
+    }
+   ]
+  },
+  "2373990": {
+   "appid": 2373990,
+   "name": "Solo Leveling: ARISE OVERDRIVE",
+   "hltb": {
+    "id": 169547,
+    "name": "Solo Leveling: ARISE OVERDRIVE",
+    "url": "https://howlongtobeat.com/game/169547",
+    "release": "2025",
+    "main_s": 95676,
+    "main_n": 5,
+    "extra_s": 111157,
+    "extra_n": 5,
+    "complete_s": 231808,
+    "complete_n": 4
+   },
+   "guides": [
+    {
+     "id": "3623856301",
+     "title": "Mission Drops, Artifacts & Weapon Crafting Guide",
+     "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=3623856301"
+    },
+    {
+     "id": "3649793973",
+     "title": "Chapters 1-10 - All Frozen Darkness",
+     "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=3649793973"
+    },
+    {
+     "id": "3640342358",
+     "title": "Замороженная тьма. [RU] + [ENG] Frozen darkness.",
+     "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=3640342358"
+    },
+    {
+     "id": "3610211092",
+     "title": "ALL 10 frozen Darkness Orbs in Chapter 2! PT/EN",
+     "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=3610211092"
+    },
+    {
+     "id": "3609939173",
+     "title": "How to get all 10 frozen darkness orbs in Chapter 1!",
+     "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=3609939173"
+    }
+   ]
+  },
+  "2624870": {
+   "appid": 2624870,
+   "name": "Life is Strange: Reunion",
+   "hltb": {
+    "id": 180400,
+    "name": "Life Is Strange: Reunion",
+    "url": "https://howlongtobeat.com/game/180400",
+    "release": "2026-03-26",
+    "main_s": 34560,
+    "main_n": 97,
+    "extra_s": 41810,
+    "extra_n": 111,
+    "complete_s": 67748,
+    "complete_n": 40
+   },
+   "pcgw": {
+    "title": "Life Is Strange: Reunion",
+    "url": "https://www.pcgamingwiki.com/wiki/Life_Is_Strange%3A_Reunion",
+    "tips": [
+     {
+      "text": "Les sauvegardes sont synchronisées avec Steam Cloud.",
+      "source": "PCGamingWiki",
+      "url": "https://www.pcgamingwiki.com/wiki/Life_Is_Strange%3A_Reunion"
+     },
+     {
+      "text": "Le HDR est disponible.",
+      "source": "PCGamingWiki",
+      "url": "https://www.pcgamingwiki.com/wiki/Life_Is_Strange%3A_Reunion"
+     },
+     {
+      "text": "Le mode fenêtré sans bordure est disponible.",
+      "source": "PCGamingWiki",
+      "url": "https://www.pcgamingwiki.com/wiki/Life_Is_Strange%3A_Reunion"
+     },
+     {
+      "text": "Mise à l'échelle disponible : TSR.",
+      "source": "PCGamingWiki",
+      "url": "https://www.pcgamingwiki.com/wiki/Life_Is_Strange%3A_Reunion"
+     }
+    ]
+   },
+   "guides": [
+    {
+     "id": "3696655051",
+     "title": "Все достижения 100% Life is Strange: Reunion\"выборы и перепалки\"",
+     "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=3696655051"
+    },
+    {
+     "id": "3724641679",
+     "title": "PRICEFIELD",
+     "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=3724641679"
+    },
+    {
+     "id": "3693333806",
+     "title": "All collectibles and achievements",
+     "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=3693333806"
+    },
+    {
+     "id": "3694439179",
+     "title": "100% Achievements Guide - Life is Strange: Reunion",
+     "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=3694439179"
+    },
+    {
+     "id": "3693569156",
+     "title": "All Achievements Walkthrough",
+     "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=3693569156"
+    }
+   ]
+  },
+  "3159330": {
+   "appid": 3159330,
+   "name": "Assassin's Creed Shadows",
+   "hltb": {
+    "id": 145003,
+    "name": "Assassin's Creed Shadows",
+    "url": "https://howlongtobeat.com/game/145003",
+    "release": "2025-03-20",
+    "main_s": 131411,
+    "main_n": 207,
+    "extra_s": 233828,
+    "extra_n": 581,
+    "complete_s": 360958,
+    "complete_n": 344
+   },
+   "pcgw": {
+    "title": "Assassin's Creed Shadows",
+    "url": "https://www.pcgamingwiki.com/wiki/Assassin's_Creed_Shadows",
+    "tips": [
+     {
+      "text": "Un mode 120 images/seconde est disponible.",
+      "source": "PCGamingWiki",
+      "url": "https://www.pcgamingwiki.com/wiki/Assassin's_Creed_Shadows"
+     },
+     {
+      "text": "Les commandes clavier sont remappables.",
+      "source": "PCGamingWiki",
+      "url": "https://www.pcgamingwiki.com/wiki/Assassin's_Creed_Shadows"
+     },
+     {
+      "text": "Mise à l'échelle disponible : DLSS 3.7, FSR 3.1, XeSS 2.",
+      "source": "PCGamingWiki",
+      "url": "https://www.pcgamingwiki.com/wiki/Assassin's_Creed_Shadows"
+     }
+    ]
+   },
+   "guides": [
+    {
+     "id": "3624527472",
+     "title": "🧰 All 35 Hidden Legendary Chests location (Chests not marked on the map)",
+     "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=3624527472"
+    },
+    {
+     "id": "3448674721",
+     "title": "Čeština Assassin’s Creed Shadows",
+     "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=3448674721"
+    },
+    {
+     "id": "3574447247",
+     "title": "Сохранение НГ+; По лезвию МОД",
+     "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=3574447247"
+    },
+    {
+     "id": "3450312246",
+     "title": "《刺客信条：影》全成就攻略",
+     "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=3450312246"
+    },
+    {
+     "id": "3463696147",
+     "title": "《刺客信条：影》全成就指南",
+     "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=3463696147"
+    }
+   ]
+  },
+  "4126040": {
+   "appid": 4126040,
+   "name": "Aniimo",
+   "hltb": {
+    "id": 169429,
+    "name": "Aniimo",
+    "url": "https://howlongtobeat.com/game/169429",
+    "release": "2026",
+    "main_s": 80258,
+    "main_n": 12,
+    "extra_s": 175407,
+    "extra_n": 8,
+    "complete_s": 507480,
+    "complete_n": 5
+   },
+   "pcgw": {
+    "title": "Aniimo",
+    "url": "https://www.pcgamingwiki.com/wiki/Aniimo",
+    "tips": [
+     {
+      "text": "Les commandes clavier sont remappables.",
+      "source": "PCGamingWiki",
+      "url": "https://www.pcgamingwiki.com/wiki/Aniimo"
+     },
+     {
+      "text": "Mise à l'échelle disponible : DLSS 4.6, TAAU.",
+      "source": "PCGamingWiki",
+      "url": "https://www.pcgamingwiki.com/wiki/Aniimo"
+     }
+    ]
+   },
+   "guides": [
+    {
+     "id": "3853947513",
+     "title": "Client Manual File Optimization",
+     "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=3853947513"
+    },
+    {
+     "id": "3851301774",
+     "title": "How to beat Lita Level 60 as a cozy player",
+     "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=3851301774"
+    },
+    {
+     "id": "3843586068",
+     "title": "Homeland Visual Layout Planner (Free Browser Tool)",
+     "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=3843586068"
+    },
+    {
+     "id": "3806528731",
+     "title": "F2P / Low-Spender Team That Covers Every Element",
+     "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=3806528731"
+    },
+    {
+     "id": "3806531356",
+     "title": "Egg Heist Guide: More Eggs, Better Loot, and Safer Runs",
+     "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=3806531356"
+    }
+   ]
+  }
+ }
+}

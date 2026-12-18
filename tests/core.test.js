@@ -450,3 +450,53 @@ test('snapOverdue : ok, en attente, en retard, créneau précédent perdu',()=>{
   assert.equal(o('steam',P(2026,12,2,16,47),P(2026,12,7,10)).slot,P(2026,12,5,20,30));
   assert.equal(o('steam',P(2026,12,2,16,47),P(2026,12,5,23)),null);               // sat. 20:30 + 24 h de grâce non écoulées
 });
+
+const SHADOWS={hltb:{id:145003,name:"Assassin's Creed Shadows",url:'https://howlongtobeat.com/game/145003',main_s:131411,main_n:207,extra_s:233828,extra_n:581,complete_s:360958,complete_n:344},
+  pcgw:{title:"Assassin's Creed Shadows",url:'https://www.pcgamingwiki.com/wiki/Assassin%27s_Creed_Shadows',tips:[{text:'Le HDR est disponible.',source:'PCGamingWiki',url:'https://www.pcgamingwiki.com/wiki/Assassin%27s_Creed_Shadows'}]},
+  guides:[{id:'1',title:'Parcours 100 %',url:'https://steamcommunity.com/sharedfiles/filedetails/?id=1'}]};
+test('guide : durées HLTB, comparaison au temps joué, repli sans donnée',()=>{
+  run('var G='+JSON.stringify(SHADOWS));
+  near(run("guideHour(G,'main')"),131411/3600);
+  near(run("guideHour(G,'complete')"),360958/3600);
+  assert.equal(run("guideHour(G,'nope')"),null);
+  assert.equal(run("guideHour({hltb:{main_s:0,main_n:10}},'main')"),null);
+  assert.equal(run("guideHour({hltb:{main_s:3600,main_n:0}},'main')"),null);
+  assert.equal(run("guideHour(null,'main')"),null);
+  assert.equal(run('guideHourText(null)'),'—');
+  assert.equal(run('guideHourText(0.01)'),'moins de 0,1 h');
+  assert.equal(run('guideHourText(36.503)'),'36,5 h');
+  assert.equal(run('guideCue(0,36)'),null);
+  assert.equal(run('guideCue(10,null)'),null);
+  const cue=run('guideCue(18,36)');assert.equal(cue.text,'50 % de la moyenne');near(cue.pct,50);
+  assert.equal(run('guideCue(40,36)').text,'Moyenne atteinte');
+  const top=run("guideTopHTML(G,3159330,\"Assassin's Creed Shadows\",112.8)");
+  assert.match(top,/Quêtes principales/);assert.match(top,/36,5 h/);assert.match(top,/100 %/);assert.match(top,/100,3 h/);
+  assert.match(top,/Moyenne atteinte/);assert.match(top,/data-w="100"/);assert.match(top,/HowLongToBeat/);
+  assert.match(top,/howlongtobeat.com\/game\/145003/);
+  const empty=run('guideTopHTML(null,431960,"Wallpaper Engine",0.1)');
+  assert.match(empty,/Quêtes principales/);assert.match(empty,/>—</);assert.doesNotMatch(empty,/\d,\d h/);
+  assert.match(empty,/howlongtobeat\.com\/\?q=Wallpaper%20Engine/);
+  const emptyPanel=run('guidePanelHTML(null,431960,"Wallpaper Engine",0.1)');
+  assert.match(emptyPanel,/steamcommunity.com\/app\/431960\/guides\/\?l=french/);
+  assert.match(emptyPanel,/pcgamingwiki.com\/w\/index.php\?search=Wallpaper%20Engine/);
+});
+test('guide : panneau, bouton, repli, aucun pseudo et aucun succès modifié',()=>{
+  run('var G='+JSON.stringify(SHADOWS));
+  const p=run("guidePanelHTML(G,3159330,\"Assassin's Creed Shadows\",112.8)");
+  assert.match(p,/role="dialog"/);assert.match(p,/id="guide"/);assert.match(p,/Histoire principale/);assert.match(p,/Histoire \+ extras/);
+  assert.match(p,/64,9 h|65,0 h/);assert.match(p,/Le HDR est disponible\./);assert.match(p,/Parcours 100 %/);
+  assert.match(p,/peut contenir des spoilers/);assert.match(p,/Guides Steam/);assert.match(p,/PCGamingWiki/);
+  assert.match(p,/Ton temps de jeu : <b>112,8 h<\/b>/);assert.match(p,/207 relevés/);assert.match(p,/id="guideX"/);
+  assert.doesNotMatch(p,/JoueurExemple|workshopItemAuthor/);
+  assert.doesNotMatch(p,/class="ach/);
+  const miss=run('guidePanelHTML(null,1,"Jeu sans fiche",0)');
+  assert.match(miss,/Pas de durée HowLongToBeat/);assert.match(miss,/Aucun réglage vérifié/);assert.match(miss,/Aucun guide Steam/);
+  assert.match(miss,/>—</);assert.doesNotMatch(miss,/\d,\d h/);
+  assert.match(miss,/pcgamingwiki.com\/w\/index.php\?search=Jeu%20sans%20fiche/);
+  const bt=run("guideActionsHTML('https://store.steampowered.com/app/1/',true,true)");
+  assert.match(bt,/id="gGuide"/);assert.match(bt,/📖 Guide/);assert.match(bt,/Page Steam/);
+  assert.match(bt,/id="gA" disabled>🎯 Objectif en cours/);
+  assert.match(bt,/steam-actions three/);
+  const no=run("guideActionsHTML('https://store.steampowered.com/app/1/',false,false)");
+  assert.doesNotMatch(no,/id="gA"/);assert.match(no,/id="gGuide"/);
+});

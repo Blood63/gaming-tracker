@@ -373,6 +373,34 @@ body[data-skin=px] main .cover{border-radius:0;border:4px solid #4a4585;box-shad
 body[data-skin=px] main .shots img{border-radius:0;border:4px solid #4a4585}
 body[data-skin=px] .back{width:44px;height:44px;padding:0 0 4px;font-size:1.3rem;--fill:#24214d;--top:#35316b;--bot:#17153a;--pc:#05040f;--fg:#e6e3ff;border-radius:0}
 body[data-skin=px] main .px.btnw{min-height:48px}
+.px-gd{--fill:#f6d860;--top:#fbeaa4;--bot:#d4b33a;--pc:#2b2205;--fg:#2b2205}
+.stats.gdetail{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(min-width:760px){.stats.gdetail{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.steam-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.45rem;margin:.8rem 0 .15rem}
+.steam-actions.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.steam-actions .px{width:100%;height:100%;min-width:0;max-width:100%;white-space:nowrap;text-align:center;line-height:1.15;font-size:.8rem;padding-left:calc(var(--p) + .22rem);padding-right:calc(var(--p) + .22rem)}
+/* sur téléphone, « Objectif en cours » prend toute la ligne : les trois libellés restent sur une seule ligne */
+@media(max-width:759px){.steam-actions.three{grid-template-columns:1fr 1fr}.steam-actions.three #gA{grid-column:1 / -1}}
+@media(min-width:760px){.steam-actions{grid-template-columns:repeat(2,minmax(0,240px));justify-content:start}.steam-actions.three{grid-template-columns:repeat(3,minmax(0,240px))}.steam-actions .px{font-size:.92rem;white-space:nowrap}}
+.guide-back{display:none;position:fixed;inset:0;z-index:80;background:rgba(5,4,18,.72);align-items:flex-end;justify-content:center;padding:0 0 calc(var(--nav) + var(--safe))}
+.guide-back.on{display:flex}
+@media(min-width:900px){.guide-back{align-items:center;padding:2rem}}
+.guide-panel{width:min(640px,100%);max-height:min(86vh,820px);overflow:auto;background:#1a1740;border:4px solid #4a4585;box-shadow:6px 6px 0 rgba(0,0,0,.55);padding:.9rem .9rem 1.1rem;color:var(--txt)}
+.guide-h{display:flex;align-items:center;justify-content:space-between;gap:.6rem;margin-bottom:.2rem}
+.guide-h h3{margin:0;font-size:1.05rem;line-height:1.25;min-width:0}
+.guide-h .px{flex:none}
+.guide-panel h2{margin:1rem 0 .5rem}
+.guide-times{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.4rem}
+.guide-times .gt{padding:.55rem .4rem;min-width:0}
+.guide-times .k{font-size:.66rem;text-transform:uppercase;letter-spacing:.04em;color:var(--mut);line-height:1.2}
+.guide-times .v{font-size:1.12rem;font-weight:700;margin-top:.12rem}
+.guide-times .d,.guide-src{font-size:.75rem}
+.guide-tip{list-style:none;margin:.2rem 0 0;padding:0;display:grid;gap:.45rem}
+.guide-tip li{padding:.55rem .7rem;background:#14123a;border:4px solid #3a356f;box-shadow:3px 3px 0 rgba(0,0,0,.45);line-height:1.35}
+.guide-links{display:grid;gap:.45rem}
+.guide-links .px{width:100%}
+@media(min-width:560px){.guide-links{grid-template-columns:repeat(3,minmax(0,1fr))}}
+body.guide-open{overflow:hidden}
 .px:disabled{opacity:.6;cursor:default;transform:none!important}
 /* ========== RL : thème selon la voiture (data-car) + fond 2 voitures ========== */
 body[data-theme=rl][data-car="1"]{--cy:#ff9fd2;--vi:#b57bff;--rl:#ff9fd2;--bg:#120a15;--mut:#d6c2d4;--line:rgba(255,170,215,.24);--hdr:rgba(20,10,22,.78);--navbg:rgba(22,11,24,.9);--grad:linear-gradient(90deg,#ffb3dc,#f6eef5 55%,#c39bff)}
