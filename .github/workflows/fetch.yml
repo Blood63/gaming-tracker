@@ -71,6 +71,10 @@ jobs:
       - if: steps.season.outputs.run == 'true' && steps.slot.outputs.skip != 'true' && inputs.only != 'achievements'
         run: python3 tools/fetch_store.py || echo "store fetch failed"
       - if: steps.season.outputs.run == 'true' && steps.slot.outputs.skip != 'true' && inputs.only != 'achievements'
+        run: |
+          python3 -m pip install --disable-pip-version-check 'curl_cffi==0.17.1'
+          python3 tools/fetch_steam_guides.py || echo "steam guides failed"
+      - if: steps.season.outputs.run == 'true' && steps.slot.outputs.skip != 'true' && inputs.only != 'achievements'
         run: python3 tools/fetch_ballchasing.py || echo "ballchasing failed"
         env:
           BALLCHASING_API_KEY: ${{ secrets.BALLCHASING_API_KEY }}
@@ -82,7 +86,7 @@ jobs:
       - id: pub
         if: steps.season.outputs.run == 'true' && (steps.slot.outputs.skip != 'true' || inputs.only == 'achievements')
         # Publication vérifiée (5 essais sur la dernière version de main, relevé conservé, check_data.py) : rouge si non publiée.
-        env: { KEEP: "1", ADD: "history steam_latest.json ballchasing_latest.json store.json valorant.json steam_achievements.json", TZ: Europe/Paris }
+        env: { KEEP: "1", ADD: "history steam_latest.json ballchasing_latest.json store.json valorant.json steam_achievements.json steam_guides.json", TZ: Europe/Paris }
         run: |
           MSG="Snapshot $(date -I)" bash tools/push_data.sh
       - name: Déployer le site (Pages)

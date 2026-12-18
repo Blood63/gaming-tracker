@@ -1,6 +1,6 @@
 {
- "v": "327f94d30b8f",
- "at": "2026-12-17T22:11:26+01:00",
+ "v": "2065ef7a3d65",
+ "at": "2026-12-18T15:16:15+00:00",
  "f": {
   "history/steam.jsonl": "0476872881",
   "store.json": "efb6bc4eae",
@@ -21,6 +21,7 @@
   "ballchasing_app.json": "64bae16911",
   "ballchasing_analysis.json": "aa335a0adf",
   "steam_latest.json": "4ab7760950",
+  "steam_guides.json": "fb0d2e23d4",
   "home.json": "d660fb459f"
  }
 }
