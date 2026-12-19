@@ -3,19 +3,19 @@
  "fetched_at": "2026-12-18T22:07:28+01:00",
  "status": "ok",
  "replays_found": 125,
- "replays_count": 716,
+ "replays_count": 717,
  "playlists": {
   "3v3": {
-   "matches": 443,
-   "wins": 229,
-   "win_rate": 51.7,
-   "goals": 379,
-   "assists": 246,
+   "matches": 444,
+   "wins": 230,
+   "win_rate": 51.8,
+   "goals": 380,
+   "assists": 248,
    "saves": 239,
-   "shots": 821,
-   "score_avg": 266.6,
+   "shots": 824,
+   "score_avg": 266.7,
    "goals_avg": 0.86,
-   "shot_pct": 46.2,
+   "shot_pct": 46.1,
    "mvp": 7,
    "boost_avg": 53.5,
    "rank": null,
@@ -322,19 +322,19 @@
   {
    "week": "2026-S51",
    "start": "2026-12-14",
-   "matches": 64,
-   "wins": 35,
+   "matches": 65,
+   "wins": 36,
    "avg": {
     "shooting_pct": 38.2,
-    "avg_boost": 50.6,
-    "pct_zero_boost": 15.2,
-    "pct_supersonic": 16.3,
-    "pct_behind_ball": 71.1,
+    "avg_boost": 50.5,
+    "pct_zero_boost": 15.3,
+    "pct_supersonic": 16.4,
+    "pct_behind_ball": 71.2,
     "pct_def_third": 46.7,
-    "pct_most_forward": 43.0,
-    "bpm": 388.5
+    "pct_most_forward": 42.9,
+    "bpm": 387.7
    },
-   "saves": 0.69,
+   "saves": 0.68,
    "goals": 0.94,
    "focus": {
     "k": "pct_full_boost",
@@ -82371,6 +82371,111 @@
       "label": "Temps supersonique",
       "value": 16.7,
       "txt": "Bonne vitesse de jeu"
+     }
+    ]
+   }
+  },
+  {
+   "id": "DAB83B1844CB9D93DF87B28DED804A26",
+   "src": "local",
+   "lid": "DAB83B1844CB9D93DF87B28DED804A26",
+   "date": "2026-12-19T14:31:02Z",
+   "playlist": "3v3",
+   "map": "Farmstead (Pitched)",
+   "duration": 296,
+   "overtime": false,
+   "team_goals": 4,
+   "opp_goals": 2,
+   "result": "win",
+   "goals": 1,
+   "assists": 2,
+   "saves": 0,
+   "shots": 3,
+   "score": 296,
+   "mvp": false,
+   "boost_avg": 43.0,
+   "bpm": 340,
+   "rank": null,
+   "rank_tier": null,
+   "rank_div": null,
+   "mmr": null,
+   "rl_id": "DAB83B1844CB9D93DF87B28DED804A26",
+   "m": {
+    "shooting_pct": 33.3,
+    "shots_against": 6,
+    "goals_against": 2,
+    "clears": 0,
+    "centers": 4,
+    "aerial_hits": 2,
+    "bpm": 340,
+    "avg_boost": 43.0,
+    "pct_zero_boost": 22.7,
+    "pct_full_boost": 17.9,
+    "stolen": 190.0,
+    "overfill_pct": 7.1,
+    "small_pads": 47,
+    "big_pads": 10,
+    "avg_speed": 1551.0,
+    "pct_supersonic": 19.5,
+    "pct_slow": 43.5,
+    "pct_ground": 59.8,
+    "pct_high_air": 1.9,
+    "powerslides": 12,
+    "pct_def_third": 47.5,
+    "pct_off_third": 23.9,
+    "pct_behind_ball": 73.7,
+    "pct_most_back": 41.1,
+    "pct_most_forward": 34.9,
+    "pct_closest_ball": 36.2,
+    "dist_mates": 3577.0,
+    "demos": 0,
+    "demos_taken": 1
+   },
+   "name": "443Blood",
+   "bots": false,
+   "analysis": {
+    "weaknesses": [
+     {
+      "k": "pct_zero_boost",
+      "label": "Temps à 0 boost",
+      "value": 22.7,
+      "bench": [
+       null,
+       12
+      ],
+      "txt": "Tu passes trop de temps sans boost : tu es lent et vulnérable.",
+      "drill": "Après chaque action, repasse par 2-3 petites pastilles avant de revenir ; en free play, fais des tours de terrain en ramassant uniquement les petites pastilles."
+     },
+     {
+      "k": "pct_full_boost",
+      "label": "Temps à 100 boost",
+      "value": 17.9,
+      "bench": [
+       null,
+       14
+      ],
+      "txt": "Tu gardes ton boost plein trop longtemps (boost « dormant »).",
+      "drill": "Utilise ton boost dès 100 pour gagner en vitesse ou mettre la pression ; vise à arriver à la balle avec 30-60 de boost."
+     }
+    ],
+    "strengths": [
+     {
+      "k": "pct_supersonic",
+      "label": "Temps supersonique",
+      "value": 19.5,
+      "txt": "Bonne vitesse de jeu"
+     },
+     {
+      "k": "avg_boost",
+      "label": "Boost moyen",
+      "value": 43.0,
+      "txt": "Bonne gestion du boost"
+     },
+     {
+      "k": "overfill_pct",
+      "label": "Boost gaspillé (surplus)",
+      "value": 7.1,
+      "txt": "Peu de boost gaspillé"
      }
     ]
    }
