@@ -1,5 +1,5 @@
 {
- "fetched_at": "2026-12-19T22:34:10.937612+00:00",
+ "fetched_at": "2026-12-20T00:00:07.968303+00:00",
  "apps": {
   "3159330": {
    "name": "Assassin’s Creed Shadows",
@@ -847,6 +847,86 @@
    "dlc": [],
    "url": "https://store.steampowered.com/app/945360/"
   },
+  "936790": {
+   "name": "Life is Strange: True Colors",
+   "type": "game",
+   "short_description": "Alex Chen est douée d'un pouvoir d'empathie qui lui permet d'absorber et de manipuler les émotions des autres. Lorsque son frère meurt lors d'un accident, Alex doit l'utiliser pour découvrir la vérité, et révéler des secrets enfouis depuis longtemps.",
+   "header_image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/936790/header.jpg?t=1771867255",
+   "capsule": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/936790/capsule_231x87.jpg?t=1771867255",
+   "background": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/936790/page_bg_raw.jpg?t=1771867255",
+   "developers": [
+    "Deck Nine"
+   ],
+   "publishers": [
+    "Square Enix"
+   ],
+   "genres": [
+    "Action",
+    "Aventure"
+   ],
+   "categories": [
+    "Solo",
+    "Succès Steam",
+    "Compat. contrôleurs complète",
+    "Cartes à échanger Steam",
+    "Taille de texte réglable",
+    "Alternatives de couleurs",
+    "#category_contrast_controls",
+    "Contrôle du volume différencié"
+   ],
+   "release_date": "9 sept. 2021",
+   "metacritic": null,
+   "price": {
+    "text": "17,99€",
+    "initial": "59,99€",
+    "discount": 70
+   },
+   "screenshots": [
+    "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/936790/ss_93afc98cccbc51c1364fedb56548896c69ef3704.600x338.jpg?t=1771867255",
+    "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/936790/ss_92b4caae062d5aebe04ab738db4b78d1c623e3c5.600x338.jpg?t=1771867255",
+    "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/936790/ss_e5627051a221b6630cb3d9dacc69065fd1a4f8da.600x338.jpg?t=1771867255",
+    "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/936790/ss_57a8d1468ecbd7fe2f9629b024dd41ba33187148.600x338.jpg?t=1771867255",
+    "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/936790/ss_9d3698ec2b942b399792e158a810c324bc265724.600x338.jpg?t=1771867255",
+    "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/936790/ss_2d6ddcab998249ccfe50a485ddab78f6c8754f05.600x338.jpg?t=1771867255",
+    "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/936790/ss_7bc096f1671436306b650fbacc82ce476749df1f.600x338.jpg?t=1771867255",
+    "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/936790/ss_5ed82644652a80b5b26310c7f7f55b68186af4ab.600x338.jpg?t=1771867255"
+   ],
+   "screenshots_full": [
+    "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/936790/ss_93afc98cccbc51c1364fedb56548896c69ef3704.1920x1080.jpg?t=1771867255",
+    "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/936790/ss_92b4caae062d5aebe04ab738db4b78d1c623e3c5.1920x1080.jpg?t=1771867255",
+    "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/936790/ss_e5627051a221b6630cb3d9dacc69065fd1a4f8da.1920x1080.jpg?t=1771867255",
+    "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/936790/ss_57a8d1468ecbd7fe2f9629b024dd41ba33187148.1920x1080.jpg?t=1771867255",
+    "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/936790/ss_9d3698ec2b942b399792e158a810c324bc265724.1920x1080.jpg?t=1771867255",
+    "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/936790/ss_2d6ddcab998249ccfe50a485ddab78f6c8754f05.1920x1080.jpg?t=1771867255",
+    "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/936790/ss_7bc096f1671436306b650fbacc82ce476749df1f.1920x1080.jpg?t=1771867255",
+    "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/936790/ss_5ed82644652a80b5b26310c7f7f55b68186af4ab.1920x1080.jpg?t=1771867255"
+   ],
+   "achievements_total": 40,
+   "dlc_count": 2,
+   "dlc": [
+    {
+     "appid": 1450571,
+     "name": "Life is Strange: True Colors - Alex Outfit Pack",
+     "price": {
+      "text": "3,99€",
+      "initial": null,
+      "discount": 0
+     },
+     "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1450571/header.jpg?t=1645714891",
+     "release": "9 sept. 2021",
+     "url": "https://store.steampowered.com/app/1450571/"
+    },
+    {
+     "appid": 1571390,
+     "name": "Life is Strange: True Colors - Deluxe Upgrade",
+     "price": null,
+     "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1571390/header.jpg?t=1645714874",
+     "release": "9 sept. 2021",
+     "url": "https://store.steampowered.com/app/1571390/"
+    }
+   ],
+   "url": "https://store.steampowered.com/app/936790/"
+  },
   "4126040": {
    "name": "Aniimo",
    "type": "game",
@@ -1135,86 +1215,6 @@
     }
    ],
    "url": "https://store.steampowered.com/app/2373990/"
-  },
-  "936790": {
-   "name": "Life is Strange: True Colors",
-   "type": "game",
-   "short_description": "Alex Chen est douée d'un pouvoir d'empathie qui lui permet d'absorber et de manipuler les émotions des autres. Lorsque son frère meurt lors d'un accident, Alex doit l'utiliser pour découvrir la vérité, et révéler des secrets enfouis depuis longtemps.",
-   "header_image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/936790/header.jpg?t=1771867255",
-   "capsule": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/936790/capsule_231x87.jpg?t=1771867255",
-   "background": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/936790/page_bg_raw.jpg?t=1771867255",
-   "developers": [
-    "Deck Nine"
-   ],
-   "publishers": [
-    "Square Enix"
-   ],
-   "genres": [
-    "Action",
-    "Aventure"
-   ],
-   "categories": [
-    "Solo",
-    "Succès Steam",
-    "Compat. contrôleurs complète",
-    "Cartes à échanger Steam",
-    "Taille de texte réglable",
-    "Alternatives de couleurs",
-    "#category_contrast_controls",
-    "Contrôle du volume différencié"
-   ],
-   "release_date": "9 sept. 2021",
-   "metacritic": null,
-   "price": {
-    "text": "17,99€",
-    "initial": "59,99€",
-    "discount": 70
-   },
-   "screenshots": [
-    "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/936790/ss_93afc98cccbc51c1364fedb56548896c69ef3704.600x338.jpg?t=1771867255",
-    "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/936790/ss_92b4caae062d5aebe04ab738db4b78d1c623e3c5.600x338.jpg?t=1771867255",
-    "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/936790/ss_e5627051a221b6630cb3d9dacc69065fd1a4f8da.600x338.jpg?t=1771867255",
-    "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/936790/ss_57a8d1468ecbd7fe2f9629b024dd41ba33187148.600x338.jpg?t=1771867255",
-    "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/936790/ss_9d3698ec2b942b399792e158a810c324bc265724.600x338.jpg?t=1771867255",
-    "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/936790/ss_2d6ddcab998249ccfe50a485ddab78f6c8754f05.600x338.jpg?t=1771867255",
-    "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/936790/ss_7bc096f1671436306b650fbacc82ce476749df1f.600x338.jpg?t=1771867255",
-    "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/936790/ss_5ed82644652a80b5b26310c7f7f55b68186af4ab.600x338.jpg?t=1771867255"
-   ],
-   "screenshots_full": [
-    "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/936790/ss_93afc98cccbc51c1364fedb56548896c69ef3704.1920x1080.jpg?t=1771867255",
-    "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/936790/ss_92b4caae062d5aebe04ab738db4b78d1c623e3c5.1920x1080.jpg?t=1771867255",
-    "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/936790/ss_e5627051a221b6630cb3d9dacc69065fd1a4f8da.1920x1080.jpg?t=1771867255",
-    "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/936790/ss_57a8d1468ecbd7fe2f9629b024dd41ba33187148.1920x1080.jpg?t=1771867255",
-    "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/936790/ss_9d3698ec2b942b399792e158a810c324bc265724.1920x1080.jpg?t=1771867255",
-    "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/936790/ss_2d6ddcab998249ccfe50a485ddab78f6c8754f05.1920x1080.jpg?t=1771867255",
-    "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/936790/ss_7bc096f1671436306b650fbacc82ce476749df1f.1920x1080.jpg?t=1771867255",
-    "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/936790/ss_5ed82644652a80b5b26310c7f7f55b68186af4ab.1920x1080.jpg?t=1771867255"
-   ],
-   "achievements_total": 40,
-   "dlc_count": 2,
-   "dlc": [
-    {
-     "appid": 1450571,
-     "name": "Life is Strange: True Colors - Alex Outfit Pack",
-     "price": {
-      "text": "3,99€",
-      "initial": null,
-      "discount": 0
-     },
-     "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1450571/header.jpg?t=1645714891",
-     "release": "9 sept. 2021",
-     "url": "https://store.steampowered.com/app/1450571/"
-    },
-    {
-     "appid": 1571390,
-     "name": "Life is Strange: True Colors - Deluxe Upgrade",
-     "price": null,
-     "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1571390/header.jpg?t=1645714874",
-     "release": "9 sept. 2021",
-     "url": "https://store.steampowered.com/app/1571390/"
-    }
-   ],
-   "url": "https://store.steampowered.com/app/936790/"
   },
   "960910": {
    "name": "Heavy Rain",

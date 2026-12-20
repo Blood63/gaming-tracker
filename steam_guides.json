@@ -1,6 +1,6 @@
 {
  "v": 1,
- "fetched_at": "2026-12-19T22:38:21+00:00",
+ "fetched_at": "2026-12-20T00:04:07+00:00",
  "sources": [
   "HowLongToBeat",
   "PCGamingWiki",
@@ -827,8 +827,8 @@
     "main_n": 1317,
     "extra_s": 64690,
     "extra_n": 1400,
-    "complete_s": 88215,
-    "complete_n": 622
+    "complete_s": 88223,
+    "complete_n": 623
    },
    "guides": [
     {
@@ -847,14 +847,14 @@
      "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=3768882984"
     },
     {
-     "id": "3780407937",
-     "title": "The Last of Us Part I 100% Achievement Guide",
-     "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=3780407937"
-    },
-    {
      "id": "2954478340",
      "title": "[RU] Оптимизация и улучшение производительности The Last of Us Part I",
      "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=2954478340"
+    },
+    {
+     "id": "3780407937",
+     "title": "The Last of Us Part I 100% Achievement Guide",
+     "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=3780407937"
     }
    ]
   },
