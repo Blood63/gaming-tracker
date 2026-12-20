@@ -1,6 +1,6 @@
 {
  "source": "captures tracker.gg, mise à jour manuelle",
- "updated": "2026-11-18",
+ "updated": "2026-12-20",
  "player": "443Blood",
  "platform": "Epic",
  "season": "Saison 24 (S38 tracker.gg)",
@@ -23,7 +23,7 @@
    "name": "Double 2v2",
    "tier": 9,
    "tier_name": "Platine I",
-   "div": 1,
+   "div": 2,
    "mmr": 662,
    "percentile": "Bottom 5 %",
    "matches": 130,
@@ -33,20 +33,22 @@
     "type": "loss",
     "count": 7
    },
-   "rank_at": "2026-11-18T22:01:00+01:00"
+   "rank_at": "2026-12-20T23:36:00+01:00",
+   "mmr_at": "2026-11-18T22:01:00+01:00"
   },
   {
    "id": "3v3",
    "name": "Standard 3v3",
-   "tier": 7,
-   "tier_name": "Or II",
+   "tier": 9,
+   "tier_name": "Platine I",
    "div": 2,
    "mmr": 544,
    "percentile": "Bottom 14 %",
    "matches": 220,
    "best_mmr": 654,
    "best_season": "S38",
-   "rank_at": "2026-11-18T22:01:00+01:00"
+   "rank_at": "2026-12-20T23:36:00+01:00",
+   "mmr_at": "2026-11-18T22:01:00+01:00"
   }
  ],
  "other": [
@@ -167,6 +169,20 @@
    "tier": 7,
    "div": 2,
    "mmr": 544
+  },
+  {
+   "date": "2026-12-20T23:36:00+01:00",
+   "playlist": "2v2",
+   "tier": 9,
+   "div": 2,
+   "mmr": null
+  },
+  {
+   "date": "2026-12-20T23:36:00+01:00",
+   "playlist": "3v3",
+   "tier": 9,
+   "div": 2,
+   "mmr": null
   }
  ]
 }
