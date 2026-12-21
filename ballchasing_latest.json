@@ -3,37 +3,37 @@
  "fetched_at": "2026-12-20T21:34:15+01:00",
  "status": "ok",
  "replays_found": 125,
- "replays_count": 726,
+ "replays_count": 728,
  "playlists": {
   "3v3": {
-   "matches": 453,
-   "wins": 236,
-   "win_rate": 52.1,
-   "goals": 384,
-   "assists": 256,
+   "matches": 454,
+   "wins": 237,
+   "win_rate": 52.2,
+   "goals": 385,
+   "assists": 257,
    "saves": 242,
    "shots": 839,
    "score_avg": 265.9,
    "goals_avg": 0.85,
-   "shot_pct": 45.8,
+   "shot_pct": 45.9,
    "mvp": 7,
    "boost_avg": 53.3,
    "rank": null,
    "mmr": null
   },
   "2v2": {
-   "matches": 262,
+   "matches": 263,
    "wins": 139,
-   "win_rate": 53.1,
-   "goals": 388,
+   "win_rate": 52.9,
+   "goals": 389,
    "assists": 173,
    "saves": 217,
-   "shots": 736,
-   "score_avg": 401.8,
+   "shots": 738,
+   "score_avg": 401.5,
    "goals_avg": 1.48,
    "shot_pct": 52.7,
    "mvp": 15,
-   "boost_avg": 49.7,
+   "boost_avg": 49.8,
    "rank": null,
    "mmr": null
   },
@@ -346,20 +346,20 @@
   {
    "week": "2026-S52",
    "start": "2026-12-21",
-   "matches": 9,
-   "wins": 6,
+   "matches": 11,
+   "wins": 7,
    "avg": {
-    "shooting_pct": 24.4,
+    "shooting_pct": 24.5,
     "avg_boost": 46.7,
-    "pct_zero_boost": 14.4,
-    "pct_supersonic": 19.1,
+    "pct_zero_boost": 14.3,
+    "pct_supersonic": 19.7,
     "pct_behind_ball": 71.0,
-    "pct_def_third": 47.4,
-    "pct_most_forward": 36.9,
-    "bpm": 379.3
+    "pct_def_third": 47.2,
+    "pct_most_forward": 37.9,
+    "bpm": 386.3
    },
-   "saves": 0.33,
-   "goals": 0.44,
+   "saves": 0.27,
+   "goals": 0.55,
    "focus": {
     "k": "shooting_pct",
     "label": "Précision de tir",
@@ -82505,6 +82505,122 @@
    }
   },
   {
+   "id": "2EA0AFA211F1FD4D4351478C459FE61A",
+   "src": "local",
+   "lid": "2EA0AFA211F1FD4D4351478C459FE61A",
+   "date": "2026-12-21T13:45:36Z",
+   "playlist": "2v2",
+   "map": "Uf Day",
+   "duration": 343,
+   "overtime": true,
+   "team_goals": 1,
+   "opp_goals": 2,
+   "result": "loss",
+   "goals": 1,
+   "assists": 0,
+   "saves": 0,
+   "shots": 2,
+   "score": 312,
+   "mvp": false,
+   "boost_avg": 52.7,
+   "bpm": 424,
+   "rank": null,
+   "rank_tier": null,
+   "rank_div": null,
+   "mmr": null,
+   "rl_id": "2EA0AFA211F1FD4D4351478C459FE61A",
+   "m": {
+    "shooting_pct": 50.0,
+    "shots_against": 2,
+    "goals_against": 2,
+    "clears": 2,
+    "centers": 10,
+    "aerial_hits": 2,
+    "bpm": 424,
+    "avg_boost": 52.7,
+    "pct_zero_boost": 12.5,
+    "pct_full_boost": 19.8,
+    "stolen": 610.0,
+    "overfill_pct": 10.6,
+    "small_pads": 55,
+    "big_pads": 22,
+    "avg_speed": 1545.0,
+    "pct_supersonic": 16.3,
+    "pct_slow": 42.3,
+    "pct_ground": 54.7,
+    "pct_high_air": 1.8,
+    "powerslides": 17,
+    "pct_def_third": 39.6,
+    "pct_off_third": 28.3,
+    "pct_behind_ball": 75.3,
+    "pct_most_back": 57.1,
+    "pct_most_forward": 45.5,
+    "pct_closest_ball": 46.0,
+    "dist_mates": 2939.0,
+    "demos": 3,
+    "demos_taken": 1
+   },
+   "name": "443Blood",
+   "bots": false,
+   "analysis": {
+    "weaknesses": [
+     {
+      "k": "pct_full_boost",
+      "label": "Temps à 100 boost",
+      "value": 19.8,
+      "bench": [
+       null,
+       14
+      ],
+      "txt": "Tu gardes ton boost plein trop longtemps (boost « dormant »).",
+      "drill": "Utilise ton boost dès 100 pour gagner en vitesse ou mettre la pression ; vise à arriver à la balle avec 30-60 de boost."
+     },
+     {
+      "k": "pct_most_back",
+      "label": "Temps en dernier défenseur",
+      "value": 57.1,
+      "bench": [
+       20,
+       45
+      ],
+      "txt": "Ton équilibre attaque/défense est déséquilibré.",
+      "drill": "En 3v3, vise ~1/3 du temps en dernier défenseur : alterne 1er, 2e, 3e homme."
+     },
+     {
+      "k": "avg_boost",
+      "label": "Boost moyen",
+      "value": 52.7,
+      "bench": [
+       28,
+       45
+      ],
+      "txt": "Gestion du boost à revoir.",
+      "drill": "Joue « Boost minimum » : ramasse surtout les petites pastilles sur ton trajet et ne roule pas en boostant à fond sans raison."
+     }
+    ],
+    "strengths": [
+     {
+      "k": "shooting_pct",
+      "label": "Précision de tir",
+      "value": 50.0,
+      "txt": "Bonne précision devant le but"
+     },
+     {
+      "k": "pct_supersonic",
+      "label": "Temps supersonique",
+      "value": 16.3,
+      "txt": "Bonne vitesse de jeu"
+     },
+     {
+      "k": "bpm",
+      "label": "Boost ramassé / min",
+      "value": 424,
+      "txt": "Bon ramassage de boost"
+     }
+    ]
+   }
+  },
+  {
    "id": "B5B284C849D57826E7158493D994589E",
    "src": "local",
    "lid": "B5B284C849D57826E7158493D994589E",
@@ -82848,6 +82964,111 @@
       "label": "Temps à 0 boost",
       "value": 9.2,
       "txt": "Rarement à court de boost"
+     }
+    ]
+   }
+  },
+  {
+   "id": "C526AC5611F1FD61A4D5F6A3381B22F2",
+   "src": "local",
+   "lid": "C526AC5611F1FD61A4D5F6A3381B22F2",
+   "date": "2026-12-21T16:12:58Z",
+   "playlist": "3v3",
+   "map": "Forbidden Temple (Day)",
+   "duration": 309,
+   "overtime": false,
+   "team_goals": 5,
+   "opp_goals": 0,
+   "result": "win",
+   "goals": 1,
+   "assists": 1,
+   "saves": 0,
+   "shots": 0,
+   "score": 256,
+   "mvp": false,
+   "boost_avg": 40.5,
+   "bpm": 411,
+   "rank": null,
+   "rank_tier": null,
+   "rank_div": null,
+   "mmr": null,
+   "rl_id": "C526AC5611F1FD61A4D5F6A3381B22F2",
+   "m": {
+    "shooting_pct": 0.0,
+    "shots_against": 4,
+    "goals_against": 0,
+    "clears": 2,
+    "centers": 4,
+    "aerial_hits": 0,
+    "bpm": 411,
+    "avg_boost": 40.5,
+    "pct_zero_boost": 15.1,
+    "pct_full_boost": 5.7,
+    "stolen": 428.0,
+    "overfill_pct": 7.1,
+    "small_pads": 57,
+    "big_pads": 16,
+    "avg_speed": 1735.0,
+    "pct_supersonic": 27.8,
+    "pct_slow": 32.3,
+    "pct_ground": 61.1,
+    "pct_high_air": 0.1,
+    "powerslides": 12,
+    "pct_def_third": 52.9,
+    "pct_off_third": 20.0,
+    "pct_behind_ball": 66.6,
+    "pct_most_back": 26.8,
+    "pct_most_forward": 39.6,
+    "pct_closest_ball": 33.4,
+    "dist_mates": 3418.0,
+    "demos": 3,
+    "demos_taken": 1
+   },
+   "name": "443Blood",
+   "bots": false,
+   "analysis": {
+    "weaknesses": [
+     {
+      "k": "shooting_pct",
+      "label": "Précision de tir",
+      "value": 0.0,
+      "bench": [
+       30,
+       null
+      ],
+      "txt": "Tes tirs manquent souvent le cadre.",
+      "drill": "Training packs de tir débutant/intermédiaire (menu Entraînement › Packs de la communauté, recherche « shooting ») et 10 min de free play à frapper la balle au sol vers le but en visant les coins."
+     },
+     {
+      "k": "pct_zero_boost",
+      "label": "Temps à 0 boost",
+      "value": 15.1,
+      "bench": [
+       null,
+       12
+      ],
+      "txt": "Tu passes trop de temps sans boost : tu es lent et vulnérable.",
+      "drill": "Après chaque action, repasse par 2-3 petites pastilles avant de revenir ; en free play, fais des tours de terrain en ramassant uniquement les petites pastilles."
+     }
+    ],
+    "strengths": [
+     {
+      "k": "pct_supersonic",
+      "label": "Temps supersonique",
+      "value": 27.8,
+      "txt": "Bonne vitesse de jeu"
+     },
+     {
+      "k": "overfill_pct",
+      "label": "Boost gaspillé (surplus)",
+      "value": 7.1,
+      "txt": "Peu de boost gaspillé"
+     },
+     {
+      "k": "avg_boost",
+      "label": "Boost moyen",
+      "value": 40.5,
+      "txt": "Bonne gestion du boost"
      }
     ]
    }
