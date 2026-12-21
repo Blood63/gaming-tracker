@@ -1,6 +1,6 @@
 {
  "source": "captures tracker.gg, mise à jour manuelle",
- "updated": "2026-12-20",
+ "updated": "2026-12-21",
  "player": "443Blood",
  "platform": "Epic",
  "season": "Saison 24 (S38 tracker.gg)",
@@ -24,7 +24,7 @@
    "tier": 9,
    "tier_name": "Platine I",
    "div": 2,
-   "mmr": 662,
+   "mmr": 660,
    "percentile": "Bottom 5 %",
    "matches": 130,
    "best_mmr": 662,
@@ -33,22 +33,20 @@
     "type": "loss",
     "count": 7
    },
-   "rank_at": "2026-12-20T23:38:00+01:00",
-   "mmr_at": "2026-11-18T22:01:00+01:00"
+   "rank_at": "2026-12-21T18:45:00+01:00"
   },
   {
    "id": "3v3",
    "name": "Standard 3v3",
-   "tier": 9,
-   "tier_name": "Platine I",
+   "tier": 10,
+   "tier_name": "Platine II",
    "div": 2,
-   "mmr": 544,
+   "mmr": 721,
    "percentile": "Bottom 14 %",
    "matches": 220,
-   "best_mmr": 654,
-   "best_season": "S38",
-   "rank_at": "2026-12-20T23:38:00+01:00",
-   "mmr_at": "2026-11-18T22:01:00+01:00"
+   "best_mmr": 721,
+   "best_season": "saison actuelle",
+   "rank_at": "2026-12-21T18:45:00+01:00"
   }
  ],
  "other": [
@@ -94,6 +92,12 @@
    "date": "2026-11-18",
    "playlist": "3v3",
    "mmr": 544,
+   "note": "saisi dans l'app"
+  },
+  {
+   "date": "2026-12-21",
+   "playlist": "3v3",
+   "mmr": 721,
    "note": "saisi dans l'app"
   }
  ],
@@ -197,6 +201,20 @@
    "tier": 9,
    "div": 2,
    "mmr": null
+  },
+  {
+   "date": "2026-12-21T18:45:00+01:00",
+   "playlist": "2v2",
+   "tier": 9,
+   "div": 2,
+   "mmr": 660
+  },
+  {
+   "date": "2026-12-21T18:45:00+01:00",
+   "playlist": "3v3",
+   "tier": 10,
+   "div": 2,
+   "mmr": 721
   }
  ]
 }
