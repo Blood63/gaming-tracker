@@ -3,21 +3,21 @@
  "fetched_at": "2026-12-20T21:34:15+01:00",
  "status": "ok",
  "replays_found": 125,
- "replays_count": 725,
+ "replays_count": 726,
  "playlists": {
   "3v3": {
-   "matches": 452,
+   "matches": 453,
    "wins": 236,
-   "win_rate": 52.2,
+   "win_rate": 52.1,
    "goals": 384,
-   "assists": 255,
+   "assists": 256,
    "saves": 242,
-   "shots": 836,
-   "score_avg": 266.0,
+   "shots": 839,
+   "score_avg": 265.9,
    "goals_avg": 0.85,
-   "shot_pct": 45.9,
+   "shot_pct": 45.8,
    "mvp": 7,
-   "boost_avg": 53.4,
+   "boost_avg": 53.3,
    "rank": null,
    "mmr": null
   },
@@ -346,20 +346,20 @@
   {
    "week": "2026-S52",
    "start": "2026-12-21",
-   "matches": 8,
+   "matches": 9,
    "wins": 6,
    "avg": {
-    "shooting_pct": 27.5,
-    "avg_boost": 47.7,
-    "pct_zero_boost": 13.4,
-    "pct_supersonic": 19.8,
+    "shooting_pct": 24.4,
+    "avg_boost": 46.7,
+    "pct_zero_boost": 14.4,
+    "pct_supersonic": 19.1,
     "pct_behind_ball": 71.0,
-    "pct_def_third": 47.1,
-    "pct_most_forward": 36.5,
-    "bpm": 379.0
+    "pct_def_third": 47.4,
+    "pct_most_forward": 36.9,
+    "bpm": 379.3
    },
-   "saves": 0.38,
-   "goals": 0.5,
+   "saves": 0.33,
+   "goals": 0.44,
    "focus": {
     "k": "shooting_pct",
     "label": "Précision de tir",
@@ -83373,6 +83373,111 @@
       "label": "Temps en joueur le plus avancé",
       "value": 33.6,
       "txt": "Bonnes rotations (peu de surengagement)"
+     }
+    ]
+   }
+  },
+  {
+   "id": "3B3DD33B43D13C0CDFFCA3A80A8A4C3D",
+   "src": "local",
+   "lid": "3B3DD33B43D13C0CDFFCA3A80A8A4C3D",
+   "date": "2026-12-21T17:20:18Z",
+   "playlist": "3v3",
+   "map": "Deadeye Canyon (Oasis)",
+   "duration": 356,
+   "overtime": false,
+   "team_goals": 1,
+   "opp_goals": 4,
+   "result": "loss",
+   "goals": 0,
+   "assists": 1,
+   "saves": 0,
+   "shots": 3,
+   "score": 224,
+   "mvp": false,
+   "boost_avg": 39.1,
+   "bpm": 382,
+   "rank": null,
+   "rank_tier": null,
+   "rank_div": null,
+   "mmr": null,
+   "rl_id": "3B3DD33B43D13C0CDFFCA3A80A8A4C3D",
+   "m": {
+    "shooting_pct": 0.0,
+    "shots_against": 9,
+    "goals_against": 4,
+    "clears": 4,
+    "centers": 3,
+    "aerial_hits": 0,
+    "bpm": 382,
+    "avg_boost": 39.1,
+    "pct_zero_boost": 22.2,
+    "pct_full_boost": 9.4,
+    "stolen": 498.0,
+    "overfill_pct": 8.5,
+    "small_pads": 67,
+    "big_pads": 15,
+    "avg_speed": 1522.0,
+    "pct_supersonic": 14.0,
+    "pct_slow": 45.3,
+    "pct_ground": 59.8,
+    "pct_high_air": 1.0,
+    "powerslides": 19,
+    "pct_def_third": 49.2,
+    "pct_off_third": 21.0,
+    "pct_behind_ball": 71.2,
+    "pct_most_back": 39.1,
+    "pct_most_forward": 40.3,
+    "pct_closest_ball": 39.4,
+    "dist_mates": 3540.0,
+    "demos": 2,
+    "demos_taken": 0
+   },
+   "name": "443Blood",
+   "bots": false,
+   "analysis": {
+    "weaknesses": [
+     {
+      "k": "shooting_pct",
+      "label": "Précision de tir",
+      "value": 0.0,
+      "bench": [
+       30,
+       null
+      ],
+      "txt": "Tes tirs manquent souvent le cadre.",
+      "drill": "Training packs de tir débutant/intermédiaire (menu Entraînement › Packs de la communauté, recherche « shooting ») et 10 min de free play à frapper la balle au sol vers le but en visant les coins."
+     },
+     {
+      "k": "pct_zero_boost",
+      "label": "Temps à 0 boost",
+      "value": 22.2,
+      "bench": [
+       null,
+       12
+      ],
+      "txt": "Tu passes trop de temps sans boost : tu es lent et vulnérable.",
+      "drill": "Après chaque action, repasse par 2-3 petites pastilles avant de revenir ; en free play, fais des tours de terrain en ramassant uniquement les petites pastilles."
+     }
+    ],
+    "strengths": [
+     {
+      "k": "overfill_pct",
+      "label": "Boost gaspillé (surplus)",
+      "value": 8.5,
+      "txt": "Peu de boost gaspillé"
+     },
+     {
+      "k": "pct_supersonic",
+      "label": "Temps supersonique",
+      "value": 14.0,
+      "txt": "Bonne vitesse de jeu"
+     },
+     {
+      "k": "avg_boost",
+      "label": "Boost moyen",
+      "value": 39.1,
+      "txt": "Bonne gestion du boost"
      }
     ]
    }
