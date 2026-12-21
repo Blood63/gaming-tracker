@@ -1,22 +1,6 @@
 {
  "goals": [
   {
-   "id": 1792000000004,
-   "type": "rl_rank",
-   "playlist": "1v1",
-   "target": 7,
-   "div": 1,
-   "start": 18,
-   "created": "2026-10-14T11:35:00+02:00"
-  },
-  {
-   "id": 1792000000005,
-   "type": "cod_rank",
-   "mode": "MP",
-   "target": 36,
-   "created": "2026-10-14T11:35:00+02:00"
-  },
-  {
    "id": 1792702242799,
    "created": "2026-10-22T20:50:42.799Z",
    "type": "game_ach",
@@ -29,7 +13,25 @@
    "start": 918,
    "target": 13,
    "type": "val_rank"
+  },
+  {
+   "created": "2026-12-21T17:46:53.987Z",
+   "div": 1,
+   "id": 1797875213987,
+   "playlist": "2v2",
+   "start": 37,
+   "target": 12,
+   "type": "rl_rank"
+  },
+  {
+   "created": "2026-12-21T17:47:07.190Z",
+   "div": 1,
+   "id": 1797875227190,
+   "playlist": "3v3",
+   "start": 41,
+   "target": 12,
+   "type": "rl_rank"
   }
  ],
- "updated": "2026-12-21T18:45:53+01:00"
+ "updated": "2026-12-21T18:47:26+01:00"
 }
