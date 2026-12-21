@@ -3,17 +3,17 @@
  "fetched_at": "2026-12-20T21:34:15+01:00",
  "status": "ok",
  "replays_found": 125,
- "replays_count": 724,
+ "replays_count": 725,
  "playlists": {
   "3v3": {
-   "matches": 451,
-   "wins": 235,
-   "win_rate": 52.1,
+   "matches": 452,
+   "wins": 236,
+   "win_rate": 52.2,
    "goals": 384,
    "assists": 255,
    "saves": 242,
    "shots": 836,
-   "score_avg": 266.4,
+   "score_avg": 266.0,
    "goals_avg": 0.85,
    "shot_pct": 45.9,
    "mvp": 7,
@@ -346,25 +346,25 @@
   {
    "week": "2026-S52",
    "start": "2026-12-21",
-   "matches": 7,
-   "wins": 5,
+   "matches": 8,
+   "wins": 6,
    "avg": {
-    "shooting_pct": 31.4,
-    "avg_boost": 47.6,
-    "pct_zero_boost": 13.7,
+    "shooting_pct": 27.5,
+    "avg_boost": 47.7,
+    "pct_zero_boost": 13.4,
     "pct_supersonic": 19.8,
-    "pct_behind_ball": 70.7,
-    "pct_def_third": 46.3,
-    "pct_most_forward": 36.9,
-    "bpm": 376.4
+    "pct_behind_ball": 71.0,
+    "pct_def_third": 47.1,
+    "pct_most_forward": 36.5,
+    "bpm": 379.0
    },
-   "saves": 0.43,
-   "goals": 0.57,
+   "saves": 0.38,
+   "goals": 0.5,
    "focus": {
-    "k": "pct_zero_boost",
-    "label": "Temps à 0 boost",
-    "txt": "Tu passes trop de temps sans boost : tu es lent et vulnérable.",
-    "drill": "Après chaque action, repasse par 2-3 petites pastilles avant de revenir ; en free play, fais des tours de terrain en ramassant uniquement les petites pastilles."
+    "k": "shooting_pct",
+    "label": "Précision de tir",
+    "txt": "Tes tirs manquent souvent le cadre.",
+    "drill": "Training packs de tir débutant/intermédiaire (menu Entraînement › Packs de la communauté, recherche « shooting ») et 10 min de free play à frapper la balle au sol vers le but en visant les coins."
    }
   }
  ],
@@ -83268,6 +83268,111 @@
       "label": "Boost moyen",
       "value": 43.8,
       "txt": "Bonne gestion du boost"
+     }
+    ]
+   }
+  },
+  {
+   "id": "D7641C1049C5BF1D63A75390A79A4F92",
+   "src": "local",
+   "lid": "D7641C1049C5BF1D63A75390A79A4F92",
+   "date": "2026-12-21T17:06:31Z",
+   "playlist": "3v3",
+   "map": "Beckwith Park (Stormy)",
+   "duration": 344,
+   "overtime": false,
+   "team_goals": 3,
+   "opp_goals": 1,
+   "result": "win",
+   "goals": 0,
+   "assists": 0,
+   "saves": 0,
+   "shots": 0,
+   "score": 66,
+   "mvp": false,
+   "boost_avg": 48.6,
+   "bpm": 397,
+   "rank": null,
+   "rank_tier": null,
+   "rank_div": null,
+   "mmr": null,
+   "rl_id": "D7641C1049C5BF1D63A75390A79A4F92",
+   "m": {
+    "shooting_pct": 0.0,
+    "shots_against": 4,
+    "goals_against": 1,
+    "clears": 0,
+    "centers": 3,
+    "aerial_hits": 1,
+    "bpm": 397,
+    "avg_boost": 48.6,
+    "pct_zero_boost": 11.6,
+    "pct_full_boost": 9.1,
+    "stolen": 429.0,
+    "overfill_pct": 14.1,
+    "small_pads": 71,
+    "big_pads": 18,
+    "avg_speed": 1552.0,
+    "pct_supersonic": 19.5,
+    "pct_slow": 41.9,
+    "pct_ground": 59.4,
+    "pct_high_air": 2.2,
+    "powerslides": 15,
+    "pct_def_third": 53.0,
+    "pct_off_third": 19.0,
+    "pct_behind_ball": 73.1,
+    "pct_most_back": 37.6,
+    "pct_most_forward": 33.6,
+    "pct_closest_ball": 34.7,
+    "dist_mates": 3398.0,
+    "demos": 1,
+    "demos_taken": 0
+   },
+   "name": "443Blood",
+   "bots": false,
+   "analysis": {
+    "weaknesses": [
+     {
+      "k": "shooting_pct",
+      "label": "Précision de tir",
+      "value": 0.0,
+      "bench": [
+       30,
+       null
+      ],
+      "txt": "Tes tirs manquent souvent le cadre.",
+      "drill": "Training packs de tir débutant/intermédiaire (menu Entraînement › Packs de la communauté, recherche « shooting ») et 10 min de free play à frapper la balle au sol vers le but en visant les coins."
+     },
+     {
+      "k": "avg_boost",
+      "label": "Boost moyen",
+      "value": 48.6,
+      "bench": [
+       28,
+       45
+      ],
+      "txt": "Gestion du boost à revoir.",
+      "drill": "Joue « Boost minimum » : ramasse surtout les petites pastilles sur ton trajet et ne roule pas en boostant à fond sans raison."
+     }
+    ],
+    "strengths": [
+     {
+      "k": "pct_supersonic",
+      "label": "Temps supersonique",
+      "value": 19.5,
+      "txt": "Bonne vitesse de jeu"
+     },
+     {
+      "k": "bpm",
+      "label": "Boost ramassé / min",
+      "value": 397,
+      "txt": "Bon ramassage de boost"
+     },
+     {
+      "k": "pct_most_forward",
+      "label": "Temps en joueur le plus avancé",
+      "value": 33.6,
+      "txt": "Bonnes rotations (peu de surengagement)"
      }
     ]
    }
