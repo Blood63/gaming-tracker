@@ -3,16 +3,16 @@
  "fetched_at": "2026-12-22T17:43:49+01:00",
  "status": "ok",
  "replays_found": 125,
- "replays_count": 741,
+ "replays_count": 742,
  "playlists": {
   "3v3": {
-   "matches": 463,
-   "wins": 240,
-   "win_rate": 51.8,
-   "goals": 389,
-   "assists": 259,
+   "matches": 464,
+   "wins": 241,
+   "win_rate": 51.9,
+   "goals": 390,
+   "assists": 260,
    "saves": 247,
-   "shots": 849,
+   "shots": 851,
    "score_avg": 264.7,
    "goals_avg": 0.84,
    "shot_pct": 45.8,
@@ -346,20 +346,20 @@
   {
    "week": "2026-S52",
    "start": "2026-12-21",
-   "matches": 24,
-   "wins": 12,
+   "matches": 25,
+   "wins": 13,
    "avg": {
-    "shooting_pct": 28.7,
-    "avg_boost": 47.8,
-    "pct_zero_boost": 14.8,
-    "pct_supersonic": 18.2,
-    "pct_behind_ball": 69.9,
-    "pct_def_third": 47.4,
-    "pct_most_forward": 42.4,
-    "bpm": 385.6
+    "shooting_pct": 29.5,
+    "avg_boost": 48.0,
+    "pct_zero_boost": 14.7,
+    "pct_supersonic": 18.1,
+    "pct_behind_ball": 69.6,
+    "pct_def_third": 47.2,
+    "pct_most_forward": 42.3,
+    "bpm": 385.2
    },
-   "saves": 0.46,
-   "goals": 0.83,
+   "saves": 0.44,
+   "goals": 0.84,
    "focus": {
     "k": "shooting_pct",
     "label": "Précision de tir",
@@ -85163,6 +85163,122 @@
       "label": "Temps à vitesse lente",
       "value": 37.2,
       "txt": "Rarement à l'arrêt"
+     }
+    ]
+   }
+  },
+  {
+   "id": "44F8DF56479CEA5AC0E7AE84B7863046",
+   "src": "local",
+   "lid": "44F8DF56479CEA5AC0E7AE84B7863046",
+   "date": "2026-12-22T18:31:12Z",
+   "playlist": "3v3",
+   "map": "Beckwith Park (Stormy)",
+   "duration": 335,
+   "overtime": false,
+   "team_goals": 2,
+   "opp_goals": 1,
+   "result": "win",
+   "goals": 1,
+   "assists": 1,
+   "saves": 0,
+   "shots": 2,
+   "score": 286,
+   "mvp": false,
+   "boost_avg": 52.7,
+   "bpm": 376,
+   "rank": null,
+   "rank_tier": null,
+   "rank_div": null,
+   "mmr": null,
+   "rl_id": "44F8DF56479CEA5AC0E7AE84B7863046",
+   "m": {
+    "shooting_pct": 50.0,
+    "shots_against": 2,
+    "goals_against": 1,
+    "clears": 2,
+    "centers": 5,
+    "aerial_hits": 1,
+    "bpm": 376,
+    "avg_boost": 52.7,
+    "pct_zero_boost": 10.7,
+    "pct_full_boost": 15.0,
+    "stolen": 368.0,
+    "overfill_pct": 13.1,
+    "small_pads": 47,
+    "big_pads": 17,
+    "avg_speed": 1528.0,
+    "pct_supersonic": 16.3,
+    "pct_slow": 45.8,
+    "pct_ground": 59.5,
+    "pct_high_air": 1.7,
+    "powerslides": 28,
+    "pct_def_third": 44.2,
+    "pct_off_third": 28.1,
+    "pct_behind_ball": 63.0,
+    "pct_most_back": 26.6,
+    "pct_most_forward": 38.4,
+    "pct_closest_ball": 30.5,
+    "dist_mates": 2895.0,
+    "demos": 2,
+    "demos_taken": 0
+   },
+   "name": "443Blood",
+   "bots": false,
+   "analysis": {
+    "weaknesses": [
+     {
+      "k": "avg_boost",
+      "label": "Boost moyen",
+      "value": 52.7,
+      "bench": [
+       28,
+       45
+      ],
+      "txt": "Gestion du boost à revoir.",
+      "drill": "Joue « Boost minimum » : ramasse surtout les petites pastilles sur ton trajet et ne roule pas en boostant à fond sans raison."
+     },
+     {
+      "k": "pct_full_boost",
+      "label": "Temps à 100 boost",
+      "value": 15.0,
+      "bench": [
+       null,
+       14
+      ],
+      "txt": "Tu gardes ton boost plein trop longtemps (boost « dormant »).",
+      "drill": "Utilise ton boost dès 100 pour gagner en vitesse ou mettre la pression ; vise à arriver à la balle avec 30-60 de boost."
+     },
+     {
+      "k": "pct_behind_ball",
+      "label": "Temps derrière la balle",
+      "value": 63.0,
+      "bench": [
+       65,
+       null
+      ],
+      "txt": "Tu es souvent devant la balle (hors position).",
+      "drill": "Règle de base en 3v3 : reviens derrière la balle côté opposé (« back post ») avant de remonter ; regarde la mini-carte."
+     }
+    ],
+    "strengths": [
+     {
+      "k": "shooting_pct",
+      "label": "Précision de tir",
+      "value": 50.0,
+      "txt": "Bonne précision devant le but"
+     },
+     {
+      "k": "pct_supersonic",
+      "label": "Temps supersonique",
+      "value": 16.3,
+      "txt": "Bonne vitesse de jeu"
+     },
+     {
+      "k": "pct_closest_ball",
+      "label": "Temps au plus près de la balle",
+      "value": 30.5,
+      "txt": "Tu laisses jouer tes coéquipiers"
      }
     ]
    }
