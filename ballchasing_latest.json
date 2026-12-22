@@ -3,21 +3,21 @@
  "fetched_at": "2026-12-22T21:52:30+01:00",
  "status": "ok",
  "replays_found": 125,
- "replays_count": 744,
+ "replays_count": 745,
  "playlists": {
   "3v3": {
-   "matches": 466,
+   "matches": 467,
    "wins": 241,
-   "win_rate": 51.7,
+   "win_rate": 51.6,
    "goals": 390,
    "assists": 260,
    "saves": 247,
    "shots": 852,
-   "score_avg": 263.9,
+   "score_avg": 263.5,
    "goals_avg": 0.84,
    "shot_pct": 45.8,
    "mvp": 7,
-   "boost_avg": 53.3,
+   "boost_avg": 53.2,
    "rank": null,
    "mmr": null
   },
@@ -346,20 +346,20 @@
   {
    "week": "2026-S52",
    "start": "2026-12-21",
-   "matches": 27,
+   "matches": 28,
    "wins": 13,
    "avg": {
-    "shooting_pct": 27.3,
+    "shooting_pct": 26.4,
     "avg_boost": 48.6,
     "pct_zero_boost": 14.4,
-    "pct_supersonic": 18.5,
-    "pct_behind_ball": 69.3,
-    "pct_def_third": 47.0,
-    "pct_most_forward": 41.7,
-    "bpm": 386.3
+    "pct_supersonic": 18.2,
+    "pct_behind_ball": 69.1,
+    "pct_def_third": 46.9,
+    "pct_most_forward": 42.1,
+    "bpm": 386.9
    },
-   "saves": 0.41,
-   "goals": 0.78,
+   "saves": 0.39,
+   "goals": 0.75,
    "focus": {
     "k": "shooting_pct",
     "label": "Précision de tir",
@@ -85511,6 +85511,122 @@
       "label": "Boost ramassé / min",
       "value": 384,
       "txt": "Bon ramassage de boost"
+     }
+    ]
+   }
+  },
+  {
+   "id": "0ECFACCC48C23AD86F0983B1D959F6C5",
+   "src": "local",
+   "lid": "0ECFACCC48C23AD86F0983B1D959F6C5",
+   "date": "2026-12-22T21:54:35Z",
+   "playlist": "3v3",
+   "map": "Urban Central",
+   "duration": 142,
+   "overtime": false,
+   "team_goals": 0,
+   "opp_goals": 4,
+   "result": "loss",
+   "goals": 0,
+   "assists": 0,
+   "saves": 0,
+   "shots": 0,
+   "score": 46,
+   "mvp": false,
+   "boost_avg": 48.6,
+   "bpm": 405,
+   "rank": null,
+   "rank_tier": null,
+   "rank_div": null,
+   "mmr": null,
+   "rl_id": "0ECFACCC48C23AD86F0983B1D959F6C5",
+   "m": {
+    "shooting_pct": 0.0,
+    "shots_against": 5,
+    "goals_against": 4,
+    "clears": 1,
+    "centers": 1,
+    "aerial_hits": 2,
+    "bpm": 405,
+    "avg_boost": 48.6,
+    "pct_zero_boost": 14.3,
+    "pct_full_boost": 18.2,
+    "stolen": 68.0,
+    "overfill_pct": 3.1,
+    "small_pads": 16,
+    "big_pads": 7,
+    "avg_speed": 1579.0,
+    "pct_supersonic": 10.9,
+    "pct_slow": 40.5,
+    "pct_ground": 58.7,
+    "pct_high_air": 3.6,
+    "powerslides": 7,
+    "pct_def_third": 43.3,
+    "pct_off_third": 16.8,
+    "pct_behind_ball": 62.4,
+    "pct_most_back": 41.2,
+    "pct_most_forward": 54.7,
+    "pct_closest_ball": 61.4,
+    "dist_mates": 3579.0,
+    "demos": 2,
+    "demos_taken": 0
+   },
+   "name": "443Blood",
+   "bots": false,
+   "analysis": {
+    "weaknesses": [
+     {
+      "k": "shooting_pct",
+      "label": "Précision de tir",
+      "value": 0.0,
+      "bench": [
+       30,
+       null
+      ],
+      "txt": "Tes tirs manquent souvent le cadre.",
+      "drill": "Training packs de tir débutant/intermédiaire (menu Entraînement › Packs de la communauté, recherche « shooting ») et 10 min de free play à frapper la balle au sol vers le but en visant les coins."
+     },
+     {
+      "k": "pct_closest_ball",
+      "label": "Temps au plus près de la balle",
+      "value": 61.4,
+      "bench": [
+       null,
+       42
+      ],
+      "txt": "Tu es souvent le plus près de la balle : tendance à « ball chase ».",
+      "drill": "Compte 1-2-3 : si un coéquipier est déjà sur la balle, reste en soutien (2e homme) au lieu d'y aller aussi."
+     },
+     {
+      "k": "pct_most_forward",
+      "label": "Temps en joueur le plus avancé",
+      "value": 54.7,
+      "bench": [
+       null,
+       42
+      ],
+      "txt": "Tu es trop souvent le joueur le plus avancé : risque de double commit.",
+      "drill": "Applique la rotation en « cercle » : après ton touché, sors par le côté et redescends ; laisse le coéquipier le mieux placé jouer la balle."
+     }
+    ],
+    "strengths": [
+     {
+      "k": "overfill_pct",
+      "label": "Boost gaspillé (surplus)",
+      "value": 3.1,
+      "txt": "Peu de boost gaspillé"
+     },
+     {
+      "k": "bpm",
+      "label": "Boost ramassé / min",
+      "value": 405,
+      "txt": "Bon ramassage de boost"
+     },
+     {
+      "k": "pct_slow",
+      "label": "Temps à vitesse lente",
+      "value": 40.5,
+      "txt": "Rarement à l'arrêt"
      }
     ]
    }
