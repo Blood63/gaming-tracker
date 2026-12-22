@@ -3,7 +3,7 @@
  "fetched_at": "2026-12-22T17:43:49+01:00",
  "status": "ok",
  "replays_found": 125,
- "replays_count": 739,
+ "replays_count": 740,
  "playlists": {
   "3v3": {
    "matches": 462,
@@ -22,16 +22,16 @@
    "mmr": null
   },
   "2v2": {
-   "matches": 265,
-   "wins": 140,
-   "win_rate": 52.8,
-   "goals": 392,
-   "assists": 174,
-   "saves": 217,
-   "shots": 746,
-   "score_avg": 401.2,
-   "goals_avg": 1.48,
-   "shot_pct": 52.5,
+   "matches": 266,
+   "wins": 141,
+   "win_rate": 53.0,
+   "goals": 396,
+   "assists": 175,
+   "saves": 218,
+   "shots": 752,
+   "score_avg": 402.4,
+   "goals_avg": 1.49,
+   "shot_pct": 52.7,
    "mvp": 15,
    "boost_avg": 49.7,
    "rank": null,
@@ -346,25 +346,25 @@
   {
    "week": "2026-S52",
    "start": "2026-12-21",
-   "matches": 22,
-   "wins": 11,
+   "matches": 23,
+   "wins": 12,
    "avg": {
-    "shooting_pct": 28.3,
-    "avg_boost": 47.8,
+    "shooting_pct": 29.9,
+    "avg_boost": 47.6,
     "pct_zero_boost": 14.8,
-    "pct_supersonic": 18.1,
-    "pct_behind_ball": 70.2,
-    "pct_def_third": 47.0,
-    "pct_most_forward": 42.0,
-    "bpm": 384.9
+    "pct_supersonic": 17.9,
+    "pct_behind_ball": 70.3,
+    "pct_def_third": 47.2,
+    "pct_most_forward": 42.6,
+    "bpm": 384.3
    },
-   "saves": 0.41,
-   "goals": 0.73,
+   "saves": 0.43,
+   "goals": 0.87,
    "focus": {
-    "k": "shooting_pct",
-    "label": "Précision de tir",
-    "txt": "Tes tirs manquent souvent le cadre.",
-    "drill": "Training packs de tir débutant/intermédiaire (menu Entraînement › Packs de la communauté, recherche « shooting ») et 10 min de free play à frapper la balle au sol vers le but en visant les coins."
+    "k": "pct_zero_boost",
+    "label": "Temps à 0 boost",
+    "txt": "Tu passes trop de temps sans boost : tu es lent et vulnérable.",
+    "drill": "Après chaque action, repasse par 2-3 petites pastilles avant de revenir ; en free play, fais des tours de terrain en ramassant uniquement les petites pastilles."
    }
   }
  ],
@@ -84931,6 +84931,122 @@
       "label": "Temps supersonique",
       "value": 13.2,
       "txt": "Bonne vitesse de jeu"
+     }
+    ]
+   }
+  },
+  {
+   "id": "41D1D25446DC42BD5844088D9F9CC36D",
+   "src": "local",
+   "lid": "41D1D25446DC42BD5844088D9F9CC36D",
+   "date": "2026-12-22T17:22:50Z",
+   "playlist": "2v2",
+   "map": "Mall Day P",
+   "duration": 366,
+   "overtime": false,
+   "team_goals": 8,
+   "opp_goals": 6,
+   "result": "win",
+   "goals": 4,
+   "assists": 1,
+   "saves": 1,
+   "shots": 6,
+   "score": 705,
+   "mvp": false,
+   "boost_avg": 41.7,
+   "bpm": 372,
+   "rank": null,
+   "rank_tier": null,
+   "rank_div": null,
+   "mmr": null,
+   "rl_id": "41D1D25446DC42BD5844088D9F9CC36D",
+   "m": {
+    "shooting_pct": 66.7,
+    "shots_against": 6,
+    "goals_against": 6,
+    "clears": 3,
+    "centers": 1,
+    "aerial_hits": 0,
+    "bpm": 372,
+    "avg_boost": 41.7,
+    "pct_zero_boost": 14.9,
+    "pct_full_boost": 9.3,
+    "stolen": 581.0,
+    "overfill_pct": 4.5,
+    "small_pads": 72,
+    "big_pads": 14,
+    "avg_speed": 1426.0,
+    "pct_supersonic": 12.7,
+    "pct_slow": 56.5,
+    "pct_ground": 67.2,
+    "pct_high_air": 0.6,
+    "powerslides": 18,
+    "pct_def_third": 52.7,
+    "pct_off_third": 20.1,
+    "pct_behind_ball": 72.9,
+    "pct_most_back": 46.7,
+    "pct_most_forward": 57.4,
+    "pct_closest_ball": 50.7,
+    "dist_mates": 3093.0,
+    "demos": 1,
+    "demos_taken": 0
+   },
+   "name": "443Blood",
+   "bots": false,
+   "analysis": {
+    "weaknesses": [
+     {
+      "k": "pct_most_forward",
+      "label": "Temps en joueur le plus avancé",
+      "value": 57.4,
+      "bench": [
+       null,
+       42
+      ],
+      "txt": "Tu es trop souvent le joueur le plus avancé : risque de double commit.",
+      "drill": "Applique la rotation en « cercle » : après ton touché, sors par le côté et redescends ; laisse le coéquipier le mieux placé jouer la balle."
+     },
+     {
+      "k": "pct_zero_boost",
+      "label": "Temps à 0 boost",
+      "value": 14.9,
+      "bench": [
+       null,
+       12
+      ],
+      "txt": "Tu passes trop de temps sans boost : tu es lent et vulnérable.",
+      "drill": "Après chaque action, repasse par 2-3 petites pastilles avant de revenir ; en free play, fais des tours de terrain en ramassant uniquement les petites pastilles."
+     },
+     {
+      "k": "pct_closest_ball",
+      "label": "Temps au plus près de la balle",
+      "value": 50.7,
+      "bench": [
+       null,
+       42
+      ],
+      "txt": "Tu es souvent le plus près de la balle : tendance à « ball chase ».",
+      "drill": "Compte 1-2-3 : si un coéquipier est déjà sur la balle, reste en soutien (2e homme) au lieu d'y aller aussi."
+     }
+    ],
+    "strengths": [
+     {
+      "k": "shooting_pct",
+      "label": "Précision de tir",
+      "value": 66.7,
+      "txt": "Bonne précision devant le but"
+     },
+     {
+      "k": "overfill_pct",
+      "label": "Boost gaspillé (surplus)",
+      "value": 4.5,
+      "txt": "Peu de boost gaspillé"
+     },
+     {
+      "k": "avg_boost",
+      "label": "Boost moyen",
+      "value": 41.7,
+      "txt": "Bonne gestion du boost"
      }
     ]
    }
