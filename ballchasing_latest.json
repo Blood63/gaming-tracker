@@ -3,19 +3,19 @@
  "fetched_at": "2026-12-21T22:09:48+01:00",
  "status": "ok",
  "replays_found": 125,
- "replays_count": 734,
+ "replays_count": 735,
  "playlists": {
   "3v3": {
-   "matches": 457,
-   "wins": 237,
-   "win_rate": 51.9,
-   "goals": 385,
-   "assists": 257,
+   "matches": 458,
+   "wins": 238,
+   "win_rate": 52.0,
+   "goals": 387,
+   "assists": 258,
    "saves": 245,
-   "shots": 841,
-   "score_avg": 265.1,
+   "shots": 844,
+   "score_avg": 265.5,
    "goals_avg": 0.84,
-   "shot_pct": 45.8,
+   "shot_pct": 45.9,
    "mvp": 7,
    "boost_avg": 53.3,
    "rank": null,
@@ -346,20 +346,20 @@
   {
    "week": "2026-S52",
    "start": "2026-12-21",
-   "matches": 17,
-   "wins": 8,
+   "matches": 18,
+   "wins": 9,
    "avg": {
-    "shooting_pct": 23.8,
-    "avg_boost": 47.4,
-    "pct_zero_boost": 15.0,
-    "pct_supersonic": 18.4,
-    "pct_behind_ball": 70.2,
-    "pct_def_third": 47.5,
-    "pct_most_forward": 43.3,
-    "bpm": 394.4
+    "shooting_pct": 26.2,
+    "avg_boost": 47.8,
+    "pct_zero_boost": 14.8,
+    "pct_supersonic": 18.3,
+    "pct_behind_ball": 70.4,
+    "pct_def_third": 47.3,
+    "pct_most_forward": 42.9,
+    "bpm": 391.6
    },
-   "saves": 0.47,
-   "goals": 0.71,
+   "saves": 0.44,
+   "goals": 0.78,
    "focus": {
     "k": "shooting_pct",
     "label": "Précision de tir",
@@ -84395,6 +84395,111 @@
       "label": "Temps en joueur le plus avancé",
       "value": 28.8,
       "txt": "Bonnes rotations (peu de surengagement)"
+     }
+    ]
+   }
+  },
+  {
+   "id": "45622E064603D57886B968BC15A14484",
+   "src": "local",
+   "lid": "45622E064603D57886B968BC15A14484",
+   "date": "2026-12-22T15:36:17Z",
+   "playlist": "3v3",
+   "map": "Neo Tokyo (Arcade)",
+   "duration": 349,
+   "overtime": false,
+   "team_goals": 5,
+   "opp_goals": 2,
+   "result": "win",
+   "goals": 2,
+   "assists": 1,
+   "saves": 0,
+   "shots": 3,
+   "score": 448,
+   "mvp": false,
+   "boost_avg": 54.6,
+   "bpm": 344,
+   "rank": null,
+   "rank_tier": null,
+   "rank_div": null,
+   "mmr": null,
+   "rl_id": "45622E064603D57886B968BC15A14484",
+   "m": {
+    "shooting_pct": 66.7,
+    "shots_against": 2,
+    "goals_against": 2,
+    "clears": 3,
+    "centers": 7,
+    "aerial_hits": 1,
+    "bpm": 344,
+    "avg_boost": 54.6,
+    "pct_zero_boost": 10.6,
+    "pct_full_boost": 19.9,
+    "stolen": 447.0,
+    "overfill_pct": 8.8,
+    "small_pads": 51,
+    "big_pads": 16,
+    "avg_speed": 1514.0,
+    "pct_supersonic": 16.6,
+    "pct_slow": 47.0,
+    "pct_ground": 61.5,
+    "pct_high_air": 2.7,
+    "powerslides": 18,
+    "pct_def_third": 44.4,
+    "pct_off_third": 28.2,
+    "pct_behind_ball": 72.5,
+    "pct_most_back": 35.5,
+    "pct_most_forward": 36.9,
+    "pct_closest_ball": 36.0,
+    "dist_mates": 3212.0,
+    "demos": 3,
+    "demos_taken": 0
+   },
+   "name": "443Blood",
+   "bots": false,
+   "analysis": {
+    "weaknesses": [
+     {
+      "k": "pct_full_boost",
+      "label": "Temps à 100 boost",
+      "value": 19.9,
+      "bench": [
+       null,
+       14
+      ],
+      "txt": "Tu gardes ton boost plein trop longtemps (boost « dormant »).",
+      "drill": "Utilise ton boost dès 100 pour gagner en vitesse ou mettre la pression ; vise à arriver à la balle avec 30-60 de boost."
+     },
+     {
+      "k": "avg_boost",
+      "label": "Boost moyen",
+      "value": 54.6,
+      "bench": [
+       28,
+       45
+      ],
+      "txt": "Gestion du boost à revoir.",
+      "drill": "Joue « Boost minimum » : ramasse surtout les petites pastilles sur ton trajet et ne roule pas en boostant à fond sans raison."
+     }
+    ],
+    "strengths": [
+     {
+      "k": "shooting_pct",
+      "label": "Précision de tir",
+      "value": 66.7,
+      "txt": "Bonne précision devant le but"
+     },
+     {
+      "k": "pct_supersonic",
+      "label": "Temps supersonique",
+      "value": 16.6,
+      "txt": "Bonne vitesse de jeu"
+     },
+     {
+      "k": "overfill_pct",
+      "label": "Boost gaspillé (surplus)",
+      "value": 8.8,
+      "txt": "Peu de boost gaspillé"
      }
     ]
    }
