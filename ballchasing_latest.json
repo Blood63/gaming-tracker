@@ -3,19 +3,19 @@
  "fetched_at": "2026-12-23T21:44:31+01:00",
  "status": "ok",
  "replays_found": 125,
- "replays_count": 753,
+ "replays_count": 754,
  "playlists": {
   "3v3": {
-   "matches": 472,
+   "matches": 473,
    "wins": 244,
-   "win_rate": 51.7,
-   "goals": 394,
+   "win_rate": 51.6,
+   "goals": 395,
    "assists": 260,
    "saves": 249,
-   "shots": 863,
-   "score_avg": 263.2,
-   "goals_avg": 0.83,
-   "shot_pct": 45.7,
+   "shots": 866,
+   "score_avg": 263.1,
+   "goals_avg": 0.84,
+   "shot_pct": 45.6,
    "mvp": 7,
    "boost_avg": 53.2,
    "rank": null,
@@ -362,19 +362,19 @@
   {
    "week": "2026-S52",
    "start": "2026-12-21",
-   "matches": 36,
+   "matches": 37,
    "wins": 18,
    "avg": {
-    "shooting_pct": 29.0,
-    "avg_boost": 49.2,
-    "pct_zero_boost": 14.4,
+    "shooting_pct": 29.1,
+    "avg_boost": 49.0,
+    "pct_zero_boost": 14.6,
     "pct_supersonic": 18.4,
     "pct_behind_ball": 69.6,
     "pct_def_third": 46.5,
-    "pct_most_forward": 42.8,
-    "bpm": 393.3
+    "pct_most_forward": 42.5,
+    "bpm": 393.4
    },
-   "saves": 0.42,
+   "saves": 0.41,
    "goals": 0.89,
    "focus": {
     "k": "shooting_pct",
@@ -86571,6 +86571,111 @@
       "label": "Boost ramassé / min",
       "value": 399,
       "txt": "Bon ramassage de boost"
+     }
+    ]
+   }
+  },
+  {
+   "id": "5023902A427C425AD20D9D831319440B",
+   "src": "local",
+   "lid": "5023902A427C425AD20D9D831319440B",
+   "date": "2026-12-23T21:22:54Z",
+   "playlist": "3v3",
+   "map": "Neo Tokyo (Standard)",
+   "duration": 352,
+   "overtime": false,
+   "team_goals": 2,
+   "opp_goals": 3,
+   "result": "loss",
+   "goals": 1,
+   "assists": 0,
+   "saves": 0,
+   "shots": 3,
+   "score": 224,
+   "mvp": false,
+   "boost_avg": 43.7,
+   "bpm": 394,
+   "rank": null,
+   "rank_tier": null,
+   "rank_div": null,
+   "mmr": null,
+   "rl_id": "5023902A427C425AD20D9D831319440B",
+   "m": {
+    "shooting_pct": 33.3,
+    "shots_against": 4,
+    "goals_against": 3,
+    "clears": 3,
+    "centers": 0,
+    "aerial_hits": 0,
+    "bpm": 394,
+    "avg_boost": 43.7,
+    "pct_zero_boost": 22.6,
+    "pct_full_boost": 17.7,
+    "stolen": 487.0,
+    "overfill_pct": 3.7,
+    "small_pads": 50,
+    "big_pads": 17,
+    "avg_speed": 1564.0,
+    "pct_supersonic": 16.4,
+    "pct_slow": 42.9,
+    "pct_ground": 58.5,
+    "pct_high_air": 2.6,
+    "powerslides": 24,
+    "pct_def_third": 45.4,
+    "pct_off_third": 24.4,
+    "pct_behind_ball": 70.6,
+    "pct_most_back": 32.2,
+    "pct_most_forward": 30.5,
+    "pct_closest_ball": 32.8,
+    "dist_mates": 2956.0,
+    "demos": 1,
+    "demos_taken": 0
+   },
+   "name": "443Blood",
+   "bots": false,
+   "analysis": {
+    "weaknesses": [
+     {
+      "k": "pct_zero_boost",
+      "label": "Temps à 0 boost",
+      "value": 22.6,
+      "bench": [
+       null,
+       12
+      ],
+      "txt": "Tu passes trop de temps sans boost : tu es lent et vulnérable.",
+      "drill": "Après chaque action, repasse par 2-3 petites pastilles avant de revenir ; en free play, fais des tours de terrain en ramassant uniquement les petites pastilles."
+     },
+     {
+      "k": "pct_full_boost",
+      "label": "Temps à 100 boost",
+      "value": 17.7,
+      "bench": [
+       null,
+       14
+      ],
+      "txt": "Tu gardes ton boost plein trop longtemps (boost « dormant »).",
+      "drill": "Utilise ton boost dès 100 pour gagner en vitesse ou mettre la pression ; vise à arriver à la balle avec 30-60 de boost."
+     }
+    ],
+    "strengths": [
+     {
+      "k": "overfill_pct",
+      "label": "Boost gaspillé (surplus)",
+      "value": 3.7,
+      "txt": "Peu de boost gaspillé"
+     },
+     {
+      "k": "pct_supersonic",
+      "label": "Temps supersonique",
+      "value": 16.4,
+      "txt": "Bonne vitesse de jeu"
+     },
+     {
+      "k": "avg_boost",
+      "label": "Boost moyen",
+      "value": 43.7,
+      "txt": "Bonne gestion du boost"
      }
     ]
    }
