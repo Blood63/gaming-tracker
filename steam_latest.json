@@ -1,5 +1,5 @@
 {
- "fetched_at": "2026-12-20T01:00:07.912595+01:00",
+ "fetched_at": "2026-12-23T00:58:05.939850+01:00",
  "steamid64": "76561198754159593",
  "steamID": "Blood",
  "privacyState": "public",
@@ -14,7 +14,7 @@
    {
     "appid": 1888930,
     "name": "The Last of Us™ Part I",
-    "playtime_2weeks": 260,
+    "playtime_2weeks": 122,
     "playtime_forever": 1432,
     "img_icon_url": "6991d13038a61e35bade3aabea400c74bbbf966d",
     "playtime_windows_forever": 1432,
@@ -47,7 +47,7 @@
    {
     "appid": 431960,
     "name": "Wallpaper Engine",
-    "playtime_2weeks": 9,
+    "playtime_2weeks": 1,
     "playtime_forever": 9,
     "img_icon_url": "72edaed9d748c6cf7397ffb1c83f0b837b9ebd9d",
     "playtime_windows_forever": 9,
@@ -102,7 +102,7 @@
   {
    "appid": 1888930,
    "name": "The Last of Us™ Part I",
-   "playtime_2weeks": 260,
+   "playtime_2weeks": 122,
    "playtime_forever": 1432,
    "img_icon_url": "6991d13038a61e35bade3aabea400c74bbbf966d",
    "has_community_visible_stats": true,
@@ -289,7 +289,7 @@
   {
    "appid": 431960,
    "name": "Wallpaper Engine",
-   "playtime_2weeks": 9,
+   "playtime_2weeks": 1,
    "playtime_forever": 9,
    "img_icon_url": "72edaed9d748c6cf7397ffb1c83f0b837b9ebd9d",
    "has_community_visible_stats": true,
@@ -418,6 +418,25 @@
    "hours": 0.0,
    "ach_unlocked": 0,
    "ach_total": 40
+  },
+  {
+   "appid": 1902960,
+   "name": "Lost Records: Bloom & Rage",
+   "playtime_forever": 0,
+   "img_icon_url": "5ef94c9e1c9f3ad82a3733f12aae69d6c5814101",
+   "has_community_visible_stats": true,
+   "playtime_windows_forever": 0,
+   "playtime_mac_forever": 0,
+   "playtime_linux_forever": 0,
+   "playtime_deck_forever": 0,
+   "rtime_last_played": 0,
+   "content_descriptorids": [
+    5
+   ],
+   "playtime_disconnected": 0,
+   "hours": 0.0,
+   "ach_unlocked": 0,
+   "ach_total": 49
   },
   {
    "appid": 1938090,

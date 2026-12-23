@@ -1,6 +1,6 @@
 {
  "v": 1,
- "fetched_at": "2026-12-20T00:04:07+00:00",
+ "fetched_at": "2026-12-23T00:02:27+00:00",
  "sources": [
   "HowLongToBeat",
   "PCGamingWiki",
@@ -17,10 +17,10 @@
     "release": "2012",
     "main_s": 508036,
     "main_n": 101,
-    "extra_s": 1439416,
-    "extra_n": 78,
-    "complete_s": 2555175,
-    "complete_n": 151
+    "extra_s": 1458953,
+    "extra_n": 77,
+    "complete_s": 2559809,
+    "complete_n": 152
    },
    "pcgw": {
     "title": "Counter-Strike 2",
@@ -40,19 +40,9 @@
    },
    "guides": [
     {
-     "id": "3854730403",
-     "title": "Кастомное интро в CS2 за 30 секунд [RU]",
-     "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=3854730403"
-    },
-    {
-     "id": "3855507142",
-     "title": "Counter-Strike 2’de Güven Faktörümü Nasıl Yükseltirim?",
-     "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=3855507142"
-    },
-    {
-     "id": "3853646782",
-     "title": "[2027] ✅How to get Green Trust Factor✅",
-     "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=3853646782"
+     "id": "3858114286",
+     "title": "Настройки про игроков кс2",
+     "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=3858114286"
     },
     {
      "id": "3854292930",
@@ -60,9 +50,19 @@
      "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=3854292930"
     },
     {
-     "id": "3855256822",
-     "title": "Интересные факты о CS2",
-     "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=3855256822"
+     "id": "2969335402",
+     "title": "How to control spray in CS:GO",
+     "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=2969335402"
+    },
+    {
+     "id": "3857677563",
+     "title": "🌮 THE TACO THEORY",
+     "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=3857677563"
+    },
+    {
+     "id": "3857858277",
+     "title": "CS2 Cache No-Ban Premier Survival Kit: 60-Second Warmup Smokes (Shift+Tab)",
+     "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=3857858277"
     }
    ]
   },
@@ -82,29 +82,29 @@
    },
    "guides": [
     {
-     "id": "2165491334",
-     "title": "Fahrenheit Tam Çözüm ve Tüm İpuçları",
-     "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=2165491334"
-    },
-    {
      "id": "2381198322",
      "title": "Fahrenheit: Indigo Prophecy Remastered - Нормальное оформление для Steam",
      "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=2381198322"
     },
     {
-     "id": "917623986",
-     "title": "[RU] Полная русификация Fahrenheit: Indigo Prophecy Remastered",
-     "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=917623986"
+     "id": "3349878748",
+     "title": "[FIX][Localization] Всё для комфортной игры в Fahrenheit: Indigo Prophecy Remastered",
+     "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=3349878748"
     },
     {
-     "id": "662012441",
-     "title": "Гайд по получению 100 % достижений [RUS]",
-     "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=662012441"
+     "id": "3449208555",
+     "title": "Руссификатор текста + озвучка (Акелла)",
+     "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=3449208555"
     },
     {
      "id": "686660463",
      "title": "100% Achievement Guide with screenshots",
      "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=686660463"
+    },
+    {
+     "id": "662012441",
+     "title": "Гайд по получению 100 % достижений [RUS]",
+     "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=662012441"
     }
    ]
   },
@@ -113,29 +113,29 @@
    "name": "Wallpaper Engine",
    "guides": [
     {
-     "id": "3853149666",
-     "title": "LIL PEEP - U SAID",
-     "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=3853149666"
-    },
-    {
-     "id": "3855589613",
-     "title": "風色Letter —水瀬いのり",
-     "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=3855589613"
-    },
-    {
-     "id": "3855676788",
-     "title": "Rainbow of Smileys / Радуга из смайликов",
-     "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=3855676788"
-    },
-    {
-     "id": "3746155002",
-     "title": "Pierce The Veil",
-     "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=3746155002"
+     "id": "3590698484",
+     "title": "I Wonder",
+     "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=3590698484"
     },
     {
      "id": "3737917405",
      "title": "I always run away from the things that I love.",
      "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=3737917405"
+    },
+    {
+     "id": "3861057671",
+     "title": "𝘏𝘪𝘨𝘩 𝘵𝘰 𝘋𝘦𝘢𝘵𝘩",
+     "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=3861057671"
+    },
+    {
+     "id": "3860735351",
+     "title": "𝘿𝙧𝙞𝙫𝙚𝙧'𝙨 𝙃𝙞𝙜𝙝",
+     "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=3860735351"
+    },
+    {
+     "id": "3860529627",
+     "title": "NegaRen - Just Wanna Tell You",
+     "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=3860529627"
     }
    ]
   },
@@ -147,8 +147,8 @@
     "name": "Life Is Strange 2",
     "url": "https://howlongtobeat.com/game/57795",
     "release": "2018-09-27",
-    "main_s": 57809,
-    "main_n": 555,
+    "main_s": 57805,
+    "main_n": 556,
     "extra_s": 65132,
     "extra_n": 472,
     "complete_s": 71751,
@@ -172,11 +172,6 @@
    },
    "guides": [
     {
-     "id": "3845171370",
-     "title": "𝓢𝓮𝓪𝓷 𝓓𝓲𝓪𝔃",
-     "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=3845171370"
-    },
-    {
      "id": "3812765094",
      "title": "100% Conquistas | Life is Strange 2 | PT-BR",
      "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=3812765094"
@@ -187,14 +182,19 @@
      "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=3303308547"
     },
     {
+     "id": "2440421296",
+     "title": "🏆 Life is Strange 2 - Ultimate Achievement Guide",
+     "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=2440421296"
+    },
+    {
      "id": "1743593993",
      "title": "Достижения Life is Strange 2 (46/46) + сувениры/рисунки",
      "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=1743593993"
     },
     {
-     "id": "2440421296",
-     "title": "🏆 Life is Strange 2 - Ultimate Achievement Guide",
-     "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=2440421296"
+     "id": "1524067414",
+     "title": "All Achievements - Life Is Strange 2",
+     "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=1524067414"
     }
    ]
   },
@@ -295,6 +295,11 @@
    },
    "guides": [
     {
+     "id": "2846785946",
+     "title": "How to not get emotional damage while playing any of the Life is Strange games.",
+     "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=2846785946"
+    },
+    {
      "id": "2601649372",
      "title": "All Choices and Consequences",
      "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=2601649372"
@@ -313,11 +318,6 @@
      "id": "2597426158",
      "title": "Гайд по достижениям (Life is Strange: True Colors)",
      "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=2597426158"
-    },
-    {
-     "id": "2846785946",
-     "title": "How to not get emotional damage while playing any of the Life is Strange games.",
-     "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=2846785946"
     }
    ]
   },
@@ -369,14 +369,14 @@
      "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=2998394261"
     },
     {
-     "id": "3531980092",
-     "title": "Когда появится Анти-чит?",
-     "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=3531980092"
+     "id": "3562122258",
+     "title": "An intensive 100% achievement guide",
+     "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=3562122258"
     },
     {
-     "id": "2932036442",
-     "title": "AMONGUS LORE",
-     "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=2932036442"
+     "id": "2234091045",
+     "title": "How to Run",
+     "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=2234091045"
     }
    ]
   },
@@ -389,7 +389,7 @@
     "url": "https://howlongtobeat.com/game/4377",
     "release": "2010-02-18",
     "main_s": 35980,
-    "main_n": 1587,
+    "main_n": 1588,
     "extra_s": 43394,
     "extra_n": 553,
     "complete_s": 79887,
@@ -408,29 +408,29 @@
    },
    "guides": [
     {
-     "id": "3835448381",
-     "title": "Как сделать оригами из игры Heavy Rain",
-     "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=3835448381"
+     "id": "3672177348",
+     "title": "Скотт Шелби это правнук Томаса Шелби",
+     "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=3672177348"
     },
     {
-     "id": "2332257439",
-     "title": "Fix for freezing screen ( game is still working, sound in background etc )",
-     "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=2332257439"
+     "id": "3526677945",
+     "title": "Решение бага с правым стиком контролера",
+     "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=3526677945"
     },
     {
-     "id": "3734222508",
-     "title": "Руководство по достижениям | Heavy Rain",
-     "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=3734222508"
+     "id": "3544628063",
+     "title": "Українізатор гри",
+     "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=3544628063"
     },
     {
-     "id": "3650088323",
-     "title": "Guía de logros Heavy Rain",
-     "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=3650088323"
+     "id": "3034354926",
+     "title": "《暴雨》主要分歧/结局梳理+全成就指南",
+     "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=3034354926"
     },
     {
-     "id": "2776289151",
-     "title": "FULL SAVE for achievements, endings and unlocks",
-     "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=2776289151"
+     "id": "2134288186",
+     "title": "Heavy Rain - 100% Achievement Walkthrough",
+     "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=2134288186"
     }
    ]
   },
@@ -442,8 +442,8 @@
     "name": "Beyond: Two Souls",
     "url": "https://howlongtobeat.com/game/1023",
     "release": "2013-10-08",
-    "main_s": 38349,
-    "main_n": 1330,
+    "main_s": 38347,
+    "main_n": 1332,
     "extra_s": 44651,
     "extra_n": 549,
     "complete_s": 102283,
@@ -467,29 +467,29 @@
    },
    "guides": [
     {
+     "id": "3850154304",
+     "title": "Beyond: Two Souls | Усі 45 досягнень • кінцівки та колекційні бонуси [UA]",
+     "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=3850154304"
+    },
+    {
+     "id": "2898131078",
+     "title": "超凡双生去黑边教程",
+     "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=2898131078"
+    },
+    {
+     "id": "2473978232",
+     "title": "100% Achievements Beyond: Two Souls | คู่มือภาษาไทย",
+     "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=2473978232"
+    },
+    {
      "id": "3809952895",
      "title": "Beyond: Two Souls - %100 Başarım Rehberi",
      "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=3809952895"
     },
     {
-     "id": "2134117209",
-     "title": "Достижения Beyond: Two Souls",
-     "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=2134117209"
-    },
-    {
-     "id": "2134092103",
-     "title": "All Collectible | Все коллекционные предметы",
-     "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=2134092103"
-    },
-    {
-     "id": "2183002955",
-     "title": "СОХРАНЕНИЯ • Достижения на концовки",
-     "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=2183002955"
-    },
-    {
-     "id": "2928405786",
-     "title": "Beyond: Two Souls. Достижения по главам (45/45) за два прохождения",
-     "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=2928405786"
+     "id": "3344809176",
+     "title": "(ReShade) Тіні не співпадають з об'‎єктами / Карта глибини розтягнута",
+     "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=3344809176"
     }
    ]
   },
@@ -501,11 +501,11 @@
     "name": "Tell Me Why",
     "url": "https://howlongtobeat.com/game/71968",
     "release": "2020-08-27",
-    "main_s": 34744,
+    "main_s": 34813,
     "main_n": 385,
     "extra_s": 40223,
     "extra_n": 473,
-    "complete_s": 49521,
+    "complete_s": 49522,
     "complete_n": 207
    },
    "pcgw": {
@@ -526,9 +526,14 @@
    },
    "guides": [
     {
-     "id": "2218871626",
-     "title": "Tell Me Why | Achievements (30/30) + Collectibles [Ep1-3]",
-     "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=2218871626"
+     "id": "2829461862",
+     "title": "Tell me why: All collectibles",
+     "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=2829461862"
+    },
+    {
+     "id": "2829529159",
+     "title": "Tell me why: solving puzzles",
+     "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=2829529159"
     },
     {
      "id": "2211092262",
@@ -536,19 +541,14 @@
      "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=2211092262"
     },
     {
+     "id": "2218871626",
+     "title": "Tell Me Why | Achievements (30/30) + Collectibles [Ep1-3]",
+     "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=2218871626"
+    },
+    {
      "id": "2211176986",
      "title": "Русификатор текста от Tolma4 Team | Достижения (30/30) [Ep1-3]",
      "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=2211176986"
-    },
-    {
-     "id": "3522981013",
-     "title": "💙💛Досягнення на 100% Tell Me Why [UA]",
-     "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=3522981013"
-    },
-    {
-     "id": "2518097013",
-     "title": "Tell Me Why Achivements 100% PT - BR",
-     "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=2518097013"
     }
    ]
   },
@@ -560,12 +560,12 @@
     "name": "Detroit: Become Human",
     "url": "https://howlongtobeat.com/game/31388",
     "release": "2018-05-25",
-    "main_s": 43504,
-    "main_n": 2805,
-    "extra_s": 56749,
-    "extra_n": 1298,
-    "complete_s": 116105,
-    "complete_n": 425
+    "main_s": 43505,
+    "main_n": 2807,
+    "extra_s": 56742,
+    "extra_n": 1300,
+    "complete_s": 116110,
+    "complete_n": 427
    },
    "pcgw": {
     "title": "Detroit: Become Human",
@@ -580,16 +580,6 @@
    },
    "guides": [
     {
-     "id": "3855785910",
-     "title": "DETROİT BECOME HUMAN %100 BAŞARIM REHBERİ TÜRKÇE",
-     "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=3855785910"
-    },
-    {
-     "id": "3809847616",
-     "title": "100% Блок-схем и нюансы получения",
-     "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=3809847616"
-    },
-    {
      "id": "3857785451",
      "title": "DETROIT: BECOME HUMAN — краткое руководство: как сохранить в живых всех троих",
      "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=3857785451"
@@ -600,9 +590,19 @@
      "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=3845342104"
     },
     {
-     "id": "3377481177",
-     "title": "How to say \"I Like Dogs\" As Conner",
-     "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=3377481177"
+     "id": "3855785910",
+     "title": "DETROİT BECOME HUMAN %100 BAŞARIM REHBERİ TÜRKÇE",
+     "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=3855785910"
+    },
+    {
+     "id": "3809847616",
+     "title": "100% Блок-схем и нюансы получения",
+     "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=3809847616"
+    },
+    {
+     "id": "3860168079",
+     "title": "Beginner guide to understand the game well",
+     "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=3860168079"
     }
    ]
   },
@@ -614,14 +614,19 @@
     "name": "Battlefield Hardline",
     "url": "https://howlongtobeat.com/game/21620",
     "release": "2015",
-    "main_s": 26328,
-    "main_n": 469,
+    "main_s": 26324,
+    "main_n": 470,
     "extra_s": 39076,
     "extra_n": 244,
     "complete_s": 90423,
     "complete_n": 38
    },
    "guides": [
+    {
+     "id": "2217081057",
+     "title": "Игра не запускается? Тебе сюда.",
+     "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=2217081057"
+    },
     {
      "id": "3474005539",
      "title": "Не запускается игра??? Запустим)",
@@ -641,11 +646,6 @@
      "id": "3519530161",
      "title": "Fix Punkbuster Anti Cheat stalled install",
      "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=3519530161"
-    },
-    {
-     "id": "3315216303",
-     "title": "error punkbuster anti cheat ( ошибка)",
-     "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=3315216303"
     }
    ]
   },
@@ -676,6 +676,16 @@
      "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=3858844930"
     },
     {
+     "id": "3860691069",
+     "title": "Cómo arreglar el error de la pantalla en negro en TWD, temporada 4, capítulo 1.",
+     "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=3860691069"
+    },
+    {
+     "id": "3857191099",
+     "title": "Українізатор The Walking Dead (UA)",
+     "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=3857191099"
+    },
+    {
      "id": "3799845481",
      "title": "How to fix the autosave/lost progress bug in Season 2",
      "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=3799845481"
@@ -684,16 +694,6 @@
      "id": "3797736386",
      "title": "ᴄʟᴇᴍᴇɴᴛɪɴᴇ",
      "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=3797736386"
-    },
-    {
-     "id": "2784516713",
-     "title": "TWD DEFİNİTİVE SERİES TÜRKÇE YAMA",
-     "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=2784516713"
-    },
-    {
-     "id": "3613413340",
-     "title": "Русская озвучка The Walking Dead: The Telltale Definitive Series",
-     "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=3613413340"
     }
    ]
   },
@@ -706,7 +706,7 @@
     "url": "https://howlongtobeat.com/game/105741",
     "release": "2022-06-10",
     "main_s": 32967,
-    "main_n": 1015,
+    "main_n": 1016,
     "extra_s": 39606,
     "extra_n": 490,
     "complete_s": 122489,
@@ -725,9 +725,9 @@
    },
    "guides": [
     {
-     "id": "2822128371",
-     "title": "The Quarry - 100% Achievement Guide",
-     "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=2822128371"
+     "id": "3196608212",
+     "title": "rylan / radioheads",
+     "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=3196608212"
     },
     {
      "id": "3363408806",
@@ -735,14 +735,14 @@
      "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=3363408806"
     },
     {
-     "id": "2832735514",
-     "title": "How to save everyone",
-     "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=2832735514"
-    },
-    {
      "id": "3539072525",
      "title": "The Quarry 100% Achievement Walkthrough",
      "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=3539072525"
+    },
+    {
+     "id": "2822128371",
+     "title": "The Quarry - 100% Achievement Guide",
+     "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=2822128371"
     },
     {
      "id": "3414654702",
@@ -799,19 +799,19 @@
      "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=3320271037"
     },
     {
-     "id": "3322590041",
-     "title": "Full Open Attack",
-     "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=3322590041"
-    },
-    {
      "id": "3325346811",
      "title": "How to get the 2 new Mobile Suits from the final Chapter [Spoilers]",
      "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=3325346811"
     },
     {
-     "id": "3327325375",
-     "title": "100% Achievement Guide",
-     "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=3327325375"
+     "id": "3468999041",
+     "title": "Gunpla parts list",
+     "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=3468999041"
+    },
+    {
+     "id": "3322590041",
+     "title": "Full Open Attack",
+     "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=3322590041"
     }
    ]
   },
@@ -823,23 +823,23 @@
     "name": "The Last of Us Part I",
     "url": "https://howlongtobeat.com/game/109104",
     "release": "2022",
-    "main_s": 51462,
-    "main_n": 1317,
-    "extra_s": 64690,
-    "extra_n": 1400,
-    "complete_s": 88223,
-    "complete_n": 623
+    "main_s": 51467,
+    "main_n": 1318,
+    "extra_s": 64681,
+    "extra_n": 1403,
+    "complete_s": 88222,
+    "complete_n": 624
    },
    "guides": [
-    {
-     "id": "3845779050",
-     "title": "Как пережить бой с заражёнными вместе с Дэвидом",
-     "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=3845779050"
-    },
     {
      "id": "3858374113",
      "title": "˚.⋆ ✮ 𝑬𝒍𝒍𝒊𝒆 𝑾𝒊𝒍𝒍𝒊𝒂𝒎𝒔 ✮ ⋆.˚",
      "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=3858374113"
+    },
+    {
+     "id": "3847410924",
+     "title": "Ой, страницы слиплись!",
+     "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=3847410924"
     },
     {
      "id": "3768882984",
@@ -847,14 +847,78 @@
      "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=3768882984"
     },
     {
-     "id": "2954478340",
-     "title": "[RU] Оптимизация и улучшение производительности The Last of Us Part I",
-     "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=2954478340"
-    },
-    {
      "id": "3780407937",
      "title": "The Last of Us Part I 100% Achievement Guide",
      "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=3780407937"
+    },
+    {
+     "id": "3495654463",
+     "title": "29/29 🏆 Досягнень The Last of Us™ Part I",
+     "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=3495654463"
+    }
+   ]
+  },
+  "1902960": {
+   "appid": 1902960,
+   "name": "Lost Records: Bloom & Rage",
+   "hltb": {
+    "id": 141844,
+    "name": "Lost Records: Bloom & Rage",
+    "url": "https://howlongtobeat.com/game/141844",
+    "release": "2025-02-18",
+    "main_s": 40354,
+    "main_n": 167,
+    "extra_s": 47938,
+    "extra_n": 190,
+    "complete_s": 59698,
+    "complete_n": 97
+   },
+   "pcgw": {
+    "title": "Lost Records: Bloom & Rage",
+    "url": "https://www.pcgamingwiki.com/wiki/Lost_Records%3A_Bloom_%26_Rage",
+    "tips": [
+     {
+      "text": "Un mode 120 images/seconde est disponible.",
+      "source": "PCGamingWiki",
+      "url": "https://www.pcgamingwiki.com/wiki/Lost_Records%3A_Bloom_%26_Rage"
+     },
+     {
+      "text": "Les commandes clavier sont remappables.",
+      "source": "PCGamingWiki",
+      "url": "https://www.pcgamingwiki.com/wiki/Lost_Records%3A_Bloom_%26_Rage"
+     },
+     {
+      "text": "Mise à l'échelle disponible : DLSS 3.7, FSR 3.1, TSR.",
+      "source": "PCGamingWiki",
+      "url": "https://www.pcgamingwiki.com/wiki/Lost_Records%3A_Bloom_%26_Rage"
+     }
+    ]
+   },
+   "guides": [
+    {
+     "id": "3431021797",
+     "title": "Lost Records: Bloom & Rage | Руководство по достижениям",
+     "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=3431021797"
+    },
+    {
+     "id": "3429702308",
+     "title": "Lost Records: Bloom & Rage - 100% Achievements",
+     "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=3429702308"
+    },
+    {
+     "id": "3446445466",
+     "title": "Lost Records: Bloom & Rage - Romance Guide",
+     "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=3446445466"
+    },
+    {
+     "id": "3431574861",
+     "title": "How to Enable AMD Frame Generation in Lost Records: Bloom & Rage",
+     "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=3431574861"
+    },
+    {
+     "id": "3430410712",
+     "title": "Lost Records: Bloom & Rage【遗失的记录：绽放与愤怒】中文全成就指南",
+     "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=3430410712"
     }
    ]
   },
@@ -880,14 +944,9 @@
      "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=3286098868"
     },
     {
-     "id": "3356077157",
-     "title": "Секреты 'Ладьи': Полное руководство по достижению 'Головоломки, Мейсон'",
-     "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=3356077157"
-    },
-    {
-     "id": "3844066715",
-     "title": "MW4 DMZ Keys: Every Key Door on Hajin, With a Map and the Door for Each Key",
-     "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=3844066715"
+     "id": "3858541772",
+     "title": "[✅] Решение проблемы со входом в Call of Duty.",
+     "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=3858541772"
     },
     {
      "id": "3858853326",
@@ -895,9 +954,14 @@
      "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=3858853326"
     },
     {
-     "id": "3858541772",
-     "title": "[🔓] Решение проблемы с запуском Call of Duty.",
-     "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=3858541772"
+     "id": "3356077157",
+     "title": "Секреты 'Ладьи': Полное руководство по достижению 'Головоломки, Мейсон'",
+     "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=3356077157"
+    },
+    {
+     "id": "3258863481",
+     "title": "Jak sbalit holku podle Marka Vašuta",
+     "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=3258863481"
     }
    ]
   },
@@ -918,6 +982,11 @@
    },
    "guides": [
     {
+     "id": "3640342358",
+     "title": "Замороженная тьма. [RU] + [ENG] Frozen darkness.",
+     "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=3640342358"
+    },
+    {
      "id": "3623856301",
      "title": "Mission Drops, Artifacts & Weapon Crafting Guide",
      "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=3623856301"
@@ -926,11 +995,6 @@
      "id": "3649793973",
      "title": "Chapters 1-10 - All Frozen Darkness",
      "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=3649793973"
-    },
-    {
-     "id": "3640342358",
-     "title": "Замороженная тьма. [RU] + [ENG] Frozen darkness.",
-     "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=3640342358"
     },
     {
      "id": "3610211092",
@@ -952,10 +1016,10 @@
     "name": "Life Is Strange: Reunion",
     "url": "https://howlongtobeat.com/game/180400",
     "release": "2026-03-26",
-    "main_s": 34560,
-    "main_n": 97,
-    "extra_s": 41810,
-    "extra_n": 111,
+    "main_s": 34538,
+    "main_n": 98,
+    "extra_s": 41763,
+    "extra_n": 112,
     "complete_s": 67817,
     "complete_n": 42
    },
@@ -987,14 +1051,9 @@
    },
    "guides": [
     {
-     "id": "3696655051",
-     "title": "Все достижения 100% Life is Strange: Reunion\"выборы и перепалки\"",
-     "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=3696655051"
-    },
-    {
-     "id": "3724641679",
-     "title": "PRICEFIELD",
-     "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=3724641679"
+     "id": "3693458889",
+     "title": "《奇异人生：重逢》全成就指南",
+     "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=3693458889"
     },
     {
      "id": "3693333806",
@@ -1010,6 +1069,11 @@
      "id": "3693569156",
      "title": "All Achievements Walkthrough",
      "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=3693569156"
+    },
+    {
+     "id": "3695813783",
+     "title": "Макс, перемотай! - получаем все достижения в LIS Reunion",
+     "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=3695813783"
     }
    ]
   },
@@ -1023,8 +1087,8 @@
     "release": "2025-03-20",
     "main_s": 131411,
     "main_n": 207,
-    "extra_s": 233967,
-    "extra_n": 582,
+    "extra_s": 233933,
+    "extra_n": 583,
     "complete_s": 360958,
     "complete_n": 344
    },
@@ -1056,24 +1120,24 @@
      "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=3624527472"
     },
     {
-     "id": "3448674721",
-     "title": "Čeština Assassin’s Creed Shadows",
-     "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=3448674721"
-    },
-    {
      "id": "3574447247",
      "title": "Сохранение НГ+; По лезвию МОД",
      "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=3574447247"
     },
     {
-     "id": "3450312246",
-     "title": "《刺客信条：影》全成就攻略",
-     "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=3450312246"
+     "id": "3453822624",
+     "title": "Легендарные животные",
+     "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=3453822624"
     },
     {
-     "id": "3463696147",
-     "title": "《刺客信条：影》全成就指南",
-     "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=3463696147"
+     "id": "3448050711",
+     "title": "Получаем все достижения в Assassin's Creed Shadows [72/72]",
+     "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=3448050711"
+    },
+    {
+     "id": "3448129146",
+     "title": "Assassin's Creed Shadows - Гайд по достижениям + DLC",
+     "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=3448129146"
     }
    ]
   },
@@ -1115,9 +1179,9 @@
      "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=3853947513"
     },
     {
-     "id": "3851301774",
-     "title": "How to beat Lita Level 60 as a cozy player",
-     "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=3851301774"
+     "id": "3814090178",
+     "title": "[FR] — Où trouver les Aniimo : guide des régions",
+     "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=3814090178"
     },
     {
      "id": "3843586068",
@@ -1125,14 +1189,14 @@
      "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=3843586068"
     },
     {
-     "id": "3806795108",
-     "title": "RV / Homeland Guide",
-     "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=3806795108"
+     "id": "3806531356",
+     "title": "Egg Heist Guide: More Eggs, Better Loot, and Safer Runs",
+     "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=3806531356"
     },
     {
-     "id": "3803590399",
-     "title": "Gift Codes and Special Events",
-     "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=3803590399"
+     "id": "3809541708",
+     "title": "(SEASON 2) All Active Aniimo Gift Codes",
+     "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=3809541708"
     }
    ]
   }
