@@ -3,7 +3,7 @@
  "fetched_at": "2026-12-23T21:44:31+01:00",
  "status": "ok",
  "replays_found": 125,
- "replays_count": 762,
+ "replays_count": 763,
  "playlists": {
   "3v3": {
    "matches": 477,
@@ -54,18 +54,18 @@
    "mmr": null
   },
   "Occasionnel 3v3": {
-   "matches": 5,
+   "matches": 6,
    "wins": 5,
-   "win_rate": 100.0,
-   "goals": 5,
+   "win_rate": 83.3,
+   "goals": 7,
    "assists": 3,
-   "saves": 1,
-   "shots": 10,
-   "score_avg": 298.2,
-   "goals_avg": 1.0,
+   "saves": 2,
+   "shots": 14,
+   "score_avg": 328.8,
+   "goals_avg": 1.17,
    "shot_pct": 50.0,
    "mvp": 0,
-   "boost_avg": 47.7,
+   "boost_avg": 46.9,
    "rank": null,
    "mmr": null
   },
@@ -362,20 +362,20 @@
   {
    "week": "2026-S52",
    "start": "2026-12-21",
-   "matches": 45,
+   "matches": 46,
    "wins": 20,
    "avg": {
-    "shooting_pct": 29.5,
-    "avg_boost": 48.9,
-    "pct_zero_boost": 15.2,
-    "pct_supersonic": 18.3,
-    "pct_behind_ball": 69.6,
-    "pct_def_third": 46.4,
-    "pct_most_forward": 43.1,
-    "bpm": 393.5
+    "shooting_pct": 29.9,
+    "avg_boost": 48.7,
+    "pct_zero_boost": 15.3,
+    "pct_supersonic": 18.2,
+    "pct_behind_ball": 69.5,
+    "pct_def_third": 46.2,
+    "pct_most_forward": 43.3,
+    "bpm": 394.1
    },
-   "saves": 0.47,
-   "goals": 0.87,
+   "saves": 0.48,
+   "goals": 0.89,
    "focus": {
     "k": "shooting_pct",
     "label": "Précision de tir",
@@ -87604,6 +87604,122 @@
       "label": "Boost ramassé / min",
       "value": 382,
       "txt": "Bon ramassage de boost"
+     }
+    ]
+   }
+  },
+  {
+   "id": "80F276A4498C0D22FBC2C99490036F26",
+   "src": "local",
+   "lid": "80F276A4498C0D22FBC2C99490036F26",
+   "date": "2026-12-23T21:54:47Z",
+   "playlist": "Occasionnel 3v3",
+   "map": "Beckwith Park (Stormy)",
+   "duration": 349,
+   "overtime": false,
+   "team_goals": 2,
+   "opp_goals": 3,
+   "result": "loss",
+   "goals": 2,
+   "assists": 0,
+   "saves": 1,
+   "shots": 4,
+   "score": 482,
+   "mvp": false,
+   "boost_avg": 42.5,
+   "bpm": 420,
+   "rank": null,
+   "rank_tier": null,
+   "rank_div": null,
+   "mmr": null,
+   "rl_id": "80F276A4498C0D22FBC2C99490036F26",
+   "m": {
+    "shooting_pct": 50.0,
+    "shots_against": 5,
+    "goals_against": 3,
+    "clears": 4,
+    "centers": 4,
+    "aerial_hits": 1,
+    "bpm": 420,
+    "avg_boost": 42.5,
+    "pct_zero_boost": 21.3,
+    "pct_full_boost": 12.5,
+    "stolen": 485.0,
+    "overfill_pct": 14.3,
+    "small_pads": 39,
+    "big_pads": 19,
+    "avg_speed": 1467.0,
+    "pct_supersonic": 15.4,
+    "pct_slow": 49.5,
+    "pct_ground": 56.2,
+    "pct_high_air": 1.8,
+    "powerslides": 21,
+    "pct_def_third": 39.6,
+    "pct_off_third": 33.2,
+    "pct_behind_ball": 68.1,
+    "pct_most_back": 24.3,
+    "pct_most_forward": 50.1,
+    "pct_closest_ball": 49.0,
+    "dist_mates": 3362.0,
+    "demos": 4,
+    "demos_taken": 2
+   },
+   "name": "443Blood",
+   "bots": false,
+   "analysis": {
+    "weaknesses": [
+     {
+      "k": "pct_zero_boost",
+      "label": "Temps à 0 boost",
+      "value": 21.3,
+      "bench": [
+       null,
+       12
+      ],
+      "txt": "Tu passes trop de temps sans boost : tu es lent et vulnérable.",
+      "drill": "Après chaque action, repasse par 2-3 petites pastilles avant de revenir ; en free play, fais des tours de terrain en ramassant uniquement les petites pastilles."
+     },
+     {
+      "k": "pct_most_forward",
+      "label": "Temps en joueur le plus avancé",
+      "value": 50.1,
+      "bench": [
+       null,
+       42
+      ],
+      "txt": "Tu es trop souvent le joueur le plus avancé : risque de double commit.",
+      "drill": "Applique la rotation en « cercle » : après ton touché, sors par le côté et redescends ; laisse le coéquipier le mieux placé jouer la balle."
+     },
+     {
+      "k": "pct_closest_ball",
+      "label": "Temps au plus près de la balle",
+      "value": 49.0,
+      "bench": [
+       null,
+       42
+      ],
+      "txt": "Tu es souvent le plus près de la balle : tendance à « ball chase ».",
+      "drill": "Compte 1-2-3 : si un coéquipier est déjà sur la balle, reste en soutien (2e homme) au lieu d'y aller aussi."
+     }
+    ],
+    "strengths": [
+     {
+      "k": "shooting_pct",
+      "label": "Précision de tir",
+      "value": 50.0,
+      "txt": "Bonne précision devant le but"
+     },
+     {
+      "k": "pct_supersonic",
+      "label": "Temps supersonique",
+      "value": 15.4,
+      "txt": "Bonne vitesse de jeu"
+     },
+     {
+      "k": "avg_boost",
+      "label": "Boost moyen",
+      "value": 42.5,
+      "txt": "Bonne gestion du boost"
      }
     ]
    }
