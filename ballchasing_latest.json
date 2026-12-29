@@ -3,7 +3,7 @@
  "fetched_at": "2026-12-29T13:39:20+01:00",
  "status": "ok",
  "replays_found": 125,
- "replays_count": 785,
+ "replays_count": 787,
  "playlists": {
   "3v3": {
    "matches": 491,
@@ -22,18 +22,18 @@
    "mmr": null
   },
   "2v2": {
-   "matches": 279,
-   "wins": 144,
+   "matches": 281,
+   "wins": 145,
    "win_rate": 51.6,
-   "goals": 407,
-   "assists": 179,
+   "goals": 412,
+   "assists": 181,
    "saves": 228,
-   "shots": 784,
-   "score_avg": 398.0,
-   "goals_avg": 1.46,
+   "shots": 794,
+   "score_avg": 398.6,
+   "goals_avg": 1.47,
    "shot_pct": 51.9,
    "mvp": 15,
-   "boost_avg": 49.6,
+   "boost_avg": 49.5,
    "rank": null,
    "mmr": null
   },
@@ -386,20 +386,20 @@
   {
    "week": "2026-S53",
    "start": "2026-12-28",
-   "matches": 17,
-   "wins": 7,
+   "matches": 19,
+   "wins": 8,
    "avg": {
-    "shooting_pct": 33.8,
-    "avg_boost": 52.0,
-    "pct_zero_boost": 15.1,
-    "pct_supersonic": 18.9,
-    "pct_behind_ball": 69.4,
-    "pct_def_third": 46.0,
-    "pct_most_forward": 45.5,
-    "bpm": 382.4
+    "shooting_pct": 35.0,
+    "avg_boost": 51.2,
+    "pct_zero_boost": 15.4,
+    "pct_supersonic": 18.8,
+    "pct_behind_ball": 69.9,
+    "pct_def_third": 46.5,
+    "pct_most_forward": 45.9,
+    "bpm": 383.7
    },
-   "saves": 0.47,
-   "goals": 0.71,
+   "saves": 0.42,
+   "goals": 0.89,
    "focus": {
     "k": "pct_full_boost",
     "label": "Temps à 100 boost",
@@ -89688,6 +89688,122 @@
    }
   },
   {
+   "id": "18867CC611F2039F4DBEAFBD58CF47BE",
+   "src": "local",
+   "lid": "18867CC611F2039F4DBEAFBD58CF47BE",
+   "date": "2026-12-29T14:47:04Z",
+   "playlist": "2v2",
+   "map": "Paname Dusk",
+   "duration": 370,
+   "overtime": false,
+   "team_goals": 2,
+   "opp_goals": 5,
+   "result": "loss",
+   "goals": 1,
+   "assists": 0,
+   "saves": 0,
+   "shots": 3,
+   "score": 220,
+   "mvp": false,
+   "boost_avg": 47.3,
+   "bpm": 419,
+   "rank": null,
+   "rank_tier": null,
+   "rank_div": null,
+   "mmr": null,
+   "rl_id": "18867CC611F2039F4DBEAFBD58CF47BE",
+   "m": {
+    "shooting_pct": 33.3,
+    "shots_against": 9,
+    "goals_against": 5,
+    "clears": 1,
+    "centers": 3,
+    "aerial_hits": 1,
+    "bpm": 419,
+    "avg_boost": 47.3,
+    "pct_zero_boost": 14.7,
+    "pct_full_boost": 12.0,
+    "stolen": 378.0,
+    "overfill_pct": 19.9,
+    "small_pads": 57,
+    "big_pads": 21,
+    "avg_speed": 1630.0,
+    "pct_supersonic": 20.6,
+    "pct_slow": 37.7,
+    "pct_ground": 60.7,
+    "pct_high_air": 5.2,
+    "powerslides": 15,
+    "pct_def_third": 51.6,
+    "pct_off_third": 16.8,
+    "pct_behind_ball": 70.0,
+    "pct_most_back": 53.7,
+    "pct_most_forward": 47.4,
+    "pct_closest_ball": 49.3,
+    "dist_mates": 3093.0,
+    "demos": 0,
+    "demos_taken": 0
+   },
+   "name": "443Blood",
+   "bots": false,
+   "analysis": {
+    "weaknesses": [
+     {
+      "k": "overfill_pct",
+      "label": "Boost gaspillé (surplus)",
+      "value": 19.9,
+      "bench": [
+       null,
+       15
+      ],
+      "txt": "Tu ramasses des gros boosts alors que tu en as déjà beaucoup.",
+      "drill": "Ne prends un gros boost (100) que sous 50 de boost ; sinon laisse-le ou vole celui de l'adversaire."
+     },
+     {
+      "k": "pct_zero_boost",
+      "label": "Temps à 0 boost",
+      "value": 14.7,
+      "bench": [
+       null,
+       12
+      ],
+      "txt": "Tu passes trop de temps sans boost : tu es lent et vulnérable.",
+      "drill": "Après chaque action, repasse par 2-3 petites pastilles avant de revenir ; en free play, fais des tours de terrain en ramassant uniquement les petites pastilles."
+     },
+     {
+      "k": "pct_most_back",
+      "label": "Temps en dernier défenseur",
+      "value": 53.7,
+      "bench": [
+       20,
+       45
+      ],
+      "txt": "Ton équilibre attaque/défense est déséquilibré.",
+      "drill": "En 3v3, vise ~1/3 du temps en dernier défenseur : alterne 1er, 2e, 3e homme."
+     }
+    ],
+    "strengths": [
+     {
+      "k": "pct_supersonic",
+      "label": "Temps supersonique",
+      "value": 20.6,
+      "txt": "Bonne vitesse de jeu"
+     },
+     {
+      "k": "bpm",
+      "label": "Boost ramassé / min",
+      "value": 419,
+      "txt": "Bon ramassage de boost"
+     },
+     {
+      "k": "pct_slow",
+      "label": "Temps à vitesse lente",
+      "value": 37.7,
+      "txt": "Rarement à l'arrêt"
+     }
+    ]
+   }
+  },
+  {
    "id": "3BB767B14810E55F3942BC9C0C152038",
    "src": "local",
    "lid": "3BB767B14810E55F3942BC9C0C152038",
@@ -90263,6 +90379,122 @@
       "label": "Boost gaspillé (surplus)",
       "value": 8.6,
       "txt": "Peu de boost gaspillé"
+     }
+    ]
+   }
+  },
+  {
+   "id": "3E1764D749660FFB6F6CF989E47D8B1B",
+   "src": "local",
+   "lid": "3E1764D749660FFB6F6CF989E47D8B1B",
+   "date": "2026-12-29T17:06:37Z",
+   "playlist": "2v2",
+   "map": "Forbidden Temple",
+   "duration": 339,
+   "overtime": false,
+   "team_goals": 7,
+   "opp_goals": 2,
+   "result": "win",
+   "goals": 4,
+   "assists": 2,
+   "saves": 0,
+   "shots": 7,
+   "score": 747,
+   "mvp": false,
+   "boost_avg": 40.6,
+   "bpm": 371,
+   "rank": null,
+   "rank_tier": null,
+   "rank_div": null,
+   "mmr": null,
+   "rl_id": "3E1764D749660FFB6F6CF989E47D8B1B",
+   "m": {
+    "shooting_pct": 57.1,
+    "shots_against": 7,
+    "goals_against": 2,
+    "clears": 3,
+    "centers": 4,
+    "aerial_hits": 1,
+    "bpm": 371,
+    "avg_boost": 40.6,
+    "pct_zero_boost": 22.2,
+    "pct_full_boost": 13.9,
+    "stolen": 242.0,
+    "overfill_pct": 9.2,
+    "small_pads": 45,
+    "big_pads": 17,
+    "avg_speed": 1572.0,
+    "pct_supersonic": 14.9,
+    "pct_slow": 46.9,
+    "pct_ground": 62.6,
+    "pct_high_air": 3.0,
+    "powerslides": 23,
+    "pct_def_third": 48.9,
+    "pct_off_third": 25.6,
+    "pct_behind_ball": 77.8,
+    "pct_most_back": 48.7,
+    "pct_most_forward": 51.3,
+    "pct_closest_ball": 50.4,
+    "dist_mates": 3175.0,
+    "demos": 1,
+    "demos_taken": 0
+   },
+   "name": "443Blood",
+   "bots": false,
+   "analysis": {
+    "weaknesses": [
+     {
+      "k": "pct_zero_boost",
+      "label": "Temps à 0 boost",
+      "value": 22.2,
+      "bench": [
+       null,
+       12
+      ],
+      "txt": "Tu passes trop de temps sans boost : tu es lent et vulnérable.",
+      "drill": "Après chaque action, repasse par 2-3 petites pastilles avant de revenir ; en free play, fais des tours de terrain en ramassant uniquement les petites pastilles."
+     },
+     {
+      "k": "pct_most_forward",
+      "label": "Temps en joueur le plus avancé",
+      "value": 51.3,
+      "bench": [
+       null,
+       42
+      ],
+      "txt": "Tu es trop souvent le joueur le plus avancé : risque de double commit.",
+      "drill": "Applique la rotation en « cercle » : après ton touché, sors par le côté et redescends ; laisse le coéquipier le mieux placé jouer la balle."
+     },
+     {
+      "k": "pct_closest_ball",
+      "label": "Temps au plus près de la balle",
+      "value": 50.4,
+      "bench": [
+       null,
+       42
+      ],
+      "txt": "Tu es souvent le plus près de la balle : tendance à « ball chase ».",
+      "drill": "Compte 1-2-3 : si un coéquipier est déjà sur la balle, reste en soutien (2e homme) au lieu d'y aller aussi."
+     }
+    ],
+    "strengths": [
+     {
+      "k": "shooting_pct",
+      "label": "Précision de tir",
+      "value": 57.1,
+      "txt": "Bonne précision devant le but"
+     },
+     {
+      "k": "pct_supersonic",
+      "label": "Temps supersonique",
+      "value": 14.9,
+      "txt": "Bonne vitesse de jeu"
+     },
+     {
+      "k": "avg_boost",
+      "label": "Boost moyen",
+      "value": 40.6,
+      "txt": "Bonne gestion du boost"
      }
     ]
    }
