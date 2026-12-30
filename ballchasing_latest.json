@@ -3,7 +3,7 @@
  "fetched_at": "2026-12-30T17:58:55+01:00",
  "status": "ok",
  "replays_found": 125,
- "replays_count": 800,
+ "replays_count": 801,
  "playlists": {
   "3v3": {
    "matches": 495,
@@ -22,14 +22,14 @@
    "mmr": null
   },
   "2v2": {
-   "matches": 290,
+   "matches": 291,
    "wins": 150,
-   "win_rate": 51.7,
-   "goals": 430,
+   "win_rate": 51.5,
+   "goals": 432,
    "assists": 188,
-   "saves": 234,
-   "shots": 829,
-   "score_avg": 400.8,
+   "saves": 236,
+   "shots": 833,
+   "score_avg": 401.2,
    "goals_avg": 1.48,
    "shot_pct": 51.9,
    "mvp": 15,
@@ -386,20 +386,20 @@
   {
    "week": "2026-S53",
    "start": "2026-12-28",
-   "matches": 32,
+   "matches": 33,
    "wins": 16,
    "avg": {
-    "shooting_pct": 35.6,
+    "shooting_pct": 36.1,
     "avg_boost": 51.2,
     "pct_zero_boost": 15.3,
-    "pct_supersonic": 17.7,
-    "pct_behind_ball": 71.2,
-    "pct_def_third": 45.3,
-    "pct_most_forward": 47.4,
-    "bpm": 380.2
+    "pct_supersonic": 17.5,
+    "pct_behind_ball": 71.5,
+    "pct_def_third": 45.5,
+    "pct_most_forward": 48.6,
+    "bpm": 379.4
    },
-   "saves": 0.5,
-   "goals": 1.12,
+   "saves": 0.55,
+   "goals": 1.15,
    "focus": {
     "k": "pct_full_boost",
     "label": "Temps à 100 boost",
@@ -92003,6 +92003,122 @@
       "label": "Boost ramassé / min",
       "value": 409,
       "txt": "Bon ramassage de boost"
+     }
+    ]
+   }
+  },
+  {
+   "id": "9EEB58AD403847D1175986A775865626",
+   "src": "local",
+   "lid": "9EEB58AD403847D1175986A775865626",
+   "date": "2026-12-30T20:17:05Z",
+   "playlist": "2v2",
+   "map": "DFH Stadium",
+   "duration": 401,
+   "overtime": true,
+   "team_goals": 3,
+   "opp_goals": 4,
+   "result": "loss",
+   "goals": 2,
+   "assists": 0,
+   "saves": 2,
+   "shots": 4,
+   "score": 538,
+   "mvp": false,
+   "boost_avg": 49.9,
+   "bpm": 356,
+   "rank": null,
+   "rank_tier": null,
+   "rank_div": null,
+   "mmr": null,
+   "rl_id": "9EEB58AD403847D1175986A775865626",
+   "m": {
+    "shooting_pct": 50.0,
+    "shots_against": 7,
+    "goals_against": 4,
+    "clears": 3,
+    "centers": 7,
+    "aerial_hits": 0,
+    "bpm": 356,
+    "avg_boost": 49.9,
+    "pct_zero_boost": 17.1,
+    "pct_full_boost": 19.3,
+    "stolen": 205.0,
+    "overfill_pct": 7.7,
+    "small_pads": 43,
+    "big_pads": 20,
+    "avg_speed": 1422.0,
+    "pct_supersonic": 8.5,
+    "pct_slow": 51.6,
+    "pct_ground": 63.3,
+    "pct_high_air": 1.4,
+    "powerslides": 29,
+    "pct_def_third": 54.1,
+    "pct_off_third": 12.9,
+    "pct_behind_ball": 80.5,
+    "pct_most_back": 85.1,
+    "pct_most_forward": 86.6,
+    "pct_closest_ball": 85.8,
+    "dist_mates": 2903.0,
+    "demos": 0,
+    "demos_taken": 2
+   },
+   "name": "443Blood",
+   "bots": false,
+   "analysis": {
+    "weaknesses": [
+     {
+      "k": "pct_most_forward",
+      "label": "Temps en joueur le plus avancé",
+      "value": 86.6,
+      "bench": [
+       null,
+       42
+      ],
+      "txt": "Tu es trop souvent le joueur le plus avancé : risque de double commit.",
+      "drill": "Applique la rotation en « cercle » : après ton touché, sors par le côté et redescends ; laisse le coéquipier le mieux placé jouer la balle."
+     },
+     {
+      "k": "pct_closest_ball",
+      "label": "Temps au plus près de la balle",
+      "value": 85.8,
+      "bench": [
+       null,
+       42
+      ],
+      "txt": "Tu es souvent le plus près de la balle : tendance à « ball chase ».",
+      "drill": "Compte 1-2-3 : si un coéquipier est déjà sur la balle, reste en soutien (2e homme) au lieu d'y aller aussi."
+     },
+     {
+      "k": "pct_most_back",
+      "label": "Temps en dernier défenseur",
+      "value": 85.1,
+      "bench": [
+       20,
+       45
+      ],
+      "txt": "Ton équilibre attaque/défense est déséquilibré.",
+      "drill": "En 3v3, vise ~1/3 du temps en dernier défenseur : alterne 1er, 2e, 3e homme."
+     }
+    ],
+    "strengths": [
+     {
+      "k": "shooting_pct",
+      "label": "Précision de tir",
+      "value": 50.0,
+      "txt": "Bonne précision devant le but"
+     },
+     {
+      "k": "overfill_pct",
+      "label": "Boost gaspillé (surplus)",
+      "value": 7.7,
+      "txt": "Peu de boost gaspillé"
+     },
+     {
+      "k": "pct_behind_ball",
+      "label": "Temps derrière la balle",
+      "value": 80.5,
+      "txt": "Bon placement derrière la balle"
      }
     ]
    }
