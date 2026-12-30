@@ -3,7 +3,7 @@
  "fetched_at": "2026-12-30T17:58:55+01:00",
  "status": "ok",
  "replays_found": 125,
- "replays_count": 797,
+ "replays_count": 798,
  "playlists": {
   "3v3": {
    "matches": 495,
@@ -22,16 +22,16 @@
    "mmr": null
   },
   "2v2": {
-   "matches": 287,
+   "matches": 288,
    "wins": 149,
-   "win_rate": 51.9,
-   "goals": 428,
-   "assists": 187,
+   "win_rate": 51.7,
+   "goals": 429,
+   "assists": 188,
    "saves": 232,
-   "shots": 821,
-   "score_avg": 402.2,
+   "shots": 826,
+   "score_avg": 402.1,
    "goals_avg": 1.49,
-   "shot_pct": 52.1,
+   "shot_pct": 51.9,
    "mvp": 15,
    "boost_avg": 49.4,
    "rank": null,
@@ -386,19 +386,19 @@
   {
    "week": "2026-S53",
    "start": "2026-12-28",
-   "matches": 29,
+   "matches": 30,
    "wins": 15,
    "avg": {
-    "shooting_pct": 36.9,
-    "avg_boost": 51.3,
+    "shooting_pct": 36.3,
+    "avg_boost": 51.2,
     "pct_zero_boost": 15.3,
-    "pct_supersonic": 17.9,
-    "pct_behind_ball": 71.3,
+    "pct_supersonic": 17.8,
+    "pct_behind_ball": 71.4,
     "pct_def_third": 45.5,
-    "pct_most_forward": 46.1,
-    "bpm": 379.4
+    "pct_most_forward": 46.6,
+    "bpm": 379.5
    },
-   "saves": 0.48,
+   "saves": 0.47,
    "goals": 1.17,
    "focus": {
     "k": "pct_full_boost",
@@ -91655,6 +91655,122 @@
       "label": "Boost ramassé / min",
       "value": 384,
       "txt": "Bon ramassage de boost"
+     }
+    ]
+   }
+  },
+  {
+   "id": "09DB65F04D736BBA6BC43AB22308DE50",
+   "src": "local",
+   "lid": "09DB65F04D736BBA6BC43AB22308DE50",
+   "date": "2026-12-30T19:56:10Z",
+   "playlist": "2v2",
+   "map": "Urban Central",
+   "duration": 387,
+   "overtime": false,
+   "team_goals": 4,
+   "opp_goals": 5,
+   "result": "loss",
+   "goals": 1,
+   "assists": 1,
+   "saves": 0,
+   "shots": 5,
+   "score": 368,
+   "mvp": false,
+   "boost_avg": 48.0,
+   "bpm": 382,
+   "rank": null,
+   "rank_tier": null,
+   "rank_div": null,
+   "mmr": null,
+   "rl_id": "09DB65F04D736BBA6BC43AB22308DE50",
+   "m": {
+    "shooting_pct": 20.0,
+    "shots_against": 6,
+    "goals_against": 5,
+    "clears": 2,
+    "centers": 7,
+    "aerial_hits": 0,
+    "bpm": 382,
+    "avg_boost": 48.0,
+    "pct_zero_boost": 16.6,
+    "pct_full_boost": 15.7,
+    "stolen": 556.0,
+    "overfill_pct": 18.5,
+    "small_pads": 64,
+    "big_pads": 21,
+    "avg_speed": 1474.0,
+    "pct_supersonic": 14.2,
+    "pct_slow": 50.7,
+    "pct_ground": 66.9,
+    "pct_high_air": 1.8,
+    "powerslides": 21,
+    "pct_def_third": 45.5,
+    "pct_off_third": 23.8,
+    "pct_behind_ball": 74.2,
+    "pct_most_back": 42.1,
+    "pct_most_forward": 59.9,
+    "pct_closest_ball": 48.8,
+    "dist_mates": 3345.0,
+    "demos": 2,
+    "demos_taken": 1
+   },
+   "name": "443Blood",
+   "bots": false,
+   "analysis": {
+    "weaknesses": [
+     {
+      "k": "pct_most_forward",
+      "label": "Temps en joueur le plus avancé",
+      "value": 59.9,
+      "bench": [
+       null,
+       42
+      ],
+      "txt": "Tu es trop souvent le joueur le plus avancé : risque de double commit.",
+      "drill": "Applique la rotation en « cercle » : après ton touché, sors par le côté et redescends ; laisse le coéquipier le mieux placé jouer la balle."
+     },
+     {
+      "k": "pct_zero_boost",
+      "label": "Temps à 0 boost",
+      "value": 16.6,
+      "bench": [
+       null,
+       12
+      ],
+      "txt": "Tu passes trop de temps sans boost : tu es lent et vulnérable.",
+      "drill": "Après chaque action, repasse par 2-3 petites pastilles avant de revenir ; en free play, fais des tours de terrain en ramassant uniquement les petites pastilles."
+     },
+     {
+      "k": "shooting_pct",
+      "label": "Précision de tir",
+      "value": 20.0,
+      "bench": [
+       30,
+       null
+      ],
+      "txt": "Tes tirs manquent souvent le cadre.",
+      "drill": "Training packs de tir débutant/intermédiaire (menu Entraînement › Packs de la communauté, recherche « shooting ») et 10 min de free play à frapper la balle au sol vers le but en visant les coins."
+     }
+    ],
+    "strengths": [
+     {
+      "k": "pct_supersonic",
+      "label": "Temps supersonique",
+      "value": 14.2,
+      "txt": "Bonne vitesse de jeu"
+     },
+     {
+      "k": "bpm",
+      "label": "Boost ramassé / min",
+      "value": 382,
+      "txt": "Bon ramassage de boost"
+     },
+     {
+      "k": "pct_behind_ball",
+      "label": "Temps derrière la balle",
+      "value": 74.2,
+      "txt": "Bon placement derrière la balle"
      }
     ]
    }
