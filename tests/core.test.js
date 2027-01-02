@@ -56,9 +56,28 @@ test('Valorant : estimation en victoires nettes (jamais « ≈ 2400 parties » q
   setD({games:[],vh:{mmr:{tier_id:9,rr:55,tier:'Silver 1'},mmr_history:mh,matches:ms}});
   const p=run("goalProg({type:'val_rank',target:12})");
   assert.match(p.info,/il faut ≈ \d+ victoires? de plus que de défaites/);assert.doesNotMatch(p.info,/≈ \d{4,} parties/);assert.match(p.info,/gain net n'est que de \+/);assert.match(p.info,/\(estimation\)/);
+  assert.equal(p.rank,true);assert.match(p.hint,/^≈ \d+ victoires? nettes? pour /);assert.doesNotMatch(p.hint,/RR restants|gain moyen|estimation/);
+  assert.match(p.ranks,/Argent 1 · 55 RR → Or 1/);
   // bon rythme : le nombre de parties reste affiché
   setD({games:[],vh:{mmr:{tier_id:9,rr:55,tier:'Silver 1'},mmr_history:[{change:25},{change:25},{change:-15}],matches:[...Array(10)].map((_,i)=>({mode:'Competitive',result:i<7?'win':'loss',id:String(i)}))}});
-  assert.match(run("goalProg({type:'val_rank',target:12})").info,/≈ \d+ parties/);
+  const q=run("goalProg({type:'val_rank',target:12})");
+  assert.match(q.info,/≈ \d+ parties/);assert.equal(q.pace,'pos');assert.match(q.hint,/victoires? nettes?/);
+});
+test('objectifs de rang : phrase courte, rangs, rythme négatif ; succès Steam inchangés',()=>{
+  const mh=[...Array(8)].map(()=>({change:19})).concat([...Array(10)].map(()=>({change:-20}))),ms=[...Array(20)].map((_,i)=>({mode:'Competitive',result:i<8?'win':'loss',id:String(i)}));
+  setD({games:[{appid:1,name:"Assassin's Creed Shadows",hours:70,pct:72}],vh:{mmr:{tier_id:11,rr:31,tier:'Silver 3'},mmr_history:mh,matches:ms},
+    rlm:{playlists:[{id:'3v3',tier:10,div:2,tier_name:'Platine II',mmr:721,best_mmr:721}]},
+    ranks:{MP:[{value:20,label:'Pro V'}],BR:[]}});
+  const v=run("goalProg({type:'val_rank',target:13})");
+  assert.equal(v.pace,'neg');assert.match(v.hint,/^≈ \d+ victoires nettes pour Or 2$/);assert.equal(v.ranks,'Argent 3 · 31 RR → Or 2');
+  assert.match(v.info,/RR restants/);assert.match(v.info,/gain moyen \+19 RR/);assert.match(v.info,/perte moy\. −20 RR/);assert.match(v.info,/solde de RR est négatif/);
+  const r=run("goalProg({type:'rl_rank',playlist:'3v3',target:12,div:1})");
+  assert.equal(r.rank,true);assert.match(r.hint,/^Encore \d+ divisions? pour Diamant I$/);assert.match(r.ranks,/Platine II div\. II → Diamant I/);
+  assert.match(r.info,/721 MMR/);assert.doesNotMatch(r.hint,/MMR|tracker/);
+  const c=run("goalProg({type:'cod_rank',mode:'MP',target:23})");
+  assert.equal(c.rank,true);assert.match(c.hint,/palier/);assert.match(c.ranks,/Pro V → /);assert.match(c.info,/encore \d+ palier/);
+  const s=run("goalProg({type:'game_ach',appid:1,target:100})");
+  assert.equal(s.rank,undefined);assert.equal(s.hint,undefined);assert.match(s.label,/100 % des succès/);near(s.p,72);
 });
 test('steamWin : écart de temps de jeu sur la fenêtre, base la plus récente avant la fenêtre',()=>{
   const d=n=>new Date(Date.now()-n*864e5).toISOString();

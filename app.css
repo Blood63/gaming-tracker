@@ -161,6 +161,20 @@ select option{background:var(--bg2)}
 .goal{padding:.9rem;display:flex;flex-direction:column;gap:.35rem}
 .goal .h{display:flex;justify-content:space-between;gap:.5rem;align-items:start}
 .goal .x{background:none;border:0;color:var(--mut);font-size:1.1rem;cursor:pointer;padding:.2rem .4rem}
+.goal.rank{gap:.28rem}
+.goal .gpct{font-size:.85rem;display:flex;align-items:center;gap:.2rem;flex-wrap:wrap}
+.goal .ghint{margin:.12rem 0 0;font-size:.98rem;font-weight:700;line-height:1.3;color:var(--txt)}
+.goal .granks{display:block;font-size:.75rem;line-height:1.3}
+.goal .gpace{display:inline-flex;align-items:center;justify-content:center;min-width:1.15rem;height:1.15rem;padding:0 .22rem;border-radius:99px;font-size:.58rem;font-weight:800;line-height:1;color:var(--warn);background:color-mix(in srgb,var(--warn) 16%,transparent);border:1px solid color-mix(in srgb,var(--warn) 42%,transparent)}
+.goal details.gmore{margin:.1rem 0 0;border-top:1px solid var(--line);padding-top:.05rem}
+.goal details.gmore summary{cursor:pointer;min-height:44px;display:flex;align-items:center;gap:.4rem;font-size:.78rem;color:var(--mut);list-style:none;-webkit-tap-highlight-color:transparent}
+.goal details.gmore summary::-webkit-details-marker{display:none}
+.goal details.gmore summary:after{content:"›";margin-left:auto;color:var(--cy);font-size:1.1rem;line-height:1;transition:transform .22s ease}
+.goal details.gmore[open] summary:after{transform:rotate(90deg)}
+.goal details.gmore summary:focus-visible{outline:2px solid var(--cy);outline-offset:2px;border-radius:8px}
+.goal .gdet{font-size:.78rem;line-height:1.4;padding:0 0 .2rem}
+@media(prefers-reduced-motion:no-preference){.goal details.gmore[open] .gdet{animation:gdetIn .28s ease both}}
+@keyframes gdetIn{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
 .form{display:grid;grid-template-columns:minmax(0,1fr);gap:.6rem;padding:1rem}
 .form label{font-size:.78rem;color:var(--mut);letter-spacing:.06em;text-transform:uppercase;display:grid;gap:.25rem;min-width:0}
 .form input,.form select{background:rgba(255,255,255,.05);color:var(--txt);border:1px solid var(--line);border-radius:12px;padding:.6rem .7rem;font:inherit;font-size:1rem;min-height:44px;min-width:0;width:100%}
