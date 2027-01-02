@@ -120,6 +120,27 @@ const parisYMD=t=>{const d=new Date(t+tzOff(t));return[d.getUTCFullYear(),d.getU
 /* minuit (heure de Paris) du jour y-m-d, en ms UTC — gère le changement d'heure */
 function parisMidnight(y,m,d){const g=Date.UTC(y,m-1,d);let t=g-tzOff(g);t=g-tzOff(t);return t}
 const pad2=n=>String(n).padStart(2,'0');
+/* Sessions d'activité : même jeu, même jour (heure de Paris), parties à la suite.
+   Écart max entre deux parties horodatées : 90 min. Sans heure exacte, regroupement jeu + jour. */
+const SESSION_GAP_MS=90*60*1000;
+const parisDayKey=t=>{const[y,m,d]=parisYMD(t);return`${y}-${pad2(m)}-${pad2(d)}`};
+const matchLetter=res=>res=='win'?'V':res=='loss'?'D':res=='draw'?'N':'';
+function groupActivity(ev,gap=SESSION_GAP_MS){
+  const out=[];let cur=null;
+  const flush=()=>{if(!cur)return;out.push(cur.items.length>1?cur:{type:'one',e:cur.items[0]});cur=null};
+  (ev||[]).forEach(e=>{
+    if(!e||!e.game||!e.res){flush();if(e)out.push({type:'one',e});return}
+    const day=parisDayKey(e.t);
+    if(cur&&cur.game==e.game&&cur.day==day){
+      const prev=cur.items[cur.items.length-1];
+      const close=(!e.timed||!prev.timed)||Math.abs(prev.t-e.t)<gap;
+      if(close){cur.items.push(e);if(e.res=='win')cur.w++;else if(e.res=='loss')cur.l++;else if(e.res=='draw')cur.d++;return}
+    }
+    flush();
+    cur={type:'session',game:e.game,label:e.gameLabel||e.game,day,t:e.t,items:[e],w:e.res=='win'?1:0,l:e.res=='loss'?1:0,d:e.res=='draw'?1:0};
+  });
+  flush();
+  return out}
 /* début de la semaine (lundi 00:00 Paris) contenant t */
 function weekStart(t){const[y,m,d]=parisYMD(t),wd=(new Date(Date.UTC(y,m-1,d)).getUTCDay()+6)%7,u=new Date(Date.UTC(y,m-1,d-wd));return parisMidnight(u.getUTCFullYear(),u.getUTCMonth()+1,u.getUTCDate())}
 function monthStart(t){const[y,m]=parisYMD(t);return parisMidnight(y,m,1)}
