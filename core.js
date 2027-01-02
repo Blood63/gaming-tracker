@@ -59,33 +59,46 @@ function rankStart(type,target){
   if(type=='cod_rank'){const t=codNormStep(target),tn=COD_STEPS[t-1]?.tier,ti=COD_LADDER.findIndex(l=>l[0]==tn);if(ti<0)return 1;const pn=COD_LADDER[Math.max(0,ti-1)][0];return COD_STEPS.findIndex(x=>x.tier==pn)+1}
   return 0}
 const rankPct=(cur,start,tgt)=>cur>=tgt?100:tgt<=start?0:Math.max(0,Math.min(100,100*(cur-start)/(tgt-start)));
+const vRankName=t=>t?String(t).replace(/^(\w+)/,w=>VFR[w]||w):'—';
+const plur=(n,one,many)=>n>1?many:one;
 function rankGoal(x){
   const dl=x.deadline?Math.ceil((new Date(x.deadline+'T23:59')-Date.now())/864e5):null;
   if(x.type=='val_rank'){const T=VAL_T.find(t=>t.id==x.target)||{n:'?'},lab=`Valorant : atteindre ${vTier(T.n)}`;
-    if(!D.vh)return{label:lab,wait:'En attente des données Valorant',cur:0,t:1,p:0,dl};
+    if(!D.vh)return{label:lab,wait:'En attente des données Valorant',cur:0,t:1,p:0,dl,rank:true};
     const M=D.vh.mmr,cur=(M.tier_id-3)*100+(M.rr||0),tgt=(x.target-3)*100,start=(rankStart('val_rank',x.target)-3)*100,rem=Math.max(0,tgt-cur),E=valEst();
-    const p=rankPct(cur,start,tgt);
-    let info=rem<=0?'':`${fnum(rem)} RR restants (${vTier(M.tier)} · ${M.rr} RR → ${vTier(T.n)})`;
-    if(rem>0&&E.ag){const wins=Math.ceil(rem/E.ag);info+=`<br>≈ ${wins} victoire${wins>1?'s':''} sans défaite (gain moyen +${fnum(E.ag,0)} RR)`;
-      // « victoires nettes » = victoires − défaites à gagner (chaque victoire rapporte ~ag RR, chaque défaite coûte ~al RR) : plus parlant qu'un nombre de parties quand le solde moyen est quasi nul
-      const avgSwing=E.al!=null?(E.ag+E.al)/2:E.ag,nw=Math.ceil(rem/avgSwing);
-      info+=` · il faut ≈ ${nw} victoire${nw>1?'s':''} de plus que de défaites (perte moy. −${fnum(E.al??0,0)} RR)`;
-      if(E.net>0){const g=Math.ceil(rem/E.net);
-        info+=g<=300?` · à ton rythme actuel (${fnum(100*E.wr,0)} % de victoires) ≈ ${g} parties`:` · à ton rythme actuel (${fnum(100*E.wr,0)} % de victoires) le gain net n'est que de +${fnum(E.net,1)} RR par partie : gagner un peu plus souvent accélère beaucoup`}
-      else if(E.net!=null)info+=' · à ton rythme actuel, le solde de RR est négatif : il faut gagner plus souvent';
-      info+=' <i>(estimation)</i>'}
-    return{label:lab,cur:Math.max(0,cur-start),t:Math.max(1,tgt-start),u:'RR',p:Math.max(0,Math.min(100,p)),info,dl,done:cur>=tgt,icon:vIcon(x.target,22)}}
-  if(x.type=='rl_rank'){const lab=`Rocket League ${RL_PL[x.playlist]||x.playlist} : ${RL_T[x.target]||'?'}${x.div&&x.target<RL_T.length-1?' div. '+['I','II','III','IV'][x.div-1]:''}`;
+    const p=rankPct(cur,start,tgt),ranks=`${vRankName(M.tier)} · ${M.rr??0} RR → ${vRankName(T.n)}`;
+    let hint='',info='',pace=null;
+    if(rem>0){
+      hint=`${fnum(rem)} RR restants pour ${vRankName(T.n)}`;
+      const lines=[`${fnum(rem)} RR restants (${esc(ranks)})`];
+      if(E.ag){const wins=Math.ceil(rem/E.ag);
+        // « victoires nettes » = victoires − défaites à gagner (chaque victoire rapporte ~ag RR, chaque défaite coûte ~al RR) : plus parlant qu'un nombre de parties quand le solde moyen est quasi nul
+        const avgSwing=E.al!=null?(E.ag+E.al)/2:E.ag,nw=Math.ceil(rem/avgSwing);
+        hint=`≈ ${nw} ${plur(nw,'victoire nette','victoires nettes')} pour ${vRankName(T.n)}`;
+        lines.push(`≈ ${wins} ${plur(wins,'victoire','victoires')} sans défaite (gain moyen +${fnum(E.ag,0)} RR)`);
+        lines.push(`il faut ≈ ${nw} ${plur(nw,'victoire','victoires')} de plus que de défaites (perte moy. −${fnum(E.al??0,0)} RR)`);
+        if(E.net>0){const g=Math.ceil(rem/E.net);pace='pos';
+          lines.push(g<=300?`à ton rythme actuel (${fnum(100*E.wr,0)} % de victoires) ≈ ${g} parties`:`à ton rythme actuel (${fnum(100*E.wr,0)} % de victoires) le gain net n'est que de +${fnum(E.net,1)} RR par partie : gagner un peu plus souvent accélère beaucoup`)}
+        else if(E.net!=null){pace='neg';lines.push('à ton rythme actuel, le solde de RR est négatif : il faut gagner plus souvent')}
+        lines.push('(estimation)')}
+      info=lines.join('<br>')}
+    return{label:lab,cur:Math.max(0,cur-start),t:Math.max(1,tgt-start),u:'RR',p:Math.max(0,Math.min(100,p)),info,hint,ranks,pace,dl,done:cur>=tgt,icon:vIcon(x.target,22),rank:true}}
+  if(x.type=='rl_rank'){const tgtName=`${RL_T[x.target]||'?'}${x.div&&x.target<RL_T.length-1?' div. '+['I','II','III','IV'][x.div-1]:''}`,lab=`Rocket League ${RL_PL[x.playlist]||x.playlist} : ${tgtName}`;
     const pl=D.rlm?.playlists?.find(p=>p.id==x.playlist);
-    if(!pl)return{label:lab,wait:'En attente de données Rocket League (intégration ballchasing.com prévue)',cur:0,t:1,p:0,dl};
+    if(!pl)return{label:lab,wait:'En attente de données Rocket League (intégration ballchasing.com prévue)',cur:0,t:1,p:0,dl,rank:true};
     const cur=rlVal(pl.tier,pl.div),tgt=rlVal(x.target,x.div||1),start=rankStart('rl_rank',x.target),rem=tgt-cur,p=rankPct(cur,start,tgt);
-    return{label:lab,cur:0,t:1,u:'RR',p:Math.max(0,Math.min(100,p)),done:cur>=tgt,dl,info:rem>0?`Actuel : ${esc(pl.tier_name)} div. ${RL_DIV[pl.div-1]} (${fnum(pl.mmr)} MMR, record ${fnum(pl.best_mmr)}) · encore ${rem} division${rem>1?'s':''}. <i>Données manuelles (captures tracker.gg).</i>`:''}}
+    const ranks=`${pl.tier_name} div. ${RL_DIV[(pl.div||1)-1]} → ${rlLbl(x.target,x.div||1)}`;
+    const hint=rem>0?`Encore ${rem} ${plur(rem,'division','divisions')} pour ${RL_T[x.target]||'?'}`:'';
+    const info=rem>0?`Actuel : ${esc(pl.tier_name)} div. ${RL_DIV[pl.div-1]} (${fnum(pl.mmr)} MMR, record ${fnum(pl.best_mmr)}) · encore ${rem} division${rem>1?'s':''}. <i>Données manuelles (captures tracker.gg).</i>`:'';
+    return{label:lab,cur:0,t:1,u:'RR',p:Math.max(0,Math.min(100,p)),done:cur>=tgt,dl,info,hint,ranks,rank:true}}
   if(x.type=='cod_rank'){x.target=codNormStep(x.target);const a=D.ranks[x.mode]||[],c=a.at(-1),lab=`COD Mobile ${x.mode=='BR'?'Battle Royale':'Multijoueur'} : ${codLbl(x.target)}`;
-    if(!c)return{label:lab,wait:'Enregistre ton rang actuel (bouton « changement de rang » sur la page COD)',cur:0,t:1,p:0,dl};
+    if(!c)return{label:lab,wait:'Enregistre ton rang actuel (bouton « changement de rang » sur la page COD)',cur:0,t:1,p:0,dl,rank:true};
     const start=rankStart('cod_rank',x.target),p=rankPct(c.value,start,x.target),rem=Math.max(0,x.target-c.value);
     const before=Math.max(0,start-c.value); // rang actuel sous le départ de la jauge : on compte les paliers qui restent avant le départ (jamais de nombre négatif)
+    const ranks=`${c.label} → ${codLbl(x.target)}`;
+    const hint=!rem?'':before?`Encore ${before} ${plur(before,'palier','paliers')} avant ${codLbl(start)}`:`Encore ${rem} ${plur(rem,'palier','paliers')} pour ${codLbl(x.target)}`;
     const info=!rem?'':before?`Actuel : ${esc(c.label)} · encore ${before} palier${before>1?'s':''} avant le départ de la jauge (${esc(codLbl(start))}), puis ${x.target-start} jusqu'à la cible`:`Actuel : ${esc(c.label)} · encore ${rem} palier${rem>1?'s':''}`;
-    return{label:lab,cur:Math.max(0,c.value-start),t:Math.max(1,x.target-start),u:'',p:Math.max(0,Math.min(100,p)),info,dl,done:c.value>=x.target}}
+    return{label:lab,cur:Math.max(0,c.value-start),t:Math.max(1,x.target-start),u:'',p:Math.max(0,Math.min(100,p)),info,hint,ranks,dl,done:c.value>=x.target,rank:true}}
 }
 const RL_DIV=['I','II','III','IV'],rlVal=(t,d)=>t*4+((d||1)-1),rlLbl=(t,d)=>RL_T[t]+(d&&t<RL_T.length-1?' div. '+RL_DIV[d-1]:'');
 function steamWin(days){const H=D.steamH;if(H.length<2)return null;const now=Date.now(),last=H.at(-1);
