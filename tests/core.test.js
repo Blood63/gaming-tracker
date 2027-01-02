@@ -6,6 +6,22 @@ const run=c=>vm.runInContext(c,ctx);
 const setD=o=>{run('for(const k of Object.keys(D))delete D[k]');Object.assign(run('D'),o)};
 const near=(a,b,e=1e-6)=>(typeof e=='string'&&(e=1e-6),0)||assert.ok(Math.abs(a-b)<e,`${a} ≉ ${b}`);
 
+test('homeFold : secondaires repliées sur mobile, tout ouvert sur desktop, préférence locale prioritaire',()=>{
+  assert.equal(run("homeFoldDefaultOpen('goals',false)"),false);
+  assert.equal(run("homeFoldDefaultOpen('bref',false)"),false);
+  assert.equal(run("homeFoldDefaultOpen('near',false)"),false);
+  assert.equal(run("homeFoldDefaultOpen('recent',false)"),false);
+  assert.equal(run("homeFoldDefaultOpen('activity',true)"),true);
+  assert.equal(run("homeFoldDefaultOpen('jeux',false)"),true,'section principale toujours ouverte par défaut');
+  assert.equal(run("homeFoldIsOpen({goals:true},'goals',false)"),true);
+  assert.equal(run("homeFoldIsOpen({goals:false},'goals',true)"),false);
+  assert.equal(run("homeFoldIsOpen({},'goals',false)"),false);
+  assert.equal(run("homeFoldSummary('goals',{open:2,pct:58})"),'2 en cours · 58 %');
+  assert.equal(run("homeFoldSummary('near',{n:3})"),'3 jeux');
+  assert.equal(run("homeFoldSummary('bref',{ach:132,achT:988})"),'132/988 succès');
+  assert.equal(run("homeFoldSummary('recent',{n:1})"),'1 jeu');
+  assert.equal(run("homeFoldSummary('activity',{n:5})"),'5 récents');
+});
 test('codStepVal : paliers I–V puis rangs sans division',()=>{
   assert.equal(run("codStepVal('Novice','I')"),1);
   assert.equal(run("codStepVal('Novice','V')"),5);

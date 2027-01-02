@@ -865,13 +865,26 @@ function home(){
   <h2>Mes jeux</h2><div class="hero">${compCards()}</div>${agesHTML()}
   <div style="margin-top:.8rem">${codBtn('full')}</div>
   <h2>Cette semaine <a class="more" href="#/comparer">Comparer ›</a></h2>${recapCard()}
-  ${recNew?`<h2>🏆 Records battus <a class="more" href="#/profil" data-goto="records">Tous ›</a></h2>${recNew}`:''}
-  ${recent.length?`<h2>Joué récemment <a class="more" href="#/steam">Tout voir ›</a></h2><div class="grid">${recent.map(({g,r})=>gameCard(g,`${fnum(r.playtime_2weeks/60,1)} h / 2 sem.`)).join('')}</div>`:''}
-  <h2>En bref</h2><div class="stats">${stat('Succès',`${D.ach}/${D.achT}`,D.achT?fnum(100*D.ach/D.achT,0)+' % débloqués':'')}${stat('Jeu favori',esc(D.games[0]?.name||'—'),D.games[0]?fnum(D.games[0].hours,1)+' h':'')}${stat('Jamais lancés',backlog.length,`sur ${D.games.length} jeux`)}${stat('Badges',`${badges().filter(b=>b.ok).length}/${badges().length}`,'<a href="#/profil">voir ›</a>')}</div>
-  ${near.length?`<h2>Presque complétés</h2><div class="list">${near.map(g=>`<a class="glass row" href="#/steam/${g.appid}"><img src="${esc(g.img)}" alt="" loading="lazy"><span class="n"><b>${esc(g.name)}</b><br><small>${g.ach_unlocked}/${g.ach_total} succès</small>${bar(g.pct)}</span><span class="p">${g.pct} %</span></a>`).join('')}</div>`:''}
-  <h2>Objectifs <a class="more" href="#/objectifs">Gérer ›</a></h2>${gl.length?`<div class="list">${gl.map(goalHTML).join('')}</div>`:`<a class="glass tile" style="--c:var(--vi)" href="#/objectifs"><span class="ic">🎯</span><span class="n"><b>Fixe-toi un objectif</b><small class="mut">heures, succès, K/D, niveau…</small></span><span class="chev">›</span></a>`}
-  <h2>Activité récente <a class="more" href="#/activite">Tout voir ›</a></h2>${tlHTML(timeline().slice(0,5))}`;
+  ${recNew?homeFold('records','🏆 Records battus',homeFoldSummary('records',{n:recNewCount(recNew)}),'<a class="more" href="#/profil" data-goto="records">Tous ›</a>',recNew):''}
+  ${recent.length?homeFold('recent','Joué récemment',homeFoldSummary('recent',{n:recent.length}),'<a class="more" href="#/steam">Tout voir ›</a>',`<div class="grid">${recent.map(({g,r})=>gameCard(g,`${fnum(r.playtime_2weeks/60,1)} h / 2 sem.`)).join('')}</div>`):''}
+  ${homeFold('bref','En bref',homeFoldSummary('bref',{ach:D.ach,achT:D.achT}),'',`<div class="stats">${stat('Succès',`${D.ach}/${D.achT}`,D.achT?fnum(100*D.ach/D.achT,0)+' % débloqués':'')}${stat('Jeu favori',esc(D.games[0]?.name||'—'),D.games[0]?fnum(D.games[0].hours,1)+' h':'')}${stat('Jamais lancés',backlog.length,`sur ${D.games.length} jeux`)}${stat('Badges',`${badges().filter(b=>b.ok).length}/${badges().length}`,'<a href="#/profil">voir ›</a>')}</div>`)}
+  ${near.length?homeFold('near','Presque complétés',homeFoldSummary('near',{n:near.length}),'',`<div class="list">${near.map(g=>`<a class="glass row" href="#/steam/${g.appid}"><img src="${esc(g.img)}" alt="" loading="lazy"><span class="n"><b>${esc(g.name)}</b><br><small>${g.ach_unlocked}/${g.ach_total} succès</small>${bar(g.pct)}</span><span class="p">${g.pct} %</span></a>`).join('')}</div>`):''}
+  ${homeFold('goals','Objectifs',homeFoldSummary('goals',{open:gall.filter(x=>x.p<100).length,total:gall.length,pct:(gl.find(x=>x.p<100)||gl[0]||{}).p}),'<a class="more" href="#/objectifs">Gérer ›</a>',gl.length?`<div class="list">${gl.map(goalHTML).join('')}</div>`:`<a class="glass tile" style="--c:var(--vi)" href="#/objectifs"><span class="ic">🎯</span><span class="n"><b>Fixe-toi un objectif</b><small class="mut">heures, succès, K/D, niveau…</small></span><span class="chev">›</span></a>`)}
+  ${homeFold('activity','Activité récente',homeFoldSummary('activity',{n:Math.min(5,timeline().length)}),'<a class="more" href="#/activite">Tout voir ›</a>',tlHTML(timeline().slice(0,5)))}`;
   animBars();animRings();
+}
+const HFK='gt-home-fold';
+const homeFoldWide=()=>matchMedia('(min-width:900px)').matches;
+const recNewCount=html=>(String(html).match(/class="[^"]*rec/g)||[]).length;
+function homeFold(id,title,sum,more,body){
+  return `<section class="hfold" data-fold="${esc(id)}"><h2><button type="button" class="hfold-btn" aria-expanded="false" aria-controls="hf-${esc(id)}"><span class="hfold-title">${title}</span>${sum?`<small class="hfold-sum">${esc(sum)}</small>`:''}<i class="hfold-chev" aria-hidden="true"></i></button>${more||''}</h2><div class="hfold-panel" id="hf-${esc(id)}"><div class="hfold-in">${body}</div></div></section>`}
+function bindHomeFold(){
+  const saved=LS.get(HFK,{})||{},wide=homeFoldWide();
+  $$('.hfold').forEach(sec=>{
+    const id=sec.dataset.fold,btn=sec.querySelector('.hfold-btn'),open=homeFoldIsOpen(saved,id,wide);
+    sec.classList.toggle('open',open);if(btn)btn.setAttribute('aria-expanded',open?'true':'false');
+    if(btn)btn.onclick=()=>{const next=!sec.classList.contains('open');sec.classList.toggle('open',next);btn.setAttribute('aria-expanded',next?'true':'false');const st=LS.get(HFK,{})||{};st[id]=next;LS.set(HFK,st);if(next){animBars();animRings()}};
+  });
 }
 const fmin=d=>d>=60?fnum(d/60,1)+' h':fnum(d,0)+' min';
 function steamCard(g,W,M,i){const w=W?.m[g.appid]||0,mo=M?.m[g.appid]||0,never=!g.hours&&!g.last;
@@ -1560,6 +1573,7 @@ function render(){
   if(need.length){const h0=location.hash;app.innerHTML='<div class="glass wait"><div class="ico">⚡</div>Chargement…</div>';fetchKeys(need).then(()=>{need.forEach(k=>{if(!FULL.has(k))FAILED.add(k)});build();if(location.hash==h0)render()});return}
   try{({bilan, '':home,steam:()=>p[1]?steamGame(+p[1]):library(),compet,valorant:()=>D.vh?(p[1]?valMatch(p[1]):valPage()):tracker('valorant'),rl:()=>p[1]=='rang'&&D.rlm?rlRankForm():p[1]&&D.bc?rlReplay(p[1]):D.rlm&&!D.rOk.length?rlManual():tracker('rl'),setup:()=>p[1]=='conseils'?advice():p[1]=='reglages'?reglages():setupPage(),cod:()=>p[1]=='profil'?codCardForm():p[1]=='rang'?codRankForm():p[1]=='ajouter'?codAdd():p[1]=='modes'?codModes():p[1]!=null?codMatch(decodeURIComponent(p[1])):cod(),profil,objectifs,activite,comparer:()=>comparer(p[1],p[2]),wrapped}[r]||home)()}
   catch(e){console.error(e);app.innerHTML=`<div class="glass wait"><div class="ico">⚠️</div><h3>Erreur d'affichage</h3><p class="mut">${esc(e.message)}</p><a class="btn" href="#/">Accueil</a></div>`}
+  if(!r)bindHomeFold();
   window.scrollTo({top:0});
   // après un changement de page, le focus ne reste pas sur un élément disparu : il revient sur le titre (lecteurs d'écran, clavier)
   const ae=document.activeElement;if(rendered&&(!ae||ae===document.body||!ae.isConnected)){const t=$('#ttl');t.tabIndex=-1;t.focus({preventScroll:true})}
