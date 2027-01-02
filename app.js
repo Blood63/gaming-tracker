@@ -833,26 +833,40 @@ function gameCard(g,sub){
 }
 // tracker.gg n'est plus interrogé (clé refusée) : on n'affiche jamais d'erreur de clé, seulement l'état des données conservées.
 const trnStatus=h=>trnOk(h).length?'Connecté':'Pas de données';
+const FRESH_GO={cod:{href:'#/cod/ajouter',label:'Mettre à jour'},rl_rank:{href:'#/rl/rang',label:'Mettre à jour'}};
+function rankFreshAt(){const t=D.rlm?Math.max(0,...(D.rlm.playlists||[]).map(p=>Date.parse(p.rank_at||D.rlm.updated)||0)):0;return t?new Date(t).toISOString():null}
+function lastCodAt(){return [...(D.codRepo||[]).map(m=>m.date),...((D.codr?.MP||[]).concat(D.codr?.BR||[])).map(x=>x.date)].filter(Boolean).sort((a,b)=>new Date(a)-new Date(b)).at(-1)||null}
+function freshBadge(kind,at,label){
+  const f=dataFreshness(kind,at);if(!f||f.level=='ok')return'';
+  const age=freshAgeLabel(at),act=FRESH_GO[kind];
+  const pop=act?`<div class="fresh-pop" hidden><a class="btn sm" href="${act.href}">${esc(act.label)}</a></div>`:`<div class="fresh-pop" hidden><span>Relevé automatique</span></div>`;
+  return `<button type="button" class="fresh ${f.level}" data-fresh="${esc(kind)}" aria-expanded="false" aria-label="${esc(label)} : ${esc(age)}">${esc(age)}</button>${pop}`}
+function gcard(cls,col,href,kind,at,label,inner){
+  const badge=freshBadge(kind,at,label);
+  return `<div class="glass gcard ${cls}${badge?' has-fresh':''}" style="--c:${col}"><a class="gcard-go" href="${href}">${inner}</a>${badge}</div>`}
+function bindFresh(){
+  const close=()=>$$('.gcard .fresh').forEach(b=>{const p=b.nextElementSibling;if(p)p.hidden=true;b.setAttribute('aria-expanded','false')});
+  $$('.gcard .fresh').forEach(b=>{b.onclick=e=>{e.preventDefault();e.stopPropagation();const p=b.nextElementSibling,open=p&&p.hidden;close();if(p&&open){p.hidden=false;b.setAttribute('aria-expanded','true')}}});
+  if(bindFresh.done)return;bindFresh.done=1;
+  document.addEventListener('click',e=>{if(!e.target.closest||!e.target.closest('.gcard .fresh,.fresh-pop'))close()});
+  document.addEventListener('keydown',e=>{if(e.key=='Escape')close()})}
 function compCards(){
   const v=D.vOk.at(-1),r=D.rOk.at(-1),ck=kdOf(D.cod);
   const vRank=v&&S(overview(v),'rank')?.metadata?.tierName;
   const rlBest=r&&segs(r).filter(s=>s.type=='playlist').map(s=>num(S(s,'rating')?.value)).filter(x=>x!=null).sort((a,b)=>b-a)[0];
-  return `<a class="glass gcard steam-gcard" style="--c:var(--steam)" href="#/steam"><div class="t"><i></i>Steam</div><div class="big">${fnum(D.totalH,0)} h</div><div class="s">${D.games.length} jeux · niv. ${D.steam?.level??'—'}</div></a>
-   <a class="glass gcard val-gcard" style="--c:var(--val)" href="#/valorant"><div class="t"><i></i>Valorant</div><div class="big">${D.vh?vIcon(D.vh.mmr.tier_id,26)+' '+esc(vTier(D.vh.mmr.tier)):v?esc(vRank||'—'):'⏳'}</div><div class="s">${D.vh?fnum(D.vh.mmr.rr)+' RR · Blood#7629':v?'Blood#7629':trnStatus(D.val)}</div></a>
-   <a class="glass gcard rl-gcard" style="--c:var(--rl)" href="#/rl"><div class="t"><i></i>Rocket League</div><div class="big">${r?fnum(rlBest)+' MMR':D.rlm?esc(D.rlm.playlists.find(p=>p.id=='3v3')?.tier_name||'—'):'⏳'}</div><div class="s">${r?'443Blood · Epic':D.rlm?'3v3 · '+fnum(D.rlm.playlists.find(p=>p.id=='3v3')?.mmr)+' MMR (manuel)':trnStatus(D.rl)}</div></a>
-   <a class="glass gcard cod-gcard" style="--c:var(--cod)" href="#/cod"><div class="t"><i></i>COD Mobile</div><div class="big">${D.cod.length?'K/D '+fnum(ck,2):D.cp?'É/M '+fnum(D.cp.multiplayer?.kd,2):'📸'}</div><div class="s">${D.cod.length?D.cod.length+' parties suivies':D.cp?fnum((D.cp.multiplayer?.matches||0)+(D.cp.battle_royale?.matches||0))+' parties en carrière':'Envoie ta 1ʳᵉ capture'}</div></a>`;
+  return gcard('steam-gcard','var(--steam)','#/steam','steam',D.steam?.fetched_at,'Steam',`<div class="t"><i></i>Steam</div><div class="big">${fnum(D.totalH,0)} h</div><div class="s">${D.games.length} jeux · niv. ${D.steam?.level??'—'}</div>`)
+   +gcard('val-gcard','var(--val)','#/valorant','valorant',D.vh?.fetched_at,'Valorant',`<div class="t"><i></i>Valorant</div><div class="big">${D.vh?vIcon(D.vh.mmr.tier_id,26)+' '+esc(vTier(D.vh.mmr.tier)):v?esc(vRank||'—'):'⏳'}</div><div class="s">${D.vh?fnum(D.vh.mmr.rr)+' RR · Blood#7629':v?'Blood#7629':trnStatus(D.val)}</div>`)
+   +gcard('rl-gcard','var(--rl)','#/rl','rl_rank',rankFreshAt(),'Rocket League',`<div class="t"><i></i>Rocket League</div><div class="big">${r?fnum(rlBest)+' MMR':D.rlm?esc(D.rlm.playlists.find(p=>p.id=='3v3')?.tier_name||'—'):'⏳'}</div><div class="s">${r?'443Blood · Epic':D.rlm?'3v3 · '+fnum(D.rlm.playlists.find(p=>p.id=='3v3')?.mmr)+' MMR (manuel)':trnStatus(D.rl)}</div>`)
+   +gcard('cod-gcard','var(--cod)','#/cod','cod',lastCodAt(),'COD Mobile',`<div class="t"><i></i>COD Mobile</div><div class="big">${D.cod.length?'K/D '+fnum(ck,2):D.cp?'É/M '+fnum(D.cp.multiplayer?.kd,2):'📸'}</div><div class="s">${D.cod.length?D.cod.length+' parties suivies':D.cp?fnum((D.cp.multiplayer?.matches||0)+(D.cp.battle_royale?.matches||0))+' parties en carrière':'Envoie ta 1ʳᵉ capture'}</div>`);
 }
 
 /* Âge des données par jeu (accueil) */
 const agoH=t=>{const m=Math.floor((Date.now()-new Date(t))/6e4);return isNaN(m)?'':m<1?"à l'instant":m<60?`il y a ${m} min`:m<1440?`il y a ${Math.floor(m/60)} h`:`il y a ${Math.floor(m/1440)} j`};
 function agesHTML(){
-  const stale=t=>(Date.now()-new Date(t))/864e5>=7;
-  const item=(n,t,href)=>{if(!t||!agoH(t))return'';const w=stale(t),tag=href?'a':'span',attr=href?` href="${href}"`:'';
-    return `<${tag}${attr} class="${w?'stale':''}" title="${esc(fhm(t))}${w?' · peut-être périmé':''}">${n} · ${agoH(t)}</${tag}>`};
-  const rankAt=D.rlm?Math.max(0,...(D.rlm.playlists||[]).map(p=>Date.parse(p.rank_at||D.rlm.updated)||0)):0;
-  const lastCod=[...(D.codRepo||[]).map(m=>m.date),...((D.codr?.MP||[]).concat(D.codr?.BR||[])).map(x=>x.date)].filter(Boolean).sort((a,b)=>new Date(a)-new Date(b)).at(-1);
-  const r=lastReplay();
-  const A=[item('Valorant',D.vh?.fetched_at,'#/valorant'),item('Steam',D.steam?.fetched_at,'#/steam'),item('COD',lastCod,'#/cod'),r?item('Replay RL',r.date,'#/rl'):'',rankAt?item('Rangs RL',new Date(rankAt).toISOString(),'#/rl/rang'):''].filter(Boolean);
+  const item=(n,t,href,kind)=>{if(!t||!agoH(t))return'';const f=dataFreshness(kind,t),w=f&&f.level!='ok'?f.level:'',tag=href?'a':'span',attr=href?` href="${href}"`:'';
+    return `<${tag}${attr} class="${w}" title="${esc(fhm(t))}${w?' · données anciennes':''}">${n} · ${agoH(t)}</${tag}>`};
+  const rankAt=rankFreshAt(),lastCod=lastCodAt(),r=lastReplay();
+  const A=[item('Valorant',D.vh?.fetched_at,'#/valorant','valorant'),item('Steam',D.steam?.fetched_at,'#/steam','steam'),item('COD',lastCod,'#/cod','cod'),r?item('Replay RL',r.date,'#/rl','rl_replay'):'',rankAt?item('Rangs RL',rankAt,'#/rl/rang','rl_rank'):''].filter(Boolean);
   return A.length?`<p class="ages mut"><span aria-hidden="true" style="margin-right:.35rem">🕒</span>${A.join(' ')}</p>`:''}
 /* ========== pages ========== */
 function home(){
@@ -860,7 +874,7 @@ function home(){
   const backlog=D.games.filter(g=>!g.hours&&!g.last);
   const near=D.games.filter(g=>g.ach_total&&g.pct>=40&&g.pct<100).sort((a,b)=>b.pct-a.pct).slice(0,3);
   const GS=LS.get(GSK,{})||{},gall=goals().map(x=>({x,...goalProg(x)})),hit=gall.filter(o=>{const s=GS[o.x.id];return s&&s.done&&s.t&&Date.now()-s.t<7*864e5}).slice(0,2),gl=[...hit,...gall.filter(x=>x.p<100&&!hit.includes(x))].slice(0,Math.max(2,hit.length+1));
-  setTimeout(bindNews,0);const recNew=recordsHTML(true);
+  setTimeout(bindNews,0);setTimeout(bindFresh,0);const recNew=recordsHTML(true);
   app.innerHTML=`${newsHTML()}${wrappedBanner()}${levelCard()}
   <h2>Mes jeux</h2><div class="hero">${compCards()}</div>${agesHTML()}
   <div style="margin-top:.8rem">${codBtn('full')}</div>
