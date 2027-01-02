@@ -14,7 +14,7 @@ app.js réutilise ces réponses (GT_PRE, même adresse ?h=<empreinte>). Listes v
 {const r=location.hash.replace(/^#\/?/,'').split('/')[0];if(['rl','valorant','profil','cod','steam','wrapped','comparer'].includes(r)){const l=document.createElement('link');l.rel='preload';l.as='script';l.href='https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js';l.integrity='sha384-NrKB+u6Ts6AtkIhwPixiKTzgSKNblyhlk0Sohlgar9UHUBzai/sgnNNWWd291xqt';l.crossOrigin='anonymous';document.head.appendChild(l)}}
 window.GT_PRE={};window.GT_BJ=fetch('build.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{const f=(j&&j.f)||{},P=['home.json'].concat({rl:['ballchasing_app.json','rl_local/summary.json'],valorant:['valorant.json']}[location.hash.replace(/^#\/?/,'').split('/')[0]]||[]);
 for(const n of P)if(/^[0-9a-f]{6,16}$/.test(f[n]||'')){const u=n+'?h='+f[n];(GT_PRE[u]=fetch(u)).catch(()=>{})}return j}).catch(()=>null);</script>
-<link rel="preload" href="core.js?v=14" as="script"><link rel="preload" href="app.js?v=58" as="script">
+<link rel="preload" href="core.js?v=14" as="script"><link rel="preload" href="app.js?v=59" as="script">
 </head>
 <body><div id="rlbg" aria-hidden="true"><i class="img"></i><i class="sh"></i><i class="h"></i><i class="f"></i></div>
 <header><button class="back" aria-label="Retour" onclick="goBack()">‹</button><img class="logo" src="icons/logo-104.webp" alt=""><h1 id="ttl">GameTrack</h1><span id="upd"></span></header>
@@ -30,6 +30,6 @@ for(const n of P)if(/^[0-9a-f]{6,16}$/.test(f[n]||'')){const u=n+'?h='+f[n];(GT_
 <div id="lb" role="dialog" aria-modal="true" aria-label="Capture agrandie (Échap pour fermer)" tabindex="-1" onclick="lbClose()"><img alt=""></div>
 <script src="cod-ocr.js?v=25"></script>
 <script src="core.js?v=14"></script>
-<script src="app.js?v=58"></script>
+<script src="app.js?v=59"></script>
 <script>if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js?v=10').catch(()=>{});</script>
 </body></html>
