@@ -30,6 +30,20 @@ main{max-width:1120px;margin:auto;padding:1rem 1rem calc(var(--nav) + 2rem + var
 h2{font-size:.85rem;letter-spacing:.16em;text-transform:uppercase;color:var(--mut);margin:1.7rem 0 .75rem;display:flex;align-items:center;gap:.6rem;font-weight:700}
 h2:after{content:"";flex:1;height:1px;background:linear-gradient(90deg,var(--line),transparent)}
 h2 .more{order:2;font-size:.8rem;letter-spacing:.05em;text-transform:none;color:var(--cy)}
+.hfold{margin:0}
+.hfold>h2{margin-bottom:.45rem}
+.hfold-btn{display:flex;align-items:center;gap:.4rem;min-width:0;flex:1 1 12rem;background:none;border:0;padding:.2rem 0;color:inherit;font:inherit;letter-spacing:.08em;text-transform:inherit;text-align:left;cursor:pointer}
+.hfold-title{min-width:0;line-height:1.2}
+.hfold-sum{display:none;flex:none;font-size:.74rem;letter-spacing:.02em;text-transform:none;color:var(--mut);font-weight:600;white-space:nowrap}
+.hfold:not(.open) .hfold-sum{display:inline}
+.hfold-chev{flex:none;width:.55rem;height:.55rem;border-right:2px solid var(--cy);border-bottom:2px solid var(--cy);transform:rotate(-45deg);transition:transform .22s ease;margin-left:.1rem}
+.hfold.open .hfold-chev{transform:rotate(45deg)}
+.hfold-btn:focus-visible{outline:2px solid var(--cy);outline-offset:3px;border-radius:8px}
+.hfold-panel{display:grid;grid-template-rows:0fr;transition:grid-template-rows .28s ease}
+.hfold.open .hfold-panel{grid-template-rows:1fr}
+.hfold-in{overflow:hidden;min-height:0}
+.hfold:not(.open){margin-bottom:.15rem}
+.hfold:not(.open)>h2{margin-bottom:.2rem}
 .glass{background:var(--card);border:1px solid var(--line);border-radius:var(--r);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
 .pad{padding:1rem}
 /* bottom nav / side */

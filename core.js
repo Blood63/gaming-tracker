@@ -4,6 +4,18 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const TZ={timeZone:'Europe/Paris'};
 const NFMT={},fnum=(v,d=0)=>v==null||isNaN(v)?'—':(NFMT[d]||(NFMT[d]=new Intl.NumberFormat('fr-FR',{maximumFractionDigits:d,minimumFractionDigits:d}))).format(Number(v)); // format créé une fois par nb de décimales (= toLocaleString)
 const num=v=>typeof v=='number'&&isFinite(v)?v:null;
+/* Accueil : sections secondaires repliables. wide = assez de place (desktop). saved = préférences locales {id: ouvert}. */
+const HOME_FOLD_SECONDARY={recent:1,bref:1,near:1,goals:1,records:1,activity:1};
+function homeFoldDefaultOpen(id,wide){return wide||!HOME_FOLD_SECONDARY[id]}
+function homeFoldIsOpen(saved,id,wide){return saved&&saved[id]!=null?!!saved[id]:homeFoldDefaultOpen(id,wide)}
+function homeFoldSummary(id,info){info=info||{};
+  if(id=='recent'){const n=info.n||0;return n?`${n} jeu${n>1?'x':''}`:''}
+  if(id=='bref')return info.achT?`${info.ach||0}/${info.achT} succès`:(info.ach!=null?`${info.ach} succès`:'');
+  if(id=='near'){const n=info.n||0;return n?`${n} jeu${n>1?'x':''}`:''}
+  if(id=='goals'){const n=info.open||0;if(!n)return info.total?'tous atteints':'aucun';return `${n} en cours${info.pct!=null?' · '+Math.round(info.pct)+' %':''}`}
+  if(id=='records'){const n=info.n||0;return n?`${n} nouveau${n>1?'x':''}`:''}
+  if(id=='activity'){const n=info.n||0;return n?`${n} récent${n>1?'s':''}`:''}
+  return ''}
 const COD_SUB=['I','II','III','IV','V'];
 const COD_LADDER=[['Novice',0,5],['Vétéran',1001,5],['Élite',2001,5],['Pro',3001,5],['Maître',4501,0],['Grand Maître',6001,0],['Légendaire',8001,0]];
 const COD_STEPS=[];COD_LADDER.forEach(([n,p,d],ti)=>{if(d)for(let i=0;i<d;i++)COD_STEPS.push({tier:n,sub:COD_SUB[i],pts:p+Math.round(i*(ti<3?200:300))});else COD_STEPS.push({tier:n,sub:null,pts:p})});
