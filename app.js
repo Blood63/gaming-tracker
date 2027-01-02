@@ -874,7 +874,7 @@ function home(){
   const backlog=D.games.filter(g=>!g.hours&&!g.last);
   const near=D.games.filter(g=>g.ach_total&&g.pct>=40&&g.pct<100).sort((a,b)=>b.pct-a.pct).slice(0,3);
   const GS=LS.get(GSK,{})||{},gall=goals().map(x=>({x,...goalProg(x)})),hit=gall.filter(o=>{const s=GS[o.x.id];return s&&s.done&&s.t&&Date.now()-s.t<7*864e5}).slice(0,2),gl=[...hit,...gall.filter(x=>x.p<100&&!hit.includes(x))].slice(0,Math.max(2,hit.length+1));
-  setTimeout(bindNews,0);const recNew=recordsHTML(true);
+  setTimeout(bindNews,0);setTimeout(bindFresh,0);const recNew=recordsHTML(true);
   app.innerHTML=`${newsHTML()}${wrappedBanner()}${levelCard()}
   <h2>Mes jeux</h2><div class="hero">${compCards()}</div>${agesHTML()}
   <div style="margin-top:.8rem">${codBtn('full')}</div>
@@ -885,7 +885,7 @@ function home(){
   ${near.length?`<h2>Presque complétés</h2><div class="list">${near.map(g=>`<a class="glass row" href="#/steam/${g.appid}"><img src="${esc(g.img)}" alt="" loading="lazy"><span class="n"><b>${esc(g.name)}</b><br><small>${g.ach_unlocked}/${g.ach_total} succès</small>${bar(g.pct)}</span><span class="p">${g.pct} %</span></a>`).join('')}</div>`:''}
   <h2>Objectifs <a class="more" href="#/objectifs">Gérer ›</a></h2>${gl.length?`<div class="list">${gl.map(goalHTML).join('')}</div>`:`<a class="glass tile" style="--c:var(--vi)" href="#/objectifs"><span class="ic">🎯</span><span class="n"><b>Fixe-toi un objectif</b><small class="mut">heures, succès, K/D, niveau…</small></span><span class="chev">›</span></a>`}
   <h2>Activité récente <a class="more" href="#/activite">Tout voir ›</a></h2>${tlHTML(timeline().slice(0,5))}`;
-  animBars();animRings();bindFresh();
+  animBars();animRings();
 }
 const fmin=d=>d>=60?fnum(d/60,1)+' h':fnum(d,0)+' min';
 function steamCard(g,W,M,i){const w=W?.m[g.appid]||0,mo=M?.m[g.appid]||0,never=!g.hours&&!g.last;
