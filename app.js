@@ -1340,13 +1340,23 @@ const prange=P=>P.kind=='M'?new Date(P.from+12*36e5).toLocaleDateString('fr-FR',
 const pname=P=>P.kind=='M'?prange(P).replace(/^./,c=>c.toUpperCase()):'Semaine du '+prange(P);
 const RSEEN='gt-recap-seen';
 /* ligne ▲/▼ du bilan */
-const recapLine=r=>{const v=r.a==null?'—':fnum(r.a,r.dec)+r.u,dd=r.d==null?'<span class="mut">nouveau</span>':`<span class="${r.dir>0?'up':r.dir<0?'down':'mut'}">${r.dir>0?'▲':r.dir<0?'▼':'='} ${fnumS(r.d,r.dec)}${r.u}</span>`;return `<li><span class="rk">${esc(r.l)}</span><b>${v}</b>${dd}</li>`};
+function sparkSVG(series,dir,kind){
+  if(!sparkReady(series))return '<span class="spark" aria-hidden="true"></span>';
+  const W=64,H=20,pad=2,vals=series.map(p=>p&&p.v!=null&&isFinite(p.v)?p.v:null),known=vals.filter(v=>v!=null);
+  const min=Math.min(...known),max=Math.max(...known),span=max-min||1;
+  const x=i=>pad+(vals.length<2?0:i*(W-2*pad)/(vals.length-1)),y=v=>H-pad-((v-min)/span)*(H-2*pad);
+  let d='',draw=false;
+  vals.forEach((v,i)=>{if(v==null){draw=false;return}d+=(draw?'L':'M')+x(i).toFixed(1)+' '+y(v).toFixed(1);draw=true});
+  const tone=kind=='vol'||!dir?'flat':dir>0?'up':'down';
+  return `<svg class="spark ${tone}" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" aria-hidden="true"><path d="${d}" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>`}
+const recapLine=(r,src,now)=>{const v=r.a==null?'—':fnum(r.a,r.dec)+r.u,dd=r.d==null?'<span class="mut">nouveau</span>':`<span class="${r.dir>0?'up':r.dir<0?'down':'mut'}">${r.dir>0?'▲':r.dir<0?'▼':'='} ${fnumS(r.d,r.dec)}${r.u}</span>`;
+  return `<li><span class="rk">${esc(r.l)}</span>${sparkSVG(weekSeries(src,now,r.g,r.k),r.dir,r.kind)}<b>${v}</b>${dd}</li>`};
 function recapPick(rows,n=6){const s=r=>(r.kind=='vol'?0:2)+(r.d==null?0:1)+(r.k=='rr'||r.k=='kd'?1:0);const by={};rows.forEach(r=>(by[r.g]??=[]).push(r));
   const out=[];Object.values(by).forEach(a=>out.push(...a.sort((x,y)=>s(y)-s(x)).slice(0,2)));return out.slice(0,n)}
-function recapCard(onBilan){const W=weekRecap(srcAll(),Date.now()),seen=LS.get(RSEEN,'')==W.week.key,up=W.rows.filter(r=>r.dir>0&&r.kind!='vol').length,dn=W.rows.filter(r=>r.dir<0&&r.kind!='vol').length;
-  const P=recapPick(W.rows),G=[...new Set(P.map(r=>r.g))];
+function recapCard(onBilan){const S=srcAll(),now=Date.now(),W=weekRecap(S,now),seen=LS.get(RSEEN,'')==W.week.key,up=W.rows.filter(r=>r.dir>0&&r.kind!='vol').length,dn=W.rows.filter(r=>r.dir<0&&r.kind!='vol').length;
+  const P=recapPick(W.rows),G=[...new Set(P.map(r=>r.g))],sum=weekSummary(W.rows,W.played);
   return `<a class="glass recap" href="${onBilan?`#/comparer/${W.week.key}/${W.prev.key}`:'#/bilan'}" id="recap" style="--c:var(--vi)"><div class="rh"><span class="ic">📊</span><span class="n"><b>${onBilan?'Semaine terminée (lundi → dimanche)':'Bilan de la semaine'}</b><small class="mut">${esc(prange(W.week))}${W.played?` · ${up} en progrès · ${dn} en baisse`:''}</small></span>${seen||onBilan?'':'<span class="pill ok new">Nouveau</span>'}<span class="chev">›</span></div>
-  ${W.played?G.map(g=>`<div class="rg"><small>${esc(P.find(r=>r.g==g).gl)}</small><ul>${P.filter(r=>r.g==g).map(recapLine).join('')}</ul></div>`).join(''):'<p class="mut" style="margin:.4rem 0 0;font-size:.85rem">Aucune partie la semaine dernière : rien à comparer. Le prochain bilan arrive lundi.</p>'}</a>`}
+  ${sum?`<p class="rsum">${esc(sum)}</p>`:''}${W.played?G.map(g=>`<div class="rg"><small>${esc(P.find(r=>r.g==g).gl)}</small><ul>${P.filter(r=>r.g==g).map(r=>recapLine(r,S,now)).join('')}</ul></div>`).join(''):'<p class="mut" style="margin:.4rem 0 0;font-size:.85rem">Aucune partie la semaine dernière : rien à comparer. Le prochain bilan arrive lundi.</p>'}</a>`}
 function weekHistoryHTML(){const S=srcAll(),now=Date.now(),first=Math.min(...[...(S.vh?.matches||[]),...S.cod,...S.rl].map(tOf).filter(x=>x!=null)),L=periodList('S',isFinite(first)?first:now,now,13).slice(1);
   if(!L.length)return '';
   const rows=L.map((P,i)=>{const A=periodStats(S,P.from,P.to),B=L[i+1]?periodStats(S,L[i+1].from,L[i+1].to):null,C=compareStats(A,B).filter(r=>r.a!=null&&r.kind!='vol'),n=A.val.n+A.cod.n+A.rl.n;

@@ -161,6 +161,48 @@ function compareStats(A,B,games){return KPIS.filter(k=>!games||games.includes(k[
 function weekRecap(src,now){const cur=periodOf('S',now),w=periodOf('S',cur.from-1),p=periodOf('S',w.from-1);
   const A=periodStats(src,w.from,w.to),B=periodStats(src,p.from,p.to),rows=compareStats(A,B).filter(r=>r.a!=null);
   const played=A.val.n+A.cod.n+A.rl.n>0||(A.steam.min||0)>0;return{week:w,prev:p,A,B,rows,played}}
+/* Phrase courte du bilan : uniquement les écarts déjà calculés, hors volume (temps, nombre de parties). */
+const WEEK_LAB={val:'Valorant',cod:'COD Mobile',rl:'Rocket League',steam:'Steam'};
+const weekJoin=a=>!a||!a.length?'':a.length==1?a[0]:a.slice(0,-1).join(', ')+' et '+a[a.length-1];
+function weekSummary(rows,played){
+  if(!played)return '';
+  const by={};
+  (rows||[]).forEach(r=>{
+    if(!r||r.kind=='vol'||r.a==null||r.dir==null)return;
+    const s=by[r.g]||(by[r.g]={up:0,dn:0});
+    if(r.dir>0)s.up++;else if(r.dir<0)s.dn++;
+  });
+  const up=[],down=[],even=[];
+  ['val','rl','cod','steam'].forEach(g=>{
+    const s=by[g];if(!s)return;
+    if(s.up>s.dn)up.push(WEEK_LAB[g]);
+    else if(s.dn>s.up)down.push(WEEK_LAB[g]);
+    else even.push(WEEK_LAB[g]);
+  });
+  if(!up.length&&!down.length&&!even.length)return 'Semaine jouée, sans écart assez net pour comparer.';
+  if(up.length&&!down.length&&!even.length)return 'Bonne semaine sur '+weekJoin(up)+'.';
+  if(up.length&&!down.length)return 'Bonne semaine sur '+weekJoin(up)+', '+weekJoin(even)+' stable.';
+  if(!up.length&&down.length&&!even.length)return 'Semaine en retrait sur '+weekJoin(down)+'.';
+  if(!up.length&&down.length)return weekJoin(even).replace(/^./,c=>c.toUpperCase())+' stable, '+weekJoin(down)+' en baisse.';
+  if(up.length&&down.length&&!even.length)return 'Bonne semaine sur '+weekJoin(up)+', '+weekJoin(down)+' en baisse.';
+  if(up.length&&down.length)return 'Bonne semaine sur '+weekJoin(up)+', '+weekJoin(down)+' en baisse, '+weekJoin(even)+' stable.';
+  return 'Semaine stable sur '+weekJoin(even)+'.';
+}
+/* Valeur d'un indicateur pour une semaine, même unité que compareStats. null = pas de donnée. */
+function kpiWeekValue(stats,g,k){
+  let v=stats&&stats[g]?stats[g][k]:null;
+  if(g=='steam')v=v==null?null:v/60;
+  return v==null||!isFinite(v)?null:v;
+}
+/* Semaines terminées, la plus ancienne d'abord. Une semaine sans mesure reste null : rien n'est inventé. */
+function weekSeries(src,now,g,k,n=6){
+  const cur=periodOf('S',now);
+  let w=periodOf('S',cur.from-1);
+  const weeks=[];
+  for(let i=0;i<(n||6);i++){weeks.push(w);w=periodOf('S',w.from-1)}
+  return weeks.reverse().map(P=>({key:P.key,v:kpiWeekValue(periodStats(src,P.from,P.to),g,k)}));
+}
+function sparkReady(series,min=3){return (series||[]).filter(p=>p&&p.v!=null&&isFinite(p.v)).length>=(min||3)}
 /* séries de victoires : meilleure et en cours (liste triée par date) */
 function streaks(list,isW,hasR){let best=0,bestAt=null,cur=0;byT(list).filter(hasR).forEach(x=>{if(isW(x)){cur++;if(cur>best){best=cur;bestAt=x.date}}else cur=0});return{best,bestAt,cur}}
 const maxBy=(a,f)=>{let m=null;(a||[]).forEach(x=>{const v=num(f(x));if(v!=null&&(m==null||v>m.v))m={v,x}});return m};

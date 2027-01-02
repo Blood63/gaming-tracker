@@ -466,10 +466,13 @@ body[data-theme=cod]:before,body[data-theme=omen]:before,body[data-theme=sage]:b
 .recap .new{margin:0}
 .recap .rg{margin-top:.65rem;padding-top:.55rem;border-top:1px solid var(--line)}
 .recap .rg>small{font-size:.72rem;text-transform:uppercase;letter-spacing:.08em;color:var(--mut)}
-.recap ul{list-style:none;margin:.25rem 0 0;padding:0;display:grid;gap:.2rem}
-.recap li{display:grid;grid-template-columns:1fr auto auto;gap:.6rem;align-items:baseline;font-size:.9rem}
+.recap .rsum{margin:.55rem 0 0;font-size:.92rem;line-height:1.35}
+.recap ul{list-style:none;margin:.25rem 0 0;padding:0;display:grid;gap:.28rem}
+.recap li{display:grid;grid-template-columns:minmax(0,1fr) 3.5rem auto auto;gap:.45rem;align-items:center;font-size:.9rem}
 .recap li .rk{color:var(--mut);min-width:0;overflow-wrap:anywhere}.recap li b{font-variant-numeric:tabular-nums}
 .recap li span:last-child{font-size:.8rem;font-variant-numeric:tabular-nums;min-width:4.6rem;text-align:right}
+.recap .spark{width:3.4rem;height:1.15rem;display:block}
+.recap .spark.up{color:var(--gr)}.recap .spark.down{color:var(--bad)}.recap .spark.flat{color:var(--mut)}
 .recap:active{transform:scale(.985)}
 @media(hover:hover){.recap:hover,.wk:hover,a.rec:hover{transform:translateY(-2px);border-color:var(--c,var(--cy));box-shadow:0 14px 40px -16px var(--c,var(--cy))}}
 .wk{display:block;padding:.75rem .9rem;color:var(--txt);transition:transform .2s,border-color .2s,box-shadow .25s;-webkit-tap-highlight-color:transparent}
