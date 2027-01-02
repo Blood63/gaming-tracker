@@ -51,6 +51,16 @@ nav.tabs a.on:before{content:"";position:absolute;top:0;width:34px;height:3px;bo
 .gcard .t i{width:8px;height:8px;border-radius:50%;background:var(--c);box-shadow:0 0 10px var(--c)}
 .gcard .big{position:relative;font-size:1.75rem;font-weight:700;margin-top:.5rem;line-height:1.05}
 .gcard .s{position:relative;font-size:.82rem;color:var(--mut);margin-top:.2rem}
+.gcard-go{display:block;color:inherit;position:relative;z-index:1;min-height:96px}
+.gcard.has-fresh{overflow:visible;padding-bottom:1.85rem}
+.gcard .fresh{position:absolute;right:.4rem;bottom:.4rem;z-index:3;max-width:calc(100% - .8rem);border:1px solid;border-radius:99px;background:rgba(8,7,24,.72);padding:.18rem .48rem;font:inherit;font-size:.68rem;font-weight:700;line-height:1.2;letter-spacing:.01em;cursor:pointer;white-space:nowrap}
+.gcard .fresh.warn{color:var(--warn);border-color:color-mix(in srgb,var(--warn) 55%,transparent)}
+.gcard .fresh.bad{color:var(--bad);border-color:color-mix(in srgb,var(--bad) 55%,transparent)}
+.gcard .fresh:focus-visible{outline:2px solid var(--cy);outline-offset:2px}
+.fresh-pop{position:absolute;right:.4rem;bottom:2.15rem;z-index:4;min-width:8.4rem;padding:.4rem;border-radius:12px;border:1px solid var(--line);background:var(--bg2);box-shadow:0 10px 28px -12px #000}
+.fresh-pop[hidden]{display:none}
+.fresh-pop .btn{width:100%;min-height:40px}
+.fresh-pop span{display:block;padding:.25rem .35rem;font-size:.75rem;color:var(--mut);white-space:nowrap}
 .pill{display:inline-flex;align-items:center;gap:.25rem;font-size:.72rem;padding:.18rem .55rem;border-radius:99px;border:1px solid var(--line);background:rgba(255,255,255,.05);margin:.15rem .25rem .15rem 0;color:var(--mut);white-space:nowrap}
 .pill.warn{color:var(--warn);border-color:rgba(251,191,36,.35)}.pill.ok{color:var(--gr);border-color:rgba(74,222,128,.35)}
 .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:.7rem}
@@ -453,7 +463,7 @@ body[data-theme=cod]:before,body[data-theme=omen]:before,body[data-theme=sage]:b
 .rb{padding:.05rem .4rem;border:2px solid;font-weight:700;font-size:.7rem}.rb.r1{color:#ffd76a;border-color:#ffd76a}.rb.r2{color:#d7b8ff;border-color:#b98cff}.rb.r3{color:#9fd4ff;border-color:#66c0f4}.rb.r4{color:#c9c5ee;border-color:#6d68a8}
 .achsrc{font-size:.75rem;margin-top:.5rem}
 /* t89 : âge des données (accueil), jours de l'activité */
-.ages{font-size:.78rem;line-height:1.6;margin:.55rem 0 0}.ages span,.ages a{white-space:nowrap;margin-right:.85rem}.ages span:last-child,.ages a:last-child{margin-right:0}.ages .stale{color:var(--warn)}
+.ages{font-size:.78rem;line-height:1.6;margin:.55rem 0 0}.ages span,.ages a{white-space:nowrap;margin-right:.85rem}.ages span:last-child,.ages a:last-child{margin-right:0}.ages .stale,.ages .warn{color:var(--warn)}.ages .bad{color:var(--bad)}
 .tlday{font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;color:var(--mut);margin:1.1rem 0 .5rem;font-weight:700}
 .tlday:first-child{margin-top:.2rem}
 #lb:focus:not(:focus-visible){outline:none}#lb:focus-visible{outline:2px solid var(--cy);outline-offset:-4px}

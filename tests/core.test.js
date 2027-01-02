@@ -500,3 +500,21 @@ test('guide : panneau, bouton, repli, aucun pseudo et aucun succès modifié',()
   const no=run("guideActionsHTML('https://store.steampowered.com/app/1/',false,false)");
   assert.doesNotMatch(no,/id="gA"/);assert.match(no,/id="gGuide"/);
 });
+test('dataFreshness : seuils par source, orange puis rouge, rien si la date manque',()=>{
+  const now=Date.parse('2027-01-02T12:00:00Z'),ago=d=>new Date(now-d*864e5).toISOString();
+  assert.equal(run('FRESH_LIMITS.steam.warnDays'),3);assert.equal(run('FRESH_LIMITS.steam.badDays'),14);
+  assert.equal(run('FRESH_LIMITS.valorant.warnDays'),3);assert.equal(run('FRESH_LIMITS.cod.warnDays'),7);assert.equal(run('FRESH_LIMITS.rl_rank.badDays'),30);
+  assert.equal(run(`dataFreshness('steam',${JSON.stringify(ago(2))},${now})`).level,'ok');
+  assert.equal(run(`dataFreshness('steam',${JSON.stringify(ago(3))},${now})`).level,'ok','pile 3 j : encore à jour');
+  assert.equal(run(`dataFreshness('steam',${JSON.stringify(ago(3.1))},${now})`).level,'warn');
+  assert.equal(run(`dataFreshness('valorant',${JSON.stringify(ago(14.1))},${now})`).level,'bad');
+  assert.equal(run(`dataFreshness('cod',${JSON.stringify(ago(6))},${now})`).level,'ok');
+  assert.equal(run(`dataFreshness('cod',${JSON.stringify(ago(8))},${now})`).level,'warn');
+  assert.equal(run(`dataFreshness('cod',${JSON.stringify(ago(74))},${now})`).level,'bad');
+  assert.equal(run(`dataFreshness('rl_rank',${JSON.stringify(ago(11))},${now})`).level,'warn');
+  assert.equal(run(`dataFreshness('rl_replay',${JSON.stringify(ago(2))},${now})`).level,'ok');
+  assert.equal(run(`dataFreshness('rl_replay',${JSON.stringify(ago(22))},${now})`).level,'bad');
+  assert.equal(run("dataFreshness('steam',null)"),null);assert.equal(run("dataFreshness('inconnu','2027-01-01')"),null);
+  assert.equal(run(`freshAgeLabel(${JSON.stringify(ago(74))},${now})`),'il y a 74 j');
+  assert.equal(run(`freshAgeLabel(${JSON.stringify(new Date(now-11*36e5).toISOString())},${now})`),'il y a 11 h');
+});

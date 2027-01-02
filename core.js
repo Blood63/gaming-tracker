@@ -640,3 +640,26 @@ function sessionCompare(A,B){const rows=[],add=(g,gl,k,l,a,b,dec,u,kind)=>{
   add('cod','🔫 COD Mobile','kd','K/D',v(A,'cod','kd'),v(B,'cod','kd'),2,'','rate');
   add('cod','🔫 COD Mobile','kills','Éliminations',v(A,'cod','kills'),v(B,'cod','kills'),0,'','sum');
   return rows}
+
+/* Fraîcheur des sources (accueil). Seuils en jours : orange au-delà de warnDays, rouge au-delà de badDays.
+   Sources auto (Steam, Valorant, replays RL) : plus strictes. Saisies manuelles (rangs RL, COD) : plus tolérantes. */
+const FRESH_LIMITS={
+  steam:{warnDays:3,badDays:14},
+  valorant:{warnDays:3,badDays:14},
+  rl_replay:{warnDays:7,badDays:21},
+  rl_rank:{warnDays:7,badDays:30},
+  cod:{warnDays:7,badDays:30}
+};
+function dataFreshness(kind,at,now=Date.now()){
+  const lim=FRESH_LIMITS[kind];if(!lim||at==null||at==='')return null;
+  const t=typeof at=='number'?at:Date.parse(at);if(!isFinite(t)||now==null||!isFinite(now))return null;
+  const days=Math.max(0,(now-t)/864e5);
+  const level=days>lim.badDays?'bad':days>lim.warnDays?'warn':'ok';
+  return{kind,at:t,days,level,warnDays:lim.warnDays,badDays:lim.badDays}}
+function freshAgeLabel(at,now=Date.now()){
+  const t=typeof at=='number'?at:Date.parse(at);if(!isFinite(t))return'';
+  const m=Math.floor((now-t)/6e4);if(!isFinite(m))return'';
+  if(m<1)return"à l'instant";
+  if(m<60)return`il y a ${m} min`;
+  if(m<1440)return`il y a ${Math.floor(m/60)} h`;
+  return`il y a ${Math.floor(m/1440)} j`}
